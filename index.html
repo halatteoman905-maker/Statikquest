@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a5f">
+  <!-- Nicht von Suchmaschinen aufnehmen lassen (persönliche Lern-App) -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Persönliche Lern-App zur Baustatik 1">
+  <title>Statik-Quest</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <!-- KaTeX lokal (kein CDN). "defer" sorgt dafür, dass es vor dem Modul geladen ist. -->
+  <script src="vendor/katex/katex.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <a class="brand" href="#/start" aria-label="Zur Startseite">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><use href="icons/sprite.svg#logo"/></svg>
+        <span>Statik-Quest</span>
+      </a>
+      <div class="topbar-stats" id="topbar-stats" aria-live="polite"></div>
+      <a class="icon-btn" href="#/einstellungen" aria-label="Einstellungen" title="Einstellungen">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><use href="icons/sprite.svg#gear"/></svg>
+      </a>
+    </header>
+    <nav class="mainnav" aria-label="Hauptnavigation">
+      <a href="#/start" data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#home"/></svg><span>Start</span></a>
+      <a href="#/pfad" data-nav="pfad"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#path"/></svg><span>Lernpfad</span></a>
+      <a href="#/ueben" data-nav="ueben"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#pencil"/></svg><span>Üben</span></a>
+      <a href="#/uebersicht" data-nav="uebersicht"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons/sprite.svg#chart"/></svg><span>Übersicht</span></a>
+    </nav>
+    <main id="view" class="view" tabindex="-1">
+      <div class="loading" role="status">Statik-Quest wird geladen …</div>
+    </main>
+  </div>
+  <div id="banner-root" class="banner-root" aria-live="polite"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <noscript><p style="padding:1rem">Statik-Quest benötigt JavaScript.</p></noscript>
+</body>
+</html>

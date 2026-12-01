@@ -1,0 +1,7 @@
+# Private Quelle des Kurspakets (Klartext) und Passwort – niemals veröffentlichen
+privat/
+node_modules/
+*.log
+.DS_Store
+# Analyse mit Angaben der Originalaufgaben (Nutzungshinweis der Skripte) – nur in der privaten Sicherung
+docs/analyse.md

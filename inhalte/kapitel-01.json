@@ -1,0 +1,2916 @@
+{
+ "kapitel": 1,
+ "lektionen": [
+  {
+   "id": "L1.1",
+   "titel": "Tragwerksplanung im Baugeschehen",
+   "dauer": 6,
+   "skript": {
+    "abschnitt": "1.1.1",
+    "seite": "1–2"
+   },
+   "kernidee": {
+    "text": "Am Bau arbeiten viele Beteiligte zusammen: Die **Bauherrin bzw. der Bauherr** stellt die Aufgabe, die **Architektin bzw. der Architekt** entwirft, die **Bauingenieurin bzw. der Bauingenieur** übernimmt die **Tragwerksplanung**. Diese wird von **Prüfingenieurinnen und Prüfingenieuren für Standsicherheit** geprüft, beanstandet oder freigegeben. Dazu kommen Gutachter (z. B. Brandschutz, Schallschutz, Baugrund), Fachingenieure (Heizung, Lüftung, Sanitär, Elektro) und die Bauausführung (Baufirma, Generalunternehmer).\n\nNach HOAI ist die Tragwerksplanung in den **Leistungsphasen 1 bis 5** beteiligt (Grundlagenermittlung, Vorplanung, Entwurfs-, Genehmigungs- und Ausführungsplanung). Ergebnis sind Positionspläne, die Statik und Konstruktions- bzw. Ausführungszeichnungen (Rohbau-, Bewehrungs-, Übersichts- und Werkstattzeichnungen).\n\nZiel der Tragwerksplanung sind die **Nachweise nach DIN EN 1990** – in zwei Grenzzuständen: Hält das Tragwerk (Tragfähigkeit)? Und ist es gut nutzbar (Gebrauchstauglichkeit)? Außerdem soll die Planung wirtschaftlich sein."
+   },
+   "merke": {
+    "text": "**Grenzzustand der Tragfähigkeit (GZT):**\n- Lagesicherheit (EQU – equilibrium)\n- Tragwerks- oder Querschnittsversagen (STR – structural)\n- Baugrundversagen (GEO – geotechnical)\n- Ermüdungsversagen (FAT – fatigue)\n- baulicher Brandschutz\n\n**Grenzzustand der Gebrauchstauglichkeit (GZG):**\n- Verformungen\n- Risse\n- Schwingungsanfälligkeit"
+   },
+   "beispiel": {
+    "titel": "Nachweise einordnen",
+    "text": "Für ein Wohnhaus mit Balkon werden verschiedene Fragen gestellt. Zu welchem Grenzzustand gehört jeweils der Nachweis?",
+    "schritte": [
+     "„Biegt sich die Decke unter Nutzlast so stark durch, dass Trennwände reißen?“ → Es geht um **Verformungen** → **GZG**.",
+     "„Kann der auskragende Balkon als Ganzes um seine Auflagerkante kippen?“ → Es geht um die **Lagesicherheit (EQU)** → **GZT**.",
+     "„Reicht der Querschnitt des Unterzugs für das Biegemoment aus?“ → **Querschnittsversagen (STR)** → **GZT**.",
+     "„Schwingt die Fußgängerbrücke beim Begehen unangenehm?“ → **Schwingungsanfälligkeit** → **GZG**."
+    ],
+    "ergebnis": "Faustregel: **Versagen** (Einsturz, Kippen, Bruch, Grundbruch, Ermüdung, Brand) → GZT. **Nutzbarkeit** (Durchbiegung, Risse, Schwingen) → GZG."
+   },
+   "fehler": [
+    {
+     "falsch": "Große Durchbiegungen gehören zum GZT, weil das Bauteil „versagt“.",
+     "richtig": "Verformungen sind ein Nachweis der **Gebrauchstauglichkeit** (GZG). Zum GZT gehören Lagesicherheit, Tragwerks-/Querschnittsversagen, Baugrundversagen, Ermüdung und baulicher Brandschutz."
+    },
+    {
+     "falsch": "Die Tragwerksplanung begleitet alle neun HOAI-Leistungsphasen.",
+     "richtig": "In Tab. 1-1 ist die Tragwerksplanung in den Leistungsphasen **1 bis 5** markiert."
+    },
+    {
+     "falsch": "Prüfingenieur/in und Gutachter/in sind dasselbe.",
+     "richtig": "Prüfingenieure für Standsicherheit **prüfen und geben die Tragwerksplanung frei**; Gutachter liefern Fachbeiträge (Brandschutz, Schallschutz, Wärmeschutz, Baugrund, Schwingungen)."
+    }
+   ],
+   "aufgaben": [
+    "T1.1a",
+    "T1.1b",
+    "T1.1c",
+    "T1.1d"
+   ]
+  },
+  {
+   "id": "L1.2",
+   "titel": "Vom Bauwerk zum statischen System",
+   "dauer": 8,
+   "skript": {
+    "abschnitt": "1.1.2",
+    "seite": "3–8"
+   },
+   "kernidee": {
+    "text": "Eine Statik ist gegliedert in **Baubeschreibung**, **Lastannahmen** und **Berechnungskapitel (Positionen)** – vom Dach über Decken, Unterzüge, Wände und Stützen bis zu den Fundamenten. Typische Lasten sind Eigenlasten $g_k$, Verkehrslasten $q_k$, Schnee $s_k$, Wind (Druck $w_D$, Sog $w_S$), Erddruck $e_H$ und Geländerlasten $H$.\n\nFür die Berechnung wird das Bauwerk in **idealisierte Tragwerke** zerlegt:\n- **Stabtragwerke** (Breite $b$ und Höhe $h$ viel kleiner als die Länge $l$): Stab, Balken, Rahmen – reduziert auf die **Schwerachse**.\n- **Flächentragwerke** (Dicke $d$ viel kleiner als $l_1$, $l_2$): Scheibe, Platte, Schale – reduziert auf die **Mittelfläche**.\n\nDas **statische System** zeigt nur noch die Stabachse als Linie und die Lager als Symbole. Es hängt vollständig von Entwurf und Konstruktion ab. Die **Stützweite** ist der Abstand der Lagerachsen; nach DIN EN 1992-1-1 gilt $l_{eff} = l_n + a_1 + a_2$.\n\nLasten wandern durch das Tragwerk nach unten (**Lastabtrag**): Deckenplatte (Flächenlast, kN/m²) → Deckenträger (Linienlast, kN/m) → Randträger (Einzellasten, kN) → Stützen → Fundamente → Baugrund. Ein gutes Modell ist **so einfach wie möglich und so komplex wie nötig**.",
+    "skizze": {
+     "breite": 520,
+     "hoehe": 330,
+     "titel": "Vom realen Träger zum statischen System",
+     "unterschrift": "Oben: Träger auf zwei Wänden mit Stabachse (Strichpunktlinie). Unten: statisches System – nur noch Stabachse und Lagersymbole.",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 40,
+       "y": 120,
+       "b": 40,
+       "h": 70
+      },
+      {
+       "t": "rechteck",
+       "x": 440,
+       "y": 120,
+       "b": 40,
+       "h": 70
+      },
+      {
+       "t": "rechteck",
+       "x": 40,
+       "y": 90,
+       "b": 440,
+       "h": 30
+      },
+      {
+       "t": "linie",
+       "von": [
+        30,
+        105
+       ],
+       "nach": [
+        490,
+        105
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "text",
+       "bei": [
+        260,
+        80
+       ],
+       "text": "Träger mit Stabachse (Schwerachse)",
+       "klasse": "klein"
+      },
+      {
+       "t": "mass",
+       "von": [
+        80,
+        190
+       ],
+       "nach": [
+        440,
+        190
+       ],
+       "abstand": -18,
+       "text": "lichte Weite l_n"
+      },
+      {
+       "t": "mass",
+       "von": [
+        60,
+        190
+       ],
+       "nach": [
+        460,
+        190
+       ],
+       "abstand": -46,
+       "text": "Stützweite l_eff = l_n + a_1 + a_2"
+      },
+      {
+       "t": "stab",
+       "von": [
+        60,
+        280
+       ],
+       "nach": [
+        460,
+        280
+       ]
+      },
+      {
+       "t": "faser",
+       "von": [
+        60,
+        280
+       ],
+       "nach": [
+        460,
+        280
+       ],
+       "abstand": 7
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        60,
+        280
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        460,
+        280
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        260,
+        262
+       ],
+       "text": "statisches System",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "$$l_{eff} = l_n + a_1 + a_2$$\nHilfswerte (Abb. 1-4): bei nicht durchlaufenden und durchlaufenden Bauteilen, bei voller Einspannung und beim Kragarm eines Durchlaufträgers gilt $a_i = \\min\\{0{,}5\\,h;\\ 0{,}5\\,t\\}$; beim **freien Kragträger** $a_i = 0$; bei einem **Lager** wird bis zur Lagermitte gemessen.\n\nEinheiten im Lastabtrag: Fläche **kN/m²** → Linie **kN/m** → Punkt **kN**."
+   },
+   "beispiel": {
+    "titel": "Stützweite eines Stahlbetonbalkens",
+    "text": "Ein Balken der Höhe $h = 50\\,\\text{cm}$ liegt auf zwei Wänden der Dicke $t = 24\\,\\text{cm}$ (nicht durchlaufendes Bauteil). Die lichte Weite beträgt $l_n = 4{,}50\\,\\text{m}$.",
+    "skizze": {
+     "breite": 472.79999999999995,
+     "hoehe": 255,
+     "titel": "Träger auf zwei Wänden",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 60,
+       "y": 125,
+       "b": 26.4,
+       "h": 95
+      },
+      {
+       "t": "rechteck",
+       "x": 356.4,
+       "y": 125,
+       "b": 26.4,
+       "h": 95
+      },
+      {
+       "t": "rechteck",
+       "x": 60,
+       "y": 95,
+       "b": 322.79999999999995,
+       "h": 30
+      },
+      {
+       "t": "linie",
+       "von": [
+        50,
+        110
+       ],
+       "nach": [
+        392.79999999999995,
+        110
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "text",
+       "bei": [
+        73.2,
+        235
+       ],
+       "text": "Wand",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        369.59999999999997,
+        235
+       ],
+       "text": "Wand",
+       "klasse": "klein"
+      },
+      {
+       "t": "mass",
+       "von": [
+        86.4,
+        125
+       ],
+       "nach": [
+        356.4,
+        125
+       ],
+       "abstand": -40,
+       "text": "l_n = 4,5 m"
+      },
+      {
+       "t": "mass",
+       "von": [
+        60,
+        220
+       ],
+       "nach": [
+        86.4,
+        220
+       ],
+       "abstand": -18,
+       "text": "t_1 = 24 cm"
+      },
+      {
+       "t": "mass",
+       "von": [
+        356.4,
+        220
+       ],
+       "nach": [
+        382.79999999999995,
+        220
+       ],
+       "abstand": -18,
+       "text": "t_2 = 24 cm"
+      },
+      {
+       "t": "mass",
+       "von": [
+        382.79999999999995,
+        95
+       ],
+       "nach": [
+        382.79999999999995,
+        125
+       ],
+       "abstand": -26,
+       "text": "h = 50 cm"
+      }
+     ],
+     "a1": 0.12,
+     "a2": 0.12
+    },
+    "schritte": [
+     "Hilfswert je Auflager: $a = \\min\\{0{,}5\\cdot 50;\\ 0{,}5\\cdot 24\\} = \\min\\{25;\\ 12\\} = 12\\,\\text{cm}$",
+     "Beide Auflager sind gleich: $a_1 = a_2 = 0{,}12\\,\\text{m}$",
+     "$l_{eff} = l_n + a_1 + a_2 = 4{,}50 + 0{,}12 + 0{,}12 = 4{,}74\\,\\text{m}$"
+    ],
+    "ergebnis": "Die Stützweite ist $l_{eff} = 4{,}74\\,\\text{m}$ – hier liegen die Lagerachsen in Wandmitte, weil $0{,}5\\,t$ kleiner als $0{,}5\\,h$ ist."
+   },
+   "fehler": [
+    {
+     "falsch": "$l_{eff} = l_n$ – die lichte Weite wird direkt als Stützweite verwendet.",
+     "richtig": "Die Stützweite reicht bis zu den Lagerachsen: $l_{eff} = l_n + a_1 + a_2$."
+    },
+    {
+     "falsch": "$a_i = 0{,}5\\,t$ ohne Vergleich.",
+     "richtig": "$a_i$ ist das **Minimum** aus $0{,}5\\,h$ und $0{,}5\\,t$ – bei dicken Wänden und flachen Bauteilen ist $0{,}5\\,h$ maßgebend."
+    },
+    {
+     "falsch": "Eine Flächenlast in kN/m² wird direkt auf einen Balken angesetzt.",
+     "richtig": "Ein Balken ist ein Stabtragwerk und erhält **Linienlasten (kN/m)**; Flächenlasten wirken auf Platten."
+    }
+   ],
+   "aufgaben": [
+    "T1.2a",
+    "T1.2c",
+    "T1.2b",
+    "T1.2d"
+   ]
+  },
+  {
+   "id": "L1.3",
+   "titel": "Mechanik, Axiome und Schnittprinzip",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "1.2–1.3",
+    "seite": "9–12"
+   },
+   "kernidee": {
+    "text": "Die **Technische Mechanik** gliedert sich laut Skript (Abb. 1-7) in **Kinematik** (geometrischer und zeitlicher Bewegungsablauf) und **Dynamik** (Kräfte und Wege); zur Dynamik gehören **Kinetik** (Kräfte und die von ihnen verursachte Bewegung) und **Statik** (Gleichgewicht, Körper in Ruhe oder gleichförmig bewegt). Die Statik teilt sich in **Stereostatik** (starre Körper) und **Elastostatik** (Festigkeitslehre, verformbare Körper). Die **Baustatik** wendet diese Methoden gezielt auf Tragwerke an.\n\nGrundlage sind wenige **Axiome** – Grundsätze, die nicht bewiesen werden, sondern aus sich heraus überzeugen. Das wichtigste Werkzeug ist das **Schnittprinzip** (EULER): Man schneidet den betrachteten Körper gedanklich frei und ersetzt jede entfernte Bindung durch eine Kraft. Nach dem Freischneiden berührt der Körper seine Umgebung nicht mehr; geschnitten werden darf an jeder Stelle – auch mitten durch einen Körper.",
+    "skizze": {
+     "breite": 600,
+     "hoehe": 260,
+     "titel": "Schnittprinzip am Balken",
+     "unterschrift": "Links das System, rechts der freigeschnittene Balken: Die Lager sind entfernt und durch die Lagerkräfte A_H, A_V und B_V ersetzt.",
+     "elemente": [
+      {
+       "t": "stab",
+       "von": [
+        30,
+        140
+       ],
+       "nach": [
+        250,
+        140
+       ]
+      },
+      {
+       "t": "faser",
+       "von": [
+        30,
+        140
+       ],
+       "nach": [
+        250,
+        140
+       ],
+       "abstand": 7
+      },
+      {
+       "t": "streckenlast",
+       "von": [
+        30,
+        140
+       ],
+       "nach": [
+        250,
+        140
+       ],
+       "hoehe": 26,
+       "label": "q = 10 kN/m"
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        30,
+        140
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        250,
+        140
+       ]
+      },
+      {
+       "t": "knoten",
+       "bei": [
+        30,
+        140
+       ],
+       "nr": 1,
+       "dx": -16,
+       "dy": -12
+      },
+      {
+       "t": "knoten",
+       "bei": [
+        250,
+        140
+       ],
+       "nr": 2,
+       "dx": 16,
+       "dy": -12
+      },
+      {
+       "t": "mass",
+       "von": [
+        30,
+        140
+       ],
+       "nach": [
+        250,
+        140
+       ],
+       "abstand": -58,
+       "text": "5,00 m"
+      },
+      {
+       "t": "linie",
+       "von": [
+        300,
+        30
+       ],
+       "nach": [
+        300,
+        240
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "stab",
+       "von": [
+        370,
+        140
+       ],
+       "nach": [
+        570,
+        140
+       ]
+      },
+      {
+       "t": "streckenlast",
+       "von": [
+        370,
+        140
+       ],
+       "nach": [
+        570,
+        140
+       ],
+       "hoehe": 26,
+       "label": "q = 10 kN/m"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        370,
+        140
+       ],
+       "winkel": 0,
+       "laenge": 50,
+       "art": "reakt",
+       "label": "A_H",
+       "lan": "start"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        370,
+        140
+       ],
+       "winkel": 270,
+       "laenge": 60,
+       "art": "reakt",
+       "label": "A_V",
+       "lseite": "andere"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        570,
+        140
+       ],
+       "winkel": 270,
+       "laenge": 60,
+       "art": "reakt",
+       "label": "B_V"
+      },
+      {
+       "t": "text",
+       "bei": [
+        470,
+        232
+       ],
+       "text": "freigeschnitten: Lager → Kräfte",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "1. **Trägheitssatz:** Ohne Kräfte bleibt der Bewegungszustand unverändert.\n2. **Bewegungssatz:** $F = m\\cdot a$, Gewichtskraft $G = m\\cdot g$ (im Bauwesen $g = 10\\,\\text{m/s}^2$).\n3. **Reaktionssatz:** actio = reactio – Kräfte treten paarweise auf, **an zwei verschiedenen Körpern**.\n4. **Kräfteparallelogramm:** Kräfte addieren sich vektoriell zur Resultierenden.\n5. **Verschiebungssatz:** Am **starren** Körper darf eine Kraft entlang ihrer Wirkungslinie verschoben werden.\n6. **Gleichgewichtssatz:** Zwei Kräfte sind im Gleichgewicht, wenn sie gleich groß, entgegengesetzt und auf derselben Wirkungslinie sind ($R = 0$).\n\nGrundaufgaben: **Reduktion**, **Zerlegung**, **Gleichgewicht**."
+   },
+   "beispiel": {
+    "titel": "Eine Kiste freischneiden",
+    "text": "Eine Kiste der Masse $m = 200\\,\\text{kg}$ steht auf dem Boden. Welche Kräfte wirken **auf die Kiste**, welche auf den Boden?",
+    "skizze": {
+     "breite": 460,
+     "hoehe": 280,
+     "titel": "Kiste auf dem Boden",
+     "elemente": [
+      {
+       "t": "wand",
+       "von": [
+        40,
+        200
+       ],
+       "nach": [
+        420,
+        200
+       ],
+       "richtung": 90
+      },
+      {
+       "t": "rechteck",
+       "x": 160,
+       "y": 110,
+       "b": 140,
+       "h": 90
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        230,
+        155
+       ],
+       "label": "S",
+       "lpos": [
+        14,
+        -10
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        230,
+        155
+       ],
+       "winkel": 90,
+       "laenge": 70,
+       "modus": "weg",
+       "label": "G = 2,0 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        230,
+        200
+       ],
+       "winkel": 270,
+       "laenge": 60,
+       "art": "reakt",
+       "label": "N = 2,0 kN",
+       "lseite": "andere",
+       "lan": "start"
+      }
+     ]
+    },
+    "schritte": [
+     "Gewichtskraft (Axiom 2): $G = m\\cdot g = 200\\,\\text{kg}\\cdot 10\\,\\text{m/s}^2 = 2000\\,\\text{N} = 2{,}0\\,\\text{kN}$, angreifend im Schwerpunkt S, nach unten.",
+     "Kiste freischneiden: Der Boden wird entfernt und durch die Bodenkraft $N$ ersetzt, die von unten auf die Kiste drückt.",
+     "Gleichgewicht der Kiste (Axiom 6): $G$ und $N$ sind gleich groß, entgegengesetzt und liegen auf derselben Wirkungslinie → $N = 2{,}0\\,\\text{kN}$ nach oben.",
+     "Reaktionssatz (Axiom 3): Die Kiste drückt mit 2,0 kN **auf den Boden** – diese Kraft gehört ins Freikörperbild des Bodens, nicht der Kiste."
+    ],
+    "ergebnis": "G und N bilden eine **Gleichgewichtsgruppe** an der Kiste. Das actio-reactio-Paar zu N ist die Kraft der Kiste auf den Boden."
+   },
+   "fehler": [
+    {
+     "falsch": "Gewichtskraft und Bodenkraft sind ein actio-reactio-Paar.",
+     "richtig": "Beide wirken auf **denselben** Körper – sie stehen im Gleichgewicht (Axiom 6). actio-reactio-Paare wirken immer auf **zwei verschiedene** Körper."
+    },
+    {
+     "falsch": "Axiom 5 gilt auch für verformbare Bauteile.",
+     "richtig": "Nur am **Starrkörper** ändert sich die äußere Wirkung nicht. Bei verformbaren Körpern ändert sich der Lastabtrag im Inneren."
+    },
+    {
+     "falsch": "Beim Freischneiden werden Lagerkräfte weggelassen, weil sie „unbekannt“ sind.",
+     "richtig": "Jede entfernte Bindung **muss** durch eine Kraft ersetzt werden – unbekannte Kräfte werden mit einer angenommenen Richtung eingetragen."
+    }
+   ],
+   "aufgaben": [
+    "T1.3a",
+    "T1.3b",
+    "T1.3c",
+    "T1.3e",
+    "T1.3d"
+   ]
+  },
+  {
+   "id": "L1.4",
+   "titel": "Größen, Einheiten und Koordinatensystem",
+   "dauer": 8,
+   "skript": {
+    "abschnitt": "1.4.1–1.4.4",
+    "seite": "13–14"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A1",
+     "seite": "1",
+     "inhalt": "griechisches Alphabet, z. B. $\\rho$ (rho) für die Dichte, $\\gamma$ (gamma) für die Wichte"
+    }
+   ],
+   "kernidee": {
+    "text": "**Masse** $m$ in kg ($1\\,\\text{t} = 1000\\,\\text{kg}$). **Dichte** $\\rho = m/V$ in kg/m³ – Wasser 1000, Holz 500 bis 1000, Stahl 7850, Normalbeton 2400, Stahlbeton etwa 2500 kg/m³. Die **Wichte** $\\gamma = \\rho\\cdot g$ ist die Gewichtskraft je Volumen (im Bauwesen mit $g = 10\\,\\text{m/s}^2$): Wasser 10,0, Stahl 78,5, Stahlbeton 25,0 kN/m³.\n\nMechanische Modelle werden in einem **kartesischen Rechtssystem** beschrieben. Mit der **Rechte-Hand-Regel** findet man die Achsen (Daumen = x, Zeigefinger = y, Mittelfinger = z), mit der **Rechte-Faust-Regel** den positiven Drehsinn (Daumen in Achsrichtung, die gekrümmten Finger zeigen den Drehsinn).\n\nEin Körper hat im Raum **6 Freiheitsgrade** (3 Verschiebungen, 3 Verdrehungen), in der Ebene **3** (2 Verschiebungen $u_x$, $u_z$ und 1 Verdrehung $\\varphi_y$). In der Statik arbeiten wir in der **x-z-Ebene**: x nach rechts, z nach **unten**, die y-Achse zeigt dann aus der Zeichenebene heraus (Symbol ⊙, Abb. 3-4).",
+    "skizze": {
+     "breite": 420,
+     "hoehe": 200,
+     "titel": "Koordinatensystem der Statik",
+     "unterschrift": "x nach rechts, z nach unten, y aus der Zeichenebene heraus (⊙); φ ist die Verdrehung um die y-Achse.",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        150,
+        60
+       ],
+       "laenge": 90,
+       "lang": true
+      },
+      {
+       "t": "text",
+       "bei": [
+        320,
+        70
+       ],
+       "text": "Freiheitsgrade der Ebene:",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        320,
+        95
+       ],
+       "text": "u_x, u_z, φ_y",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "$$\\rho = \\frac{m}{V},\\qquad \\gamma = \\rho\\cdot g,\\qquad G = m\\cdot g = \\gamma\\cdot V,\\qquad g_k = \\gamma\\cdot A$$\n| Material | $\\rho$ [kg/m³] | $\\gamma$ [kN/m³] |\n|---|---|---|\n| Wasser | 1000 | 10,0 |\n| Stahl | 7850 | 78,5 |\n| Stahlbeton | ≈ 2500 | 25,0 |\n\nFreiheitsgrade: Raum 3 + 3, Ebene 2 + 1."
+   },
+   "beispiel": {
+    "titel": "Eigengewicht eines Stahlbetonbalkens",
+    "text": "Ein Stahlbetonbalken hat den Querschnitt $b/h = 30/50\\,\\text{cm}$ und die Länge $l = 6{,}0\\,\\text{m}$. Gesucht sind Volumen, Gewichtskraft und Linienlast.",
+    "schritte": [
+     "Maße in m: $b = 0{,}30\\,\\text{m}$, $h = 0{,}50\\,\\text{m}$ → $A = 0{,}15\\,\\text{m}^2$",
+     "$V = A\\cdot l = 0{,}15\\cdot 6{,}0 = 0{,}90\\,\\text{m}^3$",
+     "$G = \\gamma\\cdot V = 25{,}0\\,\\text{kN/m}^3\\cdot 0{,}90\\,\\text{m}^3 = 22{,}5\\,\\text{kN}$",
+     "Linienlast: $g_k = \\gamma\\cdot A = 25{,}0\\cdot 0{,}15 = 3{,}75\\,\\text{kN/m}$ (Kontrolle: $3{,}75\\cdot 6{,}0 = 22{,}5\\,\\text{kN}$ ✓)",
+     "Kontrolle über die Masse: $m = \\rho\\cdot V = 2500\\cdot 0{,}90 = 2250\\,\\text{kg}$ → $G = 2250\\cdot 10 = 22\\,500\\,\\text{N} = 22{,}5\\,\\text{kN}$ ✓"
+    ],
+    "ergebnis": "$G = 22{,}5\\,\\text{kN}$, $g_k = 3{,}75\\,\\text{kN/m}$"
+   },
+   "fehler": [
+    {
+     "falsch": "Mit $g = 9{,}81\\,\\text{m/s}^2$ rechnen.",
+     "richtig": "Im Bauwesen wird vereinfachend $g = 10\\,\\text{m/s}^2$ verwendet (Skript S. 10)."
+    },
+    {
+     "falsch": "Querschnittsmaße in cm einsetzen: $25\\cdot 30\\cdot 50$.",
+     "richtig": "Erst in Meter umrechnen – sonst ist das Ergebnis um den Faktor 10 000 zu groß."
+    },
+    {
+     "falsch": "Dichte und Wichte verwechseln (kg/m³ statt kN/m³).",
+     "richtig": "Die Wichte ist eine **Kraft** je Volumen: $\\gamma = \\rho\\cdot g$."
+    },
+    {
+     "falsch": "In der Ebene hat ein Körper 6 Freiheitsgrade.",
+     "richtig": "In der Ebene sind es **3**: zwei Verschiebungen und eine Verdrehung."
+    }
+   ],
+   "aufgaben": [
+    "G4@1",
+    "T1.4a",
+    "T1.4b",
+    "T1.4c",
+    "T1.4e"
+   ]
+  },
+  {
+   "id": "L1.5",
+   "titel": "Die Kraft: Darstellung und Komponenten",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "1.4.5",
+    "seite": "15–18"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "2",
+     "inhalt": "orthogonale Zerlegung in 8 Schritten: $F_x = R\\sin\\alpha$, $F_z = R\\cos\\alpha$ ($\\alpha$ von der $z$-Achse), Vorzeichenregel"
+    },
+    {
+     "anhang": "A2",
+     "seite": "1",
+     "inhalt": "Koordinatensystem $x$, $z$ mit Verschiebungen $u_x$, $u_z$ und Verdrehung $\\varphi_y$"
+    }
+   ],
+   "kernidee": {
+    "text": "Eine Kraft selbst ist unsichtbar – messen und beobachten kann man nur ihre **Wirkung** (Bewegungsänderung, Verformung). Sie ist durch **Betrag** (in Newton, $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$), **Richtung** (Wirkungslinie und Richtungssinn) und **Angriffspunkt** festgelegt – mathematisch ein **gebundener Vektor**.\n\nIn Skizzen gilt: Ein Pfeil mit negativem Wert ist gleichwertig zum umgekehrten Pfeil mit positivem Wert ($F = -5\\,\\text{kN}$ nach links $\\equiv$ $F = 5\\,\\text{kN}$ nach rechts). **Am klarsten** ist es, den Pfeil in tatsächlicher Wirkungsrichtung mit positivem Wert zu zeichnen. In Kräfteplänen wird maßstäblich gezeichnet (z. B. 1 cm ≙ 10 kN).\n\nEine Kraft lässt sich in Komponenten zerlegen. Im Skript wird der Winkel $\\alpha$ **von der z-Achse** aus gemessen (Abb. 1-16): Dann ist $R_z$ die Ankathete und $R_x$ die Gegenkathete. Probiere es unten aus.",
+    "viz": {
+     "id": "kraftzerlegung"
+    }
+   },
+   "merke": {
+    "text": "$$R_x = R\\cdot\\sin\\alpha,\\qquad R_z = R\\cdot\\cos\\alpha,\\qquad R = \\sqrt{R_x^2 + R_z^2},\\qquad \\alpha = \\arctan\\frac{R_x}{R_z}$$\n($\\alpha$ von der z-Achse gemessen; x nach rechts, z nach unten positiv)\n\nMassen und Gewichtskräfte ($g = 10\\,\\text{m/s}^2$): 0,1 kg ≙ 1 N · 100 kg ≙ 1 kN · 1 t ≙ 10 kN\n\nKraftarten: **Einzelkraft** [kN] · **Linienkraft/Streckenlast** [kN/m] · **Flächenkraft** [kN/m²] · **Volumenkraft** [kN/m³]; außerdem Nah-/Fernkräfte und äußere/innere Kräfte (Schnittgrößen)."
+   },
+   "beispiel": {
+    "titel": "Kraft zerlegen und zurückrechnen",
+    "text": "Eine Kraft $F = 20\\,\\text{kN}$ zeigt nach rechts unten und schließt mit der z-Achse den Winkel $\\alpha = 30°$ ein. Gesucht sind die Komponenten und die Pfeillänge im Kräfteplan mit 1 cm ≙ 5 kN.",
+    "skizze": {
+     "breite": 360,
+     "hoehe": 260,
+     "titel": "Kraft unter 30° zur z-Achse",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        36,
+        36
+       ]
+      },
+      {
+       "t": "linie",
+       "von": [
+        160,
+        60
+       ],
+       "nach": [
+        160,
+        240
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        160,
+        70
+       ],
+       "winkel": 60,
+       "laenge": 160,
+       "modus": "weg",
+       "label": "F = 20 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        160,
+        70
+       ],
+       "von": 60,
+       "bis": 90,
+       "r": 64,
+       "text": "α = 30°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        160,
+        70
+       ]
+      }
+     ]
+    },
+    "schritte": [
+     "Beide Komponenten sind positiv (nach rechts bzw. nach unten).",
+     "$F_x = F\\cdot\\sin\\alpha = 20\\cdot\\sin 30° = 10{,}0\\,\\text{kN}$",
+     "$F_z = F\\cdot\\cos\\alpha = 20\\cdot\\cos 30° = 17{,}32\\,\\text{kN}$",
+     "Rückrechnung: $\\sqrt{10{,}0^2 + 17{,}32^2} = 20{,}0\\,\\text{kN}$ ✓ und $\\arctan(10{,}0/17{,}32) = 30{,}0°$ ✓",
+     "Kräfteplan: $20\\,\\text{kN} : 5\\,\\text{kN/cm} = 4{,}0\\,\\text{cm}$ Pfeillänge."
+    ],
+    "ergebnis": "$F_x = 10{,}0\\,\\text{kN}$, $F_z = 17{,}32\\,\\text{kN}$, Pfeil 4,0 cm lang"
+   },
+   "fehler": [
+    {
+     "falsch": "$F_x = F\\cdot\\cos\\alpha$, obwohl $\\alpha$ an der z-Achse anliegt.",
+     "richtig": "Erst klären, an welcher Achse der Winkel anliegt: Die anliegende Komponente bekommt den Kosinus, die gegenüberliegende den Sinus."
+    },
+    {
+     "falsch": "Eine Kraft nach oben hat eine positive z-Komponente.",
+     "richtig": "z zeigt nach **unten** – Kräfte nach oben haben negative z-Komponenten."
+    },
+    {
+     "falsch": "$R = |R_x| + |R_z|$",
+     "richtig": "Die Komponenten stehen senkrecht aufeinander: $R = \\sqrt{R_x^2 + R_z^2}$."
+    }
+   ],
+   "aufgaben": [
+    "T1.5d",
+    "G1@1",
+    "T1.5b",
+    "G1@2",
+    "T1.5e"
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "kapitel": 1,
+   "id": "T1.1a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wer macht was am Bau?",
+   "text": "Ordne den Beteiligten ihre Aufgabe zu.",
+   "paare": [
+    {
+     "links": "Bauherr/in",
+     "rechts": "Aufgabenstellung"
+    },
+    {
+     "links": "Architekt/in",
+     "rechts": "Entwurf"
+    },
+    {
+     "links": "Bauingenieur/in",
+     "rechts": "Tragwerksplanung (Leistungsphasen nach HOAI)"
+    },
+    {
+     "links": "Prüfingenieur/in für Standsicherheit",
+     "rechts": "Prüfung, Beanstandung oder Freigabe der Tragwerksplanung"
+    },
+    {
+     "links": "Fachingenieur/in",
+     "rechts": "Heizung, Lüftung, Sanitär, Elektro"
+    },
+    {
+     "links": "Bauausführung",
+     "rechts": "Baufirma, Generalunternehmer"
+    }
+   ],
+   "tipps": [
+    "Wer entwirft, wer rechnet, wer kontrolliert? Die Liste steht im Skript auf S. 1."
+   ],
+   "loesung": {
+    "text": "Bauherr/in → Aufgabenstellung · Architekt/in → Entwurf · Bauingenieur/in → Tragwerksplanung · Prüfingenieur/in → Prüfung/Freigabe · Fachingenieur/in → HLS/Elektro · Bauausführung → Baufirma/GU."
+   },
+   "skript": {
+    "abschnitt": "1.1.1",
+    "seite": "1"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.1b",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Nachweise im GZT",
+   "text": "Welche Nachweise gehören zum **Grenzzustand der Tragfähigkeit (GZT)**?",
+   "optionen": [
+    {
+     "text": "Lagesicherheit (EQU)",
+     "richtig": true
+    },
+    {
+     "text": "Tragwerks- oder Querschnittsversagen (STR)",
+     "richtig": true
+    },
+    {
+     "text": "Baugrundversagen (GEO)",
+     "richtig": true
+    },
+    {
+     "text": "Ermüdungsversagen (FAT)",
+     "richtig": true
+    },
+    {
+     "text": "Verformungen",
+     "richtig": false,
+     "feedback": "Verformungen gehören zum GZG."
+    },
+    {
+     "text": "Risse",
+     "richtig": false,
+     "feedback": "Risse sind ein Gebrauchstauglichkeitsnachweis (GZG)."
+    },
+    {
+     "text": "Schwingungsanfälligkeit",
+     "richtig": false,
+     "feedback": "Schwingungen gehören zum GZG."
+    }
+   ],
+   "tipps": [
+    "Tragfähigkeit = Versagen verhindern; Gebrauchstauglichkeit = Nutzbarkeit sicherstellen."
+   ],
+   "loesung": {
+    "text": "GZT: EQU, STR, GEO, FAT und baulicher Brandschutz. GZG: Verformungen, Risse, Schwingungsanfälligkeit."
+   },
+   "skript": {
+    "abschnitt": "1.1.1",
+    "seite": "1–2"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.1c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Leistungsphasen der Tragwerksplanung",
+   "text": "In welchen HOAI-Leistungsphasen ist die Tragwerksplanung laut Tab. 1-1 des Skripts beteiligt?",
+   "optionen": [
+    {
+     "text": "Leistungsphasen 1 bis 5",
+     "richtig": true
+    },
+    {
+     "text": "Leistungsphasen 1 bis 9",
+     "feedback": "Vergabe, Objektüberwachung und -betreuung (LPH 6–9) sind in Tab. 1-1 nicht markiert."
+    },
+    {
+     "text": "Nur Leistungsphase 5 (Ausführungsplanung)",
+     "feedback": "Die Tragwerksplanung beginnt schon bei der Grundlagenermittlung."
+    },
+    {
+     "text": "Leistungsphasen 3 bis 8",
+     "feedback": "Schau dir die Markierungen in Tab. 1-1 noch einmal an."
+    }
+   ],
+   "tipps": [
+    "Die Tragwerksplanung endet mit der Ausführungsplanung."
+   ],
+   "loesung": {
+    "text": "LPH 1 Grundlagenermittlung, 2 Vorplanung, 3 Entwurfsplanung, 4 Genehmigungsplanung, 5 Ausführungsplanung."
+   },
+   "skript": {
+    "abschnitt": "1.1.1, Tab. 1-1",
+    "seite": "1"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.1d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Durchbiegung – welcher Grenzzustand?",
+   "text": "Ist die folgende Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Der Nachweis, dass sich eine Decke nicht zu stark durchbiegt, ist ein Nachweis im Grenzzustand der Tragfähigkeit.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Verformungen gehören zum Grenzzustand der Gebrauchstauglichkeit (GZG).",
+     "richtig": true
+    },
+    {
+     "text": "Große Durchbiegungen führen immer zum Einsturz, deshalb GZT.",
+     "feedback": "Durchbiegungen beeinträchtigen in erster Linie die Nutzung (z. B. Risse in Trennwänden)."
+    },
+    {
+     "text": "Verformungen werden in der Tragwerksplanung nicht nachgewiesen.",
+     "feedback": "Doch – Verformungen sind ein Nachweis des GZG."
+    }
+   ],
+   "tipps": [
+    "Geht es um Versagen oder um Nutzbarkeit?"
+   ],
+   "loesung": {
+    "text": "Falsch. Verformungen sind ein Nachweis der Gebrauchstauglichkeit (GZG) – ebenso Risse und Schwingungen."
+   },
+   "skript": {
+    "abschnitt": "1.1.1",
+    "seite": "2"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.1e",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Leistungsphasen ordnen",
+   "text": "Bringe die Leistungsphasen, an denen die Tragwerksplanung beteiligt ist, in die richtige Reihenfolge.",
+   "elemente": [
+    "Grundlagenermittlung",
+    "Vorplanung",
+    "Entwurfsplanung",
+    "Genehmigungsplanung",
+    "Ausführungsplanung"
+   ],
+   "tipps": [
+    "Von der groben Idee zur baureifen Zeichnung."
+   ],
+   "loesung": {
+    "text": "LPH 1 Grundlagenermittlung → 2 Vorplanung → 3 Entwurfsplanung → 4 Genehmigungsplanung → 5 Ausführungsplanung."
+   },
+   "skript": {
+    "abschnitt": "1.1.1, Tab. 1-1",
+    "seite": "1"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.1f",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Fallbeispiel Kragplatte",
+   "text": "Eine auskragende Balkonplatte kippt samt Brüstung als Ganzes um die Auflagerkante, weil die Rückverankerung fehlt. Die Platte selbst bleibt dabei unbeschädigt. Welcher Nachweis war nicht erfüllt?",
+   "optionen": [
+    {
+     "text": "Lagesicherheit (EQU) – GZT",
+     "richtig": true,
+     "feedback": "Richtig: Der Körper verliert als Ganzes sein Gleichgewicht."
+    },
+    {
+     "text": "Querschnittsversagen (STR) – GZT",
+     "feedback": "Die Platte ist ja nicht gebrochen – sie ist als starrer Körper gekippt."
+    },
+    {
+     "text": "Baugrundversagen (GEO) – GZT",
+     "feedback": "Der Baugrund ist hier nicht beteiligt."
+    },
+    {
+     "text": "Verformungen – GZG",
+     "feedback": "Kippen ist Versagen, kein Gebrauchstauglichkeitsproblem."
+    }
+   ],
+   "tipps": [
+    "Bricht etwas – oder verliert der Körper als Ganzes sein Gleichgewicht?"
+   ],
+   "loesung": {
+    "text": "Lagesicherheit (EQU, „equilibrium“) beschreibt den Verlust des Gleichgewichts des Tragwerks als starrer Körper, z. B. Kippen oder Abheben."
+   },
+   "skript": {
+    "abschnitt": "1.1.1",
+    "seite": "1"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lastsymbole",
+   "text": "Ordne den Lasten ihr Formelzeichen zu (Abb. 1-1).",
+   "paare": [
+    {
+     "links": "Eigenlasten",
+     "rechts": "$g_k$"
+    },
+    {
+     "links": "Verkehrslasten",
+     "rechts": "$q_k$"
+    },
+    {
+     "links": "Schneelast",
+     "rechts": "$s_k$"
+    },
+    {
+     "links": "Winddruck",
+     "rechts": "$w_D$"
+    },
+    {
+     "links": "Erddruck",
+     "rechts": "$e_H$"
+    }
+   ],
+   "tipps": [
+    "Der Index k steht für den charakteristischen Wert; g wie „Gewicht“, s wie „snow“."
+   ],
+   "loesung": {
+    "text": "Eigenlasten $g_k$ · Verkehrslasten $q_k$ · Schnee $s_k$ · Winddruck $w_D$ (Windsog $w_S$) · Erddruck $e_H$ · Geländerlast $H$."
+   },
+   "skript": {
+    "abschnitt": "1.1.2, Abb. 1-1",
+    "seite": "3"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Stützweite bestimmen",
+   "daten": {
+    "ln": 5.2,
+    "t": 0.3,
+    "h": 0.4
+   },
+   "text": "Ein Balken (Höhe $h = 40\\,\\text{cm}$, nicht durchlaufend) liegt auf zwei Wänden der Dicke $t = 30\\,\\text{cm}$. Die lichte Weite beträgt $l_n = 5{,}20\\,\\text{m}$. Berechne die Stützweite $l_{eff}$.",
+   "koordinaten": "Hilfswerte nach Abb. 1-4: $a_i = \\min\\{0{,}5\\,h;\\ 0{,}5\\,t\\}$.",
+   "skizze": {
+    "breite": 528,
+    "hoehe": 249,
+    "titel": "Träger auf zwei Wänden",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 60,
+      "y": 119,
+      "b": 33,
+      "h": 95
+     },
+     {
+      "t": "rechteck",
+      "x": 405,
+      "y": 119,
+      "b": 33,
+      "h": 95
+     },
+     {
+      "t": "rechteck",
+      "x": 60,
+      "y": 95,
+      "b": 378,
+      "h": 24
+     },
+     {
+      "t": "linie",
+      "von": [
+       50,
+       107
+      ],
+      "nach": [
+       448,
+       107
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "text",
+      "bei": [
+       76.5,
+       229
+      ],
+      "text": "Wand",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       421.5,
+       229
+      ],
+      "text": "Wand",
+      "klasse": "klein"
+     },
+     {
+      "t": "mass",
+      "von": [
+       93,
+       119
+      ],
+      "nach": [
+       405,
+       119
+      ],
+      "abstand": -40,
+      "text": "l_n = 5,2 m"
+     },
+     {
+      "t": "mass",
+      "von": [
+       60,
+       214
+      ],
+      "nach": [
+       93,
+       214
+      ],
+      "abstand": -18,
+      "text": "t_1 = 30 cm"
+     },
+     {
+      "t": "mass",
+      "von": [
+       405,
+       214
+      ],
+      "nach": [
+       438,
+       214
+      ],
+      "abstand": -18,
+      "text": "t_2 = 30 cm"
+     },
+     {
+      "t": "mass",
+      "von": [
+       438,
+       95
+      ],
+      "nach": [
+       438,
+       119
+      ],
+      "abstand": -26,
+      "text": "h = 40 cm"
+     }
+    ],
+    "a1": 0.15,
+    "a2": 0.15
+   },
+   "felder": [
+    {
+     "id": "leff",
+     "label": "l_{eff}",
+     "dim": "laenge",
+     "einheit": "m",
+     "wert": 5.5,
+     "rechnung": "ln + 2*min(0.5*h, 0.5*t)",
+     "fehler": [
+      {
+       "wert": 5.2,
+       "typ": "typisch",
+       "text": "Das ist die lichte Weite. Die Stützweite reicht bis zu den Lagerachsen: $l_{eff} = l_n + a_1 + a_2$."
+      },
+      {
+       "wert": 5.6000000000000005,
+       "typ": "typisch",
+       "text": "Du hast $a = 0{,}5\\,h$ verwendet. Maßgebend ist das **Minimum** aus $0{,}5\\,h$ und $0{,}5\\,t$."
+      },
+      {
+       "wert": 5.8,
+       "typ": "faktor",
+       "text": "$a_i = 0{,}5\\,t$ – nicht die ganze Wanddicke."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "leff - ln - 0.15 - 0.15"
+   ],
+   "tipps": [
+    "Bestimme zuerst den Hilfswert a für ein Auflager und addiere ihn auf beiden Seiten.",
+    "$a = \\min\\{0{,}5\\cdot 40;\\ 0{,}5\\cdot 30\\}\\,\\text{cm}$, dann $l_{eff} = l_n + 2a$.",
+    "$a = 15\\,\\text{cm} = 0{,}15\\,\\text{m}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$a = \\min\\{0{,}5\\cdot 40;\\ 0{,}5\\cdot 30\\} = \\min\\{20;\\ 15\\} = 15\\,\\text{cm}$",
+     "$l_{eff} = l_n + a_1 + a_2 = 5{,}20 + 0{,}15 + 0{,}15 = 5{,}50\\,\\text{m}$"
+    ],
+    "ergebnis": "$l_{eff} = 5{,}50\\,\\text{m}$"
+   },
+   "skript": {
+    "abschnitt": "1.1.2, Abb. 1-3/1-4",
+    "seite": "6"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2c",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lastabtrag",
+   "text": "In welcher Reihenfolge wird eine vertikale Last durch das Bauwerk abgetragen (Abb. 1-5)?",
+   "elemente": [
+    "Deckenplatte",
+    "Deckenträger",
+    "Randträger",
+    "Stützen",
+    "Fundamente",
+    "Baugrund"
+   ],
+   "tipps": [
+    "Von oben nach unten – jede Stufe ist das Auflager der vorherigen."
+   ],
+   "loesung": {
+    "text": "Deckenplatte (kN/m²) → Deckenträger (kN/m) → Randträger (Einzellasten in kN) → Stützen → Fundamente → Baugrund."
+   },
+   "skript": {
+    "abschnitt": "1.1.2, Abb. 1-5",
+    "seite": "7"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2d",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Last auf den Deckenträgern",
+   "text": "Die Deckenplatte liegt linienförmig auf den Deckenträgern auf. In welcher Einheit wird die Belastung der Deckenträger aus der Platte typischerweise angegeben?",
+   "optionen": [
+    {
+     "text": "kN/m (Linienlast)",
+     "richtig": true
+    },
+    {
+     "text": "kN/m² (Flächenlast)",
+     "feedback": "Flächenlasten wirken auf die Platte selbst."
+    },
+    {
+     "text": "kN (Einzellast)",
+     "feedback": "Einzellasten geben die Deckenträger an die Randträger weiter."
+    },
+    {
+     "text": "kN/m³ (Volumenlast)",
+     "feedback": "Das ist die Einheit der Wichte."
+    }
+   ],
+   "tipps": [
+    "Ein linienförmiges Auflager bekommt eine Last je Länge."
+   ],
+   "loesung": {
+    "text": "Deckenträger sind linienhafte Auflager der Platte → Linienlast in kN/m."
+   },
+   "skript": {
+    "abschnitt": "1.1.2, Abb. 1-5",
+    "seite": "7"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Stützweite bei unterschiedlichen Wänden",
+   "daten": {
+    "ln": 6,
+    "t1": 0.24,
+    "t2": 0.365,
+    "h": 0.6
+   },
+   "text": "Ein Stahlbetonbalken ($h = 60\\,\\text{cm}$, nicht durchlaufend) liegt links auf einer Wand mit $t_1 = 24\\,\\text{cm}$ und rechts auf einer Wand mit $t_2 = 36{,}5\\,\\text{cm}$. Lichte Weite $l_n = 6{,}00\\,\\text{m}$. Berechne die Hilfswerte und die Stützweite.",
+   "koordinaten": "$a_i = \\min\\{0{,}5\\,h;\\ 0{,}5\\,t_i\\}$ je Auflager (Abb. 1-4 a).",
+   "skizze": {
+    "breite": 576.55,
+    "hoehe": 261,
+    "titel": "Träger auf zwei Wänden",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 60,
+      "y": 131,
+      "b": 26.4,
+      "h": 95
+     },
+     {
+      "t": "rechteck",
+      "x": 446.4,
+      "y": 131,
+      "b": 40.15,
+      "h": 95
+     },
+     {
+      "t": "rechteck",
+      "x": 60,
+      "y": 95,
+      "b": 426.54999999999995,
+      "h": 36
+     },
+     {
+      "t": "linie",
+      "von": [
+       50,
+       113
+      ],
+      "nach": [
+       496.54999999999995,
+       113
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "text",
+      "bei": [
+       73.2,
+       241
+      ],
+      "text": "Wand",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       466.47499999999997,
+       241
+      ],
+      "text": "Wand",
+      "klasse": "klein"
+     },
+     {
+      "t": "mass",
+      "von": [
+       86.4,
+       131
+      ],
+      "nach": [
+       446.4,
+       131
+      ],
+      "abstand": -40,
+      "text": "l_n = 6 m"
+     },
+     {
+      "t": "mass",
+      "von": [
+       60,
+       226
+      ],
+      "nach": [
+       86.4,
+       226
+      ],
+      "abstand": -18,
+      "text": "t_1 = 24 cm"
+     },
+     {
+      "t": "mass",
+      "von": [
+       446.4,
+       226
+      ],
+      "nach": [
+       486.54999999999995,
+       226
+      ],
+      "abstand": -18,
+      "text": "t_2 = 36,5 cm"
+     },
+     {
+      "t": "mass",
+      "von": [
+       486.54999999999995,
+       95
+      ],
+      "nach": [
+       486.54999999999995,
+       131
+      ],
+      "abstand": -26,
+      "text": "h = 60 cm"
+     }
+    ],
+    "a1": 0.12,
+    "a2": 0.1825
+   },
+   "felder": [
+    {
+     "id": "a1",
+     "label": "a_1",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 12,
+     "rechnung": "100*min(0.5*h, 0.5*t1)"
+    },
+    {
+     "id": "a2",
+     "label": "a_2",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 18.25,
+     "rechnung": "100*min(0.5*h, 0.5*t2)",
+     "fehler": [
+      {
+       "wert": 30,
+       "typ": "typisch",
+       "text": "Das ist $0{,}5\\,h$ – maßgebend ist hier aber $0{,}5\\,t_2$, weil er kleiner ist."
+      }
+     ]
+    },
+    {
+     "id": "leff",
+     "label": "l_{eff}",
+     "dim": "laenge",
+     "einheit": "m",
+     "wert": 6.3025,
+     "rechnung": "ln + min(0.5*h,0.5*t1) + min(0.5*h,0.5*t2)",
+     "tol": {
+      "rel": 0.002
+     },
+     "fehler": [
+      {
+       "wert": 6.24,
+       "typ": "typisch",
+       "text": "Die beiden Auflager sind verschieden – rechne $a_1$ und $a_2$ getrennt."
+      },
+      {
+       "wert": 6.6,
+       "typ": "typisch",
+       "text": "Du hast an beiden Seiten $0{,}5\\,h$ angesetzt. Vergleiche mit $0{,}5\\,t_i$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "leff - ln - (a1 + a2)/100"
+   ],
+   "tipps": [
+    "Bestimme für jedes Auflager einzeln das Minimum aus halber Balkenhöhe und halber Wanddicke.",
+    "$a_1 = \\min\\{30;\\ 12\\}\\,\\text{cm}$, $a_2 = \\min\\{30;\\ 18{,}25\\}\\,\\text{cm}$",
+    "$a_1 = 12\\,\\text{cm}$, $a_2 = 18{,}25\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$a_1 = \\min\\{0{,}5\\cdot 60;\\ 0{,}5\\cdot 24\\} = 12\\,\\text{cm}$",
+     "$a_2 = \\min\\{0{,}5\\cdot 60;\\ 0{,}5\\cdot 36{,}5\\} = 18{,}25\\,\\text{cm}$",
+     "$l_{eff} = 6{,}00 + 0{,}12 + 0{,}1825 = 6{,}3025\\,\\text{m} \\approx 6{,}30\\,\\text{m}$"
+    ],
+    "ergebnis": "$l_{eff} \\approx 6{,}30\\,\\text{m}$"
+   },
+   "skript": {
+    "abschnitt": "1.1.2, Abb. 1-4",
+    "seite": "6"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.2f",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K1.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Statisches System und Entwurf",
+   "text": "Wahr oder falsch?",
+   "aussage": "Das statische System eines Tragwerks hängt vollständig von Entwurf und Konstruktion ab.",
+   "richtig": true,
+   "begruendungen": [
+    {
+     "text": "Lagerung, Verbindungen und Abmessungen werden durch Entwurf und Konstruktion festgelegt – das Modell bildet sie ab.",
+     "richtig": true
+    },
+    {
+     "text": "Das statische System wird unabhängig vom Bauwerk nach Norm gewählt.",
+     "feedback": "Nein – es bildet das konkrete Bauwerk ab."
+    },
+    {
+     "text": "Das statische System ergibt sich allein aus den Lasten.",
+     "feedback": "Die Lasten wirken auf das System, legen es aber nicht fest."
+    }
+   ],
+   "tipps": [
+    "Skript S. 4: „Das statische System hängt vollständig von …“"
+   ],
+   "loesung": {
+    "text": "Wahr. Deshalb ist jeder statische Entwurf möglichst früh auf konstruktive und statische Machbarkeit zu prüfen."
+   },
+   "skript": {
+    "abschnitt": "1.1.2",
+    "seite": "4"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Axiome der Mechanik",
+   "text": "Ordne jedem Axiom seine Aussage zu.",
+   "paare": [
+    {
+     "links": "Axiom 1 – Trägheitssatz",
+     "rechts": "Ohne einwirkende Kräfte bleibt ein Körper in Ruhe oder gleichförmiger, geradliniger Bewegung."
+    },
+    {
+     "links": "Axiom 2 – Bewegungssatz",
+     "rechts": "$F = m\\cdot a$"
+    },
+    {
+     "links": "Axiom 3 – Reaktionssatz",
+     "rechts": "actio = reactio"
+    },
+    {
+     "links": "Axiom 4 – Kräfteparallelogramm",
+     "rechts": "Kräfte addieren sich vektoriell zur Resultierenden."
+    },
+    {
+     "links": "Axiom 5 – Verschiebungssatz",
+     "rechts": "Am Starrkörper darf eine Kraft entlang ihrer Wirkungslinie verschoben werden."
+    },
+    {
+     "links": "Axiom 6 – Gleichgewichtssatz",
+     "rechts": "Zwei gleich große, entgegengesetzte Kräfte auf derselben Wirkungslinie heben sich auf."
+    }
+   ],
+   "tipps": [
+    "Die Axiome 1–3 sind die drei NEWTONschen Axiome."
+   ],
+   "loesung": {
+    "text": "1 Trägheit · 2 $F = m\\cdot a$ · 3 actio = reactio · 4 Parallelogramm · 5 Verschiebung entlang der Wirkungslinie · 6 Gleichgewicht zweier Kräfte."
+   },
+   "skript": {
+    "abschnitt": "1.3",
+    "seite": "10–11"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3b",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Teilgebiete der Mechanik",
+   "text": "Wie heißt die Lehre von den Kräften an **nicht beschleunigten, starren** (undeformierbaren) Körpern?",
+   "optionen": [
+    {
+     "text": "Stereostatik (Starrkörperstatik)",
+     "richtig": true
+    },
+    {
+     "text": "Elastostatik",
+     "feedback": "Die Elastostatik (Festigkeitslehre) betrachtet verformbare Körper."
+    },
+    {
+     "text": "Kinematik",
+     "feedback": "Die Kinematik beschreibt den geometrischen und zeitlichen Bewegungsablauf."
+    },
+    {
+     "text": "Kinetik",
+     "feedback": "Die Kinetik verbindet Kräfte mit der verursachten Bewegung."
+    }
+   ],
+   "tipps": [
+    "„stereós“ (griech.) = starr."
+   ],
+   "loesung": {
+    "text": "Stereostatik. Die Elastostatik behandelt Kräfte und Verformungen am elastisch verformbaren Körper."
+   },
+   "skript": {
+    "abschnitt": "1.2.1",
+    "seite": "9"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3c",
+   "typ": "fkb",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freikörperbild einer Kiste",
+   "text": "Eine Kiste ($G = 2{,}0$ kN) steht auf dem Boden. Zeichne das **Freikörperbild der Kiste**: Welche Kräfte wirken **auf die Kiste**?",
+   "koordinaten": "S = Schwerpunkt der Kiste, B = Berührpunkt mit dem Boden.",
+   "szene": {
+    "breite": 460,
+    "hoehe": 280,
+    "titel": "Kiste auf dem Boden",
+    "elemente": [
+     {
+      "t": "wand",
+      "von": [
+       40,
+       200
+      ],
+      "nach": [
+       420,
+       200
+      ],
+      "richtung": 90
+     },
+     {
+      "t": "rechteck",
+      "x": 160,
+      "y": 110,
+      "b": 140,
+      "h": 90
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       230,
+       155
+      ],
+      "label": "S",
+      "lpos": [
+       14,
+       -10
+      ]
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       230,
+       200
+      ],
+      "label": "B",
+      "lpos": [
+       16,
+       14
+      ],
+      "offen": true
+     }
+    ]
+   },
+   "punkte": [
+    {
+     "id": "S",
+     "bei": [
+      230,
+      155
+     ],
+     "name": "Schwerpunkt S"
+    },
+    {
+     "id": "B",
+     "bei": [
+      230,
+      200
+     ],
+     "name": "Berührpunkt B"
+    }
+   ],
+   "palette": [
+    {
+     "id": "G",
+     "label": "G",
+     "art": "last",
+     "modus": "weg"
+    },
+    {
+     "id": "N",
+     "label": "N (Boden auf Kiste)",
+     "art": "reakt",
+     "modus": "zu"
+    },
+    {
+     "id": "K",
+     "label": "K (Kiste auf Boden)",
+     "art": "neutral",
+     "modus": "weg"
+    }
+   ],
+   "erwartet": [
+    {
+     "punkt": "S",
+     "labels": [
+      "G"
+     ],
+     "winkel": 90,
+     "hinweis": "Es fehlt die Gewichtskraft – sie greift im Schwerpunkt an.",
+     "richtungText": "Die Gewichtskraft wirkt senkrecht nach unten."
+    },
+    {
+     "punkt": "B",
+     "labels": [
+      "N"
+     ],
+     "winkel": 270,
+     "hinweis": "Es fehlt die Kraft, mit der der Boden die Kiste stützt (der Boden wurde ja weggeschnitten).",
+     "richtungText": "Der Boden drückt von unten gegen die Kiste – N zeigt nach oben."
+    }
+   ],
+   "extraText": "Die Kraft der Kiste auf den Boden wirkt **auf den Boden**, nicht auf die Kiste. Sie gehört nicht in das Freikörperbild der Kiste (actio = reactio: zwei verschiedene Körper).",
+   "tipps": [
+    "Schneide die Kiste gedanklich vom Boden los. Welche Bindung wurde entfernt und muss durch eine Kraft ersetzt werden?",
+    "Auf die Kiste wirken genau zwei Kräfte: die Gewichtskraft und die Kraft des Bodens.",
+    "G im Schwerpunkt nach unten, N im Berührpunkt nach oben (Axiom 6)."
+   ],
+   "loesung": {
+    "text": "Auf die Kiste wirken G = 2,0 kN (im Schwerpunkt, nach unten) und N = 2,0 kN (Boden auf Kiste, nach oben). Beide bilden eine Gleichgewichtsgruppe. Die Kraft K der Kiste auf den Boden ist das Reaktionspaar zu N und gehört ins Freikörperbild des Bodens.",
+    "skizze": {
+     "breite": 460,
+     "hoehe": 280,
+     "titel": "Kiste auf dem Boden",
+     "elemente": [
+      {
+       "t": "wand",
+       "von": [
+        40,
+        200
+       ],
+       "nach": [
+        420,
+        200
+       ],
+       "richtung": 90
+      },
+      {
+       "t": "rechteck",
+       "x": 160,
+       "y": 110,
+       "b": 140,
+       "h": 90
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        230,
+        155
+       ],
+       "label": "S",
+       "lpos": [
+        14,
+        -10
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        230,
+        155
+       ],
+       "winkel": 90,
+       "laenge": 70,
+       "modus": "weg",
+       "label": "G = 2,0 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        230,
+        200
+       ],
+       "winkel": 270,
+       "laenge": 60,
+       "art": "reakt",
+       "label": "N = 2,0 kN",
+       "lseite": "andere",
+       "lan": "start"
+      }
+     ]
+    }
+   },
+   "skript": {
+    "abschnitt": "1.3 (Schnittprinzip)",
+    "seite": "11–12"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "actio = reactio?",
+   "text": "Wahr oder falsch? Wähle die passende Begründung.",
+   "aussage": "Die Gewichtskraft G einer Kiste und die Kraft N, mit der der Boden die Kiste stützt, bilden ein actio-reactio-Paar (Axiom 3).",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Beide wirken auf denselben Körper (die Kiste); sie bilden eine Gleichgewichtsgruppe (Axiom 6). Das Reaktionspaar zu N ist die Kraft der Kiste auf den Boden.",
+     "richtig": true
+    },
+    {
+     "text": "G und N sind verschieden groß.",
+     "feedback": "Bei ruhender Kiste sind sie gleich groß – das ist nicht der Grund."
+    },
+    {
+     "text": "actio und reactio zeigen immer in dieselbe Richtung.",
+     "feedback": "actio und reactio sind entgegengesetzt gerichtet."
+    }
+   ],
+   "tipps": [
+    "An welchem Körper greifen die beiden Kräfte jeweils an?"
+   ],
+   "loesung": {
+    "text": "Falsch. actio-reactio-Paare greifen an **zwei verschiedenen** Körpern an. G und N wirken beide auf die Kiste und heben sich nach Axiom 6 auf."
+   },
+   "skript": {
+    "abschnitt": "1.3",
+    "seite": "10–11"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3e",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Schnittprinzip",
+   "text": "Welche Aussagen zum Schnittprinzip nach EULER sind richtig?",
+   "optionen": [
+    {
+     "text": "Der Körper wird gedanklich aus seiner Umgebung herausgeschnitten.",
+     "richtig": true
+    },
+    {
+     "text": "Jede entfernte Bindung wird durch eine Kraft ersetzt.",
+     "richtig": true
+    },
+    {
+     "text": "Der Schnitt darf auch mitten durch einen Körper geführt werden.",
+     "richtig": true
+    },
+    {
+     "text": "Nach dem Freischneiden darf der Körper den Boden noch berühren.",
+     "feedback": "Nach dem Freischneiden hat der Körper keine Berührung mehr mit seiner Umgebung."
+    },
+    {
+     "text": "Schnittkräfte werden nach Axiom 5 angetragen.",
+     "feedback": "Die freiwerdenden Kräfte werden nach dem **3. Axiom** (actio = reactio) angetragen."
+    }
+   ],
+   "tipps": [
+    "Lies die Beschreibung des Schnittprinzips auf S. 12."
+   ],
+   "loesung": {
+    "text": "Richtig sind die ersten drei Aussagen. Die freiwerdenden Kräfte werden nach actio = reactio angetragen; der freigeschnittene Körper berührt seine Umgebung nicht mehr."
+   },
+   "skript": {
+    "abschnitt": "1.3",
+    "seite": "12"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.3f",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K1.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Verschiebungssatz",
+   "text": "Wahr oder falsch?",
+   "aussage": "Bei einem verformbaren Balken darf eine Last beliebig entlang ihrer Wirkungslinie verschoben werden, ohne dass sich im Balken etwas ändert.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Axiom 5 gilt nur für Starrkörper. Beim verformbaren Körper ändert sich der Lastabtrag im Inneren.",
+     "richtig": true
+    },
+    {
+     "text": "Lasten dürfen nie verschoben werden – auch nicht am Starrkörper.",
+     "feedback": "Am Starrkörper ist das Verschieben entlang der Wirkungslinie erlaubt (Axiom 5)."
+    },
+    {
+     "text": "Die Aussage ist wahr, weil sich die Resultierende nicht ändert.",
+     "feedback": "Die äußere Wirkung bleibt nur beim Starrkörper gleich."
+    }
+   ],
+   "tipps": [
+    "Für welche Körper gilt Axiom 5?"
+   ],
+   "loesung": {
+    "text": "Falsch. Der Verschiebungssatz gilt für Starrkörper. Bei verformbaren Körpern ändert der Wechsel des Angriffspunkts den Lastabtrag (Skript S. 11)."
+   },
+   "skript": {
+    "abschnitt": "1.3",
+    "seite": "11"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.4"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wichte aus der Dichte",
+   "daten": {
+    "rho": 600,
+    "g": 10
+   },
+   "text": "Nadelholz habe die Dichte $\\rho = 600\\,\\text{kg/m}^3$. Wie groß ist seine Wichte $\\gamma$? (Bauwesen: $g = 10\\,\\text{m/s}^2$)",
+   "koordinaten": "Ergebnis in kN/m³.",
+   "felder": [
+    {
+     "id": "gamma",
+     "label": "\\gamma",
+     "dim": "wichte",
+     "einheit": "kN/m³",
+     "wert": 6,
+     "rechnung": "rho*g/1000",
+     "fehler": [
+      {
+       "wert": 5.886,
+       "typ": "g981",
+       "text": "Im Bauwesen wird mit $g = 10\\,\\text{m/s}^2$ gerechnet."
+      },
+      {
+       "wert": 0.6,
+       "typ": "typisch",
+       "text": "Das ist die Dichte in t/m³ – die Wichte ist eine Kraft je Volumen: mit g multiplizieren."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "gamma*1000/g - rho"
+   ],
+   "tipps": [
+    "Wichte = Gewichtskraft je Volumen: $\\gamma = \\rho\\cdot g$.",
+    "$600\\,\\text{kg/m}^3\\cdot 10\\,\\text{m/s}^2 = 6000\\,\\text{N/m}^3$",
+    "Jetzt noch N in kN umrechnen."
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\gamma = \\rho\\cdot g = 600\\cdot 10 = 6000\\,\\text{N/m}^3 = 6{,}0\\,\\text{kN/m}^3$"
+    ],
+    "ergebnis": "$\\gamma = 6{,}0\\,\\text{kN/m}^3$"
+   },
+   "skript": {
+    "abschnitt": "1.4.2–1.4.3",
+    "seite": "13"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4b",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.5"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freiheitsgrade in der Ebene",
+   "text": "Wie viele Freiheitsgrade hat ein starrer Körper in der Ebene?",
+   "optionen": [
+    {
+     "text": "3 – zwei Verschiebungen und eine Verdrehung",
+     "richtig": true
+    },
+    {
+     "text": "2 – zwei Verschiebungen",
+     "feedback": "Die Verdrehung um die y-Achse fehlt."
+    },
+    {
+     "text": "6 – drei Verschiebungen und drei Verdrehungen",
+     "feedback": "Das gilt im Raum."
+    },
+    {
+     "text": "1 – eine Verdrehung",
+     "feedback": "Auch Verschiebungen in x und z sind möglich."
+    }
+   ],
+   "tipps": [
+    "In der x-z-Ebene: $u_x$, $u_z$ und $\\varphi_y$."
+   ],
+   "loesung": {
+    "text": "In der Ebene: 3 Freiheitsgrade ($u_x$, $u_z$, $\\varphi_y$); im Raum: 6."
+   },
+   "skript": {
+    "abschnitt": "1.4.4",
+    "seite": "14"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4c",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K1.5"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Rechte-Hand- und Rechte-Faust-Regel",
+   "text": "Ordne zu (Abb. 1-14).",
+   "paare": [
+    {
+     "links": "Daumen",
+     "rechts": "x-Achse"
+    },
+    {
+     "links": "Zeigefinger",
+     "rechts": "y-Achse"
+    },
+    {
+     "links": "Mittelfinger",
+     "rechts": "z-Achse"
+    },
+    {
+     "links": "Gekrümmte Finger der Faust (Daumen in Achsrichtung)",
+     "rechts": "positiver Drehsinn um die Achse"
+    }
+   ],
+   "tipps": [
+    "Reihenfolge der Finger: Daumen, Zeige-, Mittelfinger ↔ x, y, z."
+   ],
+   "loesung": {
+    "text": "Rechte-Hand-Regel: Daumen x, Zeigefinger y, Mittelfinger z. Rechte-Faust-Regel: Daumen in positive Achsrichtung, die Finger zeigen den positiven Drehsinn."
+   },
+   "skript": {
+    "abschnitt": "1.4.4",
+    "seite": "14"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Gewicht einer Wasserfüllung",
+   "daten": {
+    "lx": 2,
+    "ly": 1.5,
+    "hw": 0.8,
+    "gw": 10
+   },
+   "text": "Ein Becken mit der Grundfläche $2{,}0\\,\\text{m} \\times 1{,}5\\,\\text{m}$ ist $0{,}80\\,\\text{m}$ hoch mit Wasser gefüllt. Berechne Volumen und Gewichtskraft der Füllung ($\\gamma_W = 10\\,\\text{kN/m}^3$).",
+   "koordinaten": "Volumen in m³, Kraft in kN.",
+   "felder": [
+    {
+     "id": "V",
+     "label": "V",
+     "dim": "volumen",
+     "einheit": "m³",
+     "wert": 2.4000000000000004,
+     "rechnung": "lx*ly*hw"
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 24,
+     "rechnung": "gw*lx*ly*hw",
+     "fehler": [
+      {
+       "wert": 2400,
+       "typ": "typisch",
+       "text": "Das ist die Masse in kg. Die Gewichtskraft ist $G = m\\cdot g$ bzw. $G = \\gamma\\cdot V$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "G - 1000*V*10/1000"
+   ],
+   "tipps": [
+    "Volumen = Grundfläche × Füllhöhe.",
+    "$G = \\gamma_W\\cdot V$",
+    "$V = 2{,}4\\,\\text{m}^3$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$V = 2{,}0\\cdot 1{,}5\\cdot 0{,}80 = 2{,}4\\,\\text{m}^3$",
+     "$G = \\gamma_W\\cdot V = 10\\cdot 2{,}4 = 24\\,\\text{kN}$",
+     "Kontrolle: $m = 1000\\cdot 2{,}4 = 2400\\,\\text{kg}$ → $G = 2400\\cdot 10\\,\\text{N} = 24\\,\\text{kN}$ ✓"
+    ],
+    "ergebnis": "$V = 2{,}4\\,\\text{m}^3$, $G = 24\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "1.4.2–1.4.3",
+    "seite": "13"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4e",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K1.5"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Vorzeichen in z-Richtung",
+   "text": "Wahr oder falsch?",
+   "aussage": "In der Statik der x-z-Ebene zeigt die z-Achse nach unten. Eine nach oben gerichtete Kraft hat deshalb eine negative z-Komponente.",
+   "richtig": true,
+   "begruendungen": [
+    {
+     "text": "Komponenten in negativer Achsrichtung bekommen ein negatives Vorzeichen (Skript S. 25).",
+     "richtig": true
+    },
+    {
+     "text": "Kräfte nach oben sind immer positiv, unabhängig vom Koordinatensystem.",
+     "feedback": "Das Vorzeichen hängt immer vom gewählten Koordinatensystem ab."
+    },
+    {
+     "text": "Die z-Achse zeigt in der Statik nach oben.",
+     "feedback": "Im Skript zeigt z nach unten (Abb. 3-4)."
+    }
+   ],
+   "tipps": [
+    "Wohin zeigt die positive z-Achse im Skript?"
+   ],
+   "loesung": {
+    "text": "Wahr. Mit z nach unten gilt: Kraftkomponenten nach oben sind negativ. Deshalb immer zuerst das Koordinatensystem festlegen."
+   },
+   "skript": {
+    "abschnitt": "1.4.4, 2.2",
+    "seite": "14, 25"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4f",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.5"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wohin zeigt die y-Achse?",
+   "text": "Im ebenen Koordinatensystem der Statik zeigt x nach rechts und z nach unten. Wohin zeigt die y-Achse, damit ein **Rechtssystem** entsteht (Rechte-Hand-Regel)?",
+   "optionen": [
+    {
+     "text": "Aus der Zeichenebene heraus (zum Betrachter) – Symbol ⊙",
+     "richtig": true,
+     "feedback": "Richtig – so ist es in Abb. 3-4 gezeichnet. (Hinweis: In einigen Skizzen des Übungsskripts steht das Symbol ⊠; für die Rechnung spielt das keine Rolle.)"
+    },
+    {
+     "text": "In die Zeichenebene hinein – Symbol ⊗",
+     "feedback": "Probier es mit der rechten Hand: Daumen nach rechts (x), Mittelfinger nach unten (z) – dann zeigt der Zeigefinger zu dir."
+    },
+    {
+     "text": "Nach oben",
+     "feedback": "Nach oben liegt in der Zeichenebene – y steht senkrecht auf der x-z-Ebene."
+    },
+    {
+     "text": "Nach links",
+     "feedback": "y steht senkrecht auf der x-z-Ebene."
+    }
+   ],
+   "tipps": [
+    "Rechte Hand: Daumen = x nach rechts, Mittelfinger = z nach unten. Wohin zeigt der Zeigefinger?"
+   ],
+   "loesung": {
+    "text": "Mit x nach rechts und z nach unten zeigt y aus der Zeichenebene heraus (⊙), wie in Abb. 3-4 des Skripts. Positive Drehungen um y (Rechte-Faust-Regel) erscheinen dann für den Betrachter gegen den Uhrzeigersinn – so sind auch die φ-Pfeile in den Skizzen gezeichnet."
+   },
+   "skript": {
+    "abschnitt": "1.4.4, Abb. 3-4",
+    "seite": "14, 30"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.4g",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.4"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Vom Eigengewicht zur Masse",
+   "daten": {
+    "gk": 7.5,
+    "l": 8
+   },
+   "text": "Ein Stahlbetonbalken der Länge $l = 8{,}0\\,\\text{m}$ belastet sich selbst mit der Linienlast $g_k = 7{,}5\\,\\text{kN/m}$. Wie groß sind seine gesamte Gewichtskraft, seine Masse in Tonnen und seine Querschnittsfläche ($\\gamma = 25\\,\\text{kN/m}^3$)?",
+   "koordinaten": "Bauwesen: $g = 10\\,\\text{m/s}^2$.",
+   "felder": [
+    {
+     "id": "G",
+     "label": "G",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 60,
+     "rechnung": "gk*l"
+    },
+    {
+     "id": "m",
+     "label": "m",
+     "dim": "masse",
+     "einheit": "t",
+     "wert": 6,
+     "rechnung": "gk*l*1000/10/1000",
+     "fehler": [
+      {
+       "wert": 60,
+       "typ": "typisch",
+       "text": "Das ist die Kraft in kN. Masse: $m = G/g$ – und 1 t ≙ 10 kN."
+      }
+     ]
+    },
+    {
+     "id": "A",
+     "label": "A",
+     "dim": "flaeche",
+     "einheit": "m²",
+     "wert": 0.3,
+     "rechnung": "gk/25"
+    }
+   ],
+   "probe": [
+    "m*1000*10/1000 - G",
+    "A*25*l - G"
+   ],
+   "tipps": [
+    "Gesamtgewicht = Linienlast × Länge. Merkhilfe: 1 t ≙ 10 kN.",
+    "$m = G/g$ und $A = g_k/\\gamma$",
+    "$G = 60\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$G = g_k\\cdot l = 7{,}5\\cdot 8{,}0 = 60\\,\\text{kN}$",
+     "$m = G/g = 60\\,000\\,\\text{N} / 10\\,\\text{m/s}^2 = 6000\\,\\text{kg} = 6{,}0\\,\\text{t}$",
+     "$A = g_k/\\gamma = 7{,}5/25 = 0{,}30\\,\\text{m}^2$ (z. B. $b/h = 50/60\\,\\text{cm}$)"
+    ],
+    "ergebnis": "$G = 60\\,\\text{kN}$, $m = 6{,}0\\,\\text{t}$, $A = 0{,}30\\,\\text{m}^2$"
+   },
+   "skript": {
+    "abschnitt": "1.4.1–1.4.3, 1.4.5",
+    "seite": "13, 15, 18"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.5a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K1.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Kraftarten und Einheiten",
+   "text": "Ordne jeder Kraftart ihre Dimension zu (Tab. 1-5).",
+   "paare": [
+    {
+     "links": "Einzelkraft (z. B. Nagel)",
+     "rechts": "kN"
+    },
+    {
+     "links": "Linienkraft / Streckenlast (z. B. Eigengewicht eines Balkens)",
+     "rechts": "kN/m"
+    },
+    {
+     "links": "Flächenkraft (z. B. Fußbodenaufbau)",
+     "rechts": "kN/m²"
+    },
+    {
+     "links": "Volumenkraft (z. B. Gewichtskraft je Volumen)",
+     "rechts": "kN/m³"
+    }
+   ],
+   "tipps": [
+    "Auf wie viele Dimensionen ist die Kraft verteilt?"
+   ],
+   "loesung": {
+    "text": "Einzelkraft [kN] · Linienkraft [kN/m] · Flächenkraft [kN/m²] · Volumenkraft [kN/m³]."
+   },
+   "skript": {
+    "abschnitt": "1.4.5, Tab. 1-5",
+    "seite": "18"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.5b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K1.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Maßstab im Kräfteplan",
+   "daten": {
+    "m": 10,
+    "lR": 4.5,
+    "F2": 28
+   },
+   "text": "Ein Kräfteplan ist im Maßstab 1 cm ≙ 10 kN gezeichnet. a) Ein Kraftpfeil ist 4,5 cm lang – wie groß ist die Kraft? b) Wie lang muss der Pfeil für $F_2 = 28\\,\\text{kN}$ werden?",
+   "koordinaten": "Kraft in kN, Länge in cm.",
+   "skizze": {
+    "breite": 360,
+    "hoehe": 120,
+    "titel": "Kraftpfeil im Kräfteplan",
+    "elemente": [
+     {
+      "t": "kraft",
+      "an": [
+       40,
+       60
+      ],
+      "winkel": 0,
+      "laenge": 270,
+      "modus": "weg",
+      "label": "F_1 = ?",
+      "lan": "mitte"
+     },
+     {
+      "t": "mass",
+      "von": [
+       40,
+       60
+      ],
+      "nach": [
+       310,
+       60
+      ],
+      "abstand": -26,
+      "text": "4,5 cm"
+     },
+     {
+      "t": "text",
+      "bei": [
+       300,
+       24
+      ],
+      "text": "1 cm ≙ 10 kN",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "F1",
+     "label": "F_1",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 45,
+     "rechnung": "lR*m"
+    },
+    {
+     "id": "l2",
+     "label": "l_2",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 2.8,
+     "rechnung": "F2/m"
+    }
+   ],
+   "probe": [
+    "F1/m - lR",
+    "l2*m - F2"
+   ],
+   "tipps": [
+    "Der Maßstab sagt: 1 cm Pfeillänge entspricht 10 kN.",
+    "Kraft = Länge × 10 kN/cm; Länge = Kraft : 10 kN/cm.",
+    "$F_1 = 4{,}5\\cdot 10 = 45\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "a) $F_1 = 4{,}5\\,\\text{cm}\\cdot 10\\,\\text{kN/cm} = 45\\,\\text{kN}$",
+     "b) $l_2 = 28\\,\\text{kN} : 10\\,\\text{kN/cm} = 2{,}8\\,\\text{cm}$"
+    ],
+    "ergebnis": "$F_1 = 45\\,\\text{kN}$, $l_2 = 2{,}8\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "1.4.5",
+    "seite": "16"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.5c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K1.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Negativer Kraftwert",
+   "text": "An einem Träger ist eine Kraft mit Pfeil **nach oben** und dem Wert $F = -12\\,\\text{kN}$ eingetragen. Welche Darstellung ist gleichwertig?",
+   "optionen": [
+    {
+     "text": "$F = 12\\,\\text{kN}$ mit Pfeil nach unten",
+     "richtig": true
+    },
+    {
+     "text": "$F = 12\\,\\text{kN}$ mit Pfeil nach oben",
+     "feedback": "Das Minuszeichen bedeutet: Die Kraft wirkt entgegen der Pfeilrichtung."
+    },
+    {
+     "text": "$F = -12\\,\\text{kN}$ mit Pfeil nach unten",
+     "feedback": "Damit würde die Kraft nach oben wirken."
+    },
+    {
+     "text": "Gar keine Kraft – negative Kräfte gibt es nicht.",
+     "feedback": "Negative Werte zeigen nur an, dass die Kraft gegen den gezeichneten Pfeil wirkt."
+    }
+   ],
+   "tipps": [
+    "Pfeilrichtung und Vorzeichen gehören zusammen."
+   ],
+   "loesung": {
+    "text": "$F = -12$ kN nach oben ≡ $F = 12$ kN nach unten (Skript S. 16). Am klarsten: Pfeil in tatsächlicher Richtung mit positivem Wert."
+   },
+   "skript": {
+    "abschnitt": "1.4.5",
+    "seite": "16"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.5d",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K1.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Was legt eine Kraft fest?",
+   "text": "Durch welche Eigenschaften ist eine Kraft vollständig bestimmt?",
+   "optionen": [
+    {
+     "text": "Betrag",
+     "richtig": true
+    },
+    {
+     "text": "Richtung (Wirkungslinie und Richtungssinn)",
+     "richtig": true
+    },
+    {
+     "text": "Angriffspunkt",
+     "richtig": true
+    },
+    {
+     "text": "Masse des Körpers",
+     "feedback": "Die Masse bestimmt die Gewichtskraft, ist aber keine Eigenschaft einer Kraft."
+    },
+    {
+     "text": "Farbe des Pfeils",
+     "feedback": "Die Farbe ist nur eine Zeichenkonvention."
+    }
+   ],
+   "tipps": [
+    "Eine Kraft ist ein gebundener Vektor."
+   ],
+   "loesung": {
+    "text": "Betrag, Richtung (Wirkungslinie + Richtungssinn) und Angriffspunkt. Mathematisch: gebundener Vektor."
+   },
+   "skript": {
+    "abschnitt": "1.4.5",
+    "seite": "15"
+   }
+  },
+  {
+   "kapitel": 1,
+   "id": "T1.5e",
+   "typ": "schritte",
+   "kompetenzen": [
+    "K1.6"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Seilkraft eines Krans zerlegen",
+   "daten": {
+    "F": 25,
+    "b": 60
+   },
+   "text": "Am Haken eines Krans zieht ein Seil mit $F = 25\\,\\text{kN}$ **nach links oben**, um $60°$ gegen die Horizontale geneigt. Zerlege die Kraft Schritt für Schritt in ihre Komponenten.",
+   "koordinaten": "x nach rechts positiv, z nach unten positiv. Der Winkel ist hier zur **Horizontalen** gegeben.",
+   "skizze": {
+    "breite": 400,
+    "hoehe": 280,
+    "titel": "Seilkraft nach links oben",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       330,
+       36
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       100,
+       210
+      ],
+      "nach": [
+       330,
+       210
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       260,
+       210
+      ],
+      "winkel": 240,
+      "laenge": 170,
+      "modus": "weg",
+      "label": "F = 25 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       260,
+       210
+      ],
+      "von": 180,
+      "bis": 240,
+      "r": 60,
+      "text": "60°"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       260,
+       210
+      ],
+      "label": "Haken",
+      "lpos": [
+       26,
+       14
+      ]
+     }
+    ]
+   },
+   "schritte": [
+    {
+     "titel": "Beträge der Komponenten",
+     "text": "Berechne zuerst nur die **Beträge** (ohne Vorzeichen).",
+     "aufgabe": {
+      "typ": "zahl",
+      "felder": [
+       {
+        "id": "ax",
+        "label": "|F_x|",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 12.500000000000004,
+        "rechnung": "F*cosd(b)",
+        "fehler": [
+         {
+          "wert": 21.650635094610966,
+          "typ": "sincos",
+          "text": "Sinus und Kosinus vertauscht: Der Winkel liegt an der Horizontalen an – die horizontale Komponente ist die Ankathete."
+         }
+        ]
+       },
+       {
+        "id": "az",
+        "label": "|F_z|",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 21.650635094610966,
+        "rechnung": "F*sind(b)",
+        "fehler": [
+         {
+          "wert": 12.500000000000004,
+          "typ": "sincos",
+          "text": "Sinus und Kosinus vertauscht: Die vertikale Komponente liegt dem Winkel gegenüber."
+         }
+        ]
+       }
+      ],
+      "probe": [
+       "ax*ax + az*az - 625"
+      ]
+     },
+     "loesung": "$|F_x| = 25\\cos 60° = 12{,}5\\,\\text{kN}$, $|F_z| = 25\\sin 60° = 21{,}65\\,\\text{kN}$"
+    },
+    {
+     "titel": "Vorzeichen",
+     "aufgabe": {
+      "typ": "auswahl",
+      "optionen": [
+       {
+        "text": "$F_x < 0$ und $F_z < 0$",
+        "richtig": true
+       },
+       {
+        "text": "$F_x > 0$ und $F_z > 0$",
+        "feedback": "Die Kraft zeigt nach links und nach oben."
+       },
+       {
+        "text": "$F_x < 0$ und $F_z > 0$",
+        "feedback": "Nach oben ist bei z nach unten **negativ**."
+       },
+       {
+        "text": "$F_x > 0$ und $F_z < 0$",
+        "feedback": "Nach links ist **negativ**."
+       }
+      ]
+     },
+     "loesung": "Nach links → $F_x < 0$; nach oben (z zeigt nach unten) → $F_z < 0$."
+    },
+    {
+     "titel": "Komponenten mit Vorzeichen",
+     "aufgabe": {
+      "typ": "zahl",
+      "felder": [
+       {
+        "id": "Fx",
+        "label": "F_x",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": -12.500000000000004,
+        "rechnung": "-F*cosd(b)"
+       },
+       {
+        "id": "Fz",
+        "label": "F_z",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": -21.650635094610966,
+        "rechnung": "-F*sind(b)"
+       }
+      ],
+      "probe": [
+       "Fx + 12.5",
+       "Fz + F*sind(b)"
+      ]
+     },
+     "loesung": "$F_x = -12{,}5\\,\\text{kN}$, $F_z = -21{,}65\\,\\text{kN}$"
+    },
+    {
+     "titel": "Probe",
+     "text": "Berechne aus den Komponenten wieder den Betrag der Kraft.",
+     "aufgabe": {
+      "typ": "zahl",
+      "felder": [
+       {
+        "id": "Rk",
+        "label": "\\sqrt{F_x^2+F_z^2}",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 25.000000000000004,
+        "rechnung": "hypot(F*cosd(b), F*sind(b))",
+        "fehler": [
+         {
+          "wert": 34.15063509461097,
+          "typ": "pythagoras",
+          "text": "Die Komponenten stehen senkrecht aufeinander – Pythagoras statt Summe."
+         }
+        ]
+       }
+      ],
+      "probe": [
+       "Rk - F"
+      ]
+     },
+     "loesung": "$\\sqrt{12{,}5^2 + 21{,}65^2} = 25{,}0\\,\\text{kN}$ ✓"
+    }
+   ],
+   "tipps": [
+    "Zuerst Beträge über das Kräftedreieck, dann die Vorzeichen aus der Pfeilrichtung.",
+    "$|F_x| = F\\cos\\beta$, $|F_z| = F\\sin\\beta$ (β zur Horizontalen)",
+    "Nach links und nach oben sind beide Komponenten negativ."
+   ],
+   "loesung": {
+    "schritte": [
+     "$|F_x| = 25\\cdot\\cos 60° = 12{,}5\\,\\text{kN}$, $|F_z| = 25\\cdot\\sin 60° = 21{,}65\\,\\text{kN}$",
+     "Vorzeichen: links → negativ, oben → negativ (z zeigt nach unten).",
+     "$F_x = -12{,}5\\,\\text{kN}$, $F_z = -21{,}65\\,\\text{kN}$",
+     "Probe: $\\sqrt{12{,}5^2 + 21{,}65^2} = 25{,}0\\,\\text{kN}$ ✓"
+    ]
+   },
+   "skript": {
+    "abschnitt": "1.4.5",
+    "seite": "17"
+   }
+  }
+ ],
+ "boss": {
+  "anzahl": 8,
+  "pool": [
+   "T1.1b",
+   "T1.1d",
+   "T1.1f",
+   "T1.2b",
+   "T1.2e",
+   "T1.2c",
+   "T1.3c",
+   "T1.3d",
+   "T1.3e",
+   "T1.3f",
+   "T1.4d",
+   "T1.4f",
+   "T1.4g",
+   "T1.4e",
+   "T1.5b",
+   "T1.5c",
+   "T1.5e"
+  ]
+ }
+}

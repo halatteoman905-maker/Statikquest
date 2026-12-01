@@ -1,0 +1,2947 @@
+{
+ "kapitel": 2,
+ "lektionen": [
+  {
+   "id": "L2.1",
+   "titel": "Zentrale Kräfte rechnerisch zusammenfassen",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "2, 2.1",
+    "seite": "19–21"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "1",
+     "inhalt": "Resultierende rechnerisch: $R_x = \\sum F_{ix}$, $R_z = \\sum F_{iz}$, $R = \\sqrt{R_x^2 + R_z^2}$, $\\alpha = \\arctan(R_x/R_z)$"
+    }
+   ],
+   "kernidee": {
+    "text": "Bei einem **zentralen Kräftesystem** schneiden sich die Wirkungslinien aller Kräfte in **einem Punkt** (Zentralpunkt) – etwa bei mehreren Schleppern, die an einem Schleppauge ziehen. Ein solches System kann einen Körper nur **verschieben**, aber nicht verdrehen.\n\n**Reduktion** heißt: Alle Kräfte werden durch **eine** Resultierende $R$ mit gleicher Wirkung ersetzt. Rechnerisch zerlegt man dazu jede Kraft in ihre x- und z-Komponente (mit Vorzeichen!), summiert getrennt und setzt die Summen wieder zusammen. Die Reihenfolge spielt keine Rolle.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 310,
+     "titel": "Drei Kräfte mit gemeinsamem Zentralpunkt A",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        36,
+        36
+       ]
+      },
+      {
+       "t": "linie",
+       "von": [
+        70,
+        160
+       ],
+       "nach": [
+        370,
+        160
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        160
+       ],
+       "winkel": 0,
+       "laenge": 100,
+       "modus": "weg",
+       "art": "last",
+       "label": "F_1",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        160
+       ],
+       "winkel": 315,
+       "laenge": 120,
+       "modus": "weg",
+       "art": "last",
+       "label": "F_2",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        160
+       ],
+       "winkel": 120,
+       "laenge": 90,
+       "modus": "weg",
+       "art": "last",
+       "label": "F_3",
+       "lan": "spitze"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        220,
+        160
+       ],
+       "label": "A",
+       "lpos": [
+        -12,
+        14
+       ]
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "$$R_x = \\sum_{i=1}^{n} F_{ix},\\qquad R_z = \\sum_{i=1}^{n} F_{iz}$$\n$$R = \\sqrt{R_x^2 + R_z^2},\\qquad \\alpha = \\arctan\\frac{R_x}{R_z}\\ \\ (\\text{zur z-Achse, Skript})$$\n**Vorzeichen der Komponenten beachten!** Die Richtung (Quadrant) liest man an den Vorzeichen von $R_x$ und $R_z$ ab – der Taschenrechner allein unterscheidet nicht zwischen gegenüberliegenden Quadranten."
+   },
+   "beispiel": {
+    "titel": "Zwei Kräfte tabellarisch zusammenfassen",
+    "text": "An einem Ring ziehen $F_1 = 20\\,\\text{kN}$ waagerecht nach rechts und $F_2 = 30\\,\\text{kN}$ nach rechts oben unter $45°$ zur Horizontalen. Gesucht ist die Resultierende.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 310,
+     "titel": "Zentrales Kräftesystem",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        36,
+        36
+       ]
+      },
+      {
+       "t": "linie",
+       "von": [
+        70,
+        160
+       ],
+       "nach": [
+        370,
+        160
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        160
+       ],
+       "winkel": 0,
+       "laenge": 100,
+       "modus": "weg",
+       "art": "last",
+       "label": "F_1 = 20 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        160
+       ],
+       "winkel": 315,
+       "laenge": 140,
+       "modus": "weg",
+       "art": "last",
+       "label": "F_2 = 30 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        160
+       ],
+       "von": -45,
+       "bis": 0,
+       "r": 48,
+       "text": "45°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        220,
+        160
+       ],
+       "label": "A",
+       "lpos": [
+        -12,
+        14
+       ]
+      }
+     ]
+    },
+    "schritte": [
+     "Komponenten (z nach unten!): $F_{1x} = 20$, $F_{1z} = 0$; $F_{2x} = 30\\cos 45° = 21{,}21$, $F_{2z} = -30\\sin 45° = -21{,}21$ (nach oben → negativ)",
+     "Summen: $R_x = 20 + 21{,}21 = 41{,}21\\,\\text{kN}$, $R_z = 0 - 21{,}21 = -21{,}21\\,\\text{kN}$",
+     "Betrag: $R = \\sqrt{41{,}21^2 + 21{,}21^2} = 46{,}35\\,\\text{kN}$",
+     "Richtung: $R_x > 0$, $R_z < 0$ → nach rechts oben; Winkel zur Horizontalen $\\beta = \\arctan(21{,}21/41{,}21) = 27{,}2°$",
+     "Kontrolle mit dem Kosinussatz (Winkel zwischen den Kräften 45°): $R^2 = 20^2 + 30^2 + 2\\cdot 20\\cdot 30\\cos 45° = 2148{,}5$ → $R = 46{,}35\\,\\text{kN}$ ✓"
+    ],
+    "ergebnis": "$R = 46{,}35\\,\\text{kN}$ nach rechts oben, $27{,}2°$ zur Horizontalen"
+   },
+   "fehler": [
+    {
+     "falsch": "$R = F_1 + F_2 = 50\\,\\text{kN}$",
+     "richtig": "Kräfte sind Vektoren – nur gleichgerichtete Kräfte dürfen einfach addiert werden. Sonst komponentenweise rechnen."
+    },
+    {
+     "falsch": "Nach oben gerichtete Kräfte positiv in z einsetzen.",
+     "richtig": "z zeigt nach unten: Komponenten nach oben (und nach links) sind negativ."
+    },
+    {
+     "falsch": "Den Winkel nur mit $\\arctan$ bestimmen und den Quadranten ignorieren.",
+     "richtig": "Die Vorzeichen von $R_x$ und $R_z$ legen fest, wohin $R$ zeigt."
+    }
+   ],
+   "aufgaben": [
+    "T2.1a",
+    "T2.1b",
+    "UE-1.1-A1",
+    "G2@1",
+    "T2.1c"
+   ]
+  },
+  {
+   "id": "L2.2",
+   "titel": "Lageplan und Kräfteplan (grafische Lösung)",
+   "dauer": 8,
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "22–24"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "1",
+     "inhalt": "Resultierende zeichnerisch: Krafteck mit gleichem Umfahrungssinn, $R$ vom Anfangs- zum Endpunkt"
+    }
+   ],
+   "kernidee": {
+    "text": "Die Resultierende lässt sich auch **zeichnerisch** bestimmen. Man unterscheidet:\n- den **Lageplan**: Er zeigt das Bauteil mit den Kräften an ihren Angriffspunkten,\n- den **Kräfteplan** (Krafteck): Er zeigt nur die Kräfte – maßstäblich und hintereinander gesetzt.\n\nIm Kräfteplan wählt man einen **Ursprung (A)** und einen **Maßstab** (z. B. 1 cm ≙ 10 kN) und zeichnet die Kräfte in Größe und Richtung **Spitze an Ende**. Die Resultierende führt vom **Anfangspunkt (A)** zum **Endpunkt (E)**. Die Reihenfolge ist beliebig – $R$ bleibt gleich. Probiere es aus.",
+    "viz": {
+     "id": "kraefteplan",
+     "optionen": {
+      "kraefte": [
+       {
+        "F": 30,
+        "w": -30
+       },
+       {
+        "F": 40,
+        "w": -70
+       },
+       {
+        "F": 20,
+        "w": 30
+       }
+      ]
+     }
+    }
+   },
+   "merke": {
+    "text": "1. Ursprung (A) wählen\n2. Maßstab festlegen, z. B. 1 cm ≙ 10 kN\n3. Kräfte maßstäblich hintereinander zeichnen (Spitze an Ende)\n4. Resultierende von (A) nach (E) einzeichnen, Länge messen und mit dem Maßstab umrechnen\n\nDie Reihenfolge der Kräfte ist beliebig."
+   },
+   "beispiel": {
+    "titel": "Zwei senkrecht zueinander stehende Kräfte",
+    "text": "$F_1 = 30\\,\\text{kN}$ wirkt waagerecht nach rechts, $F_2 = 40\\,\\text{kN}$ senkrecht nach unten. Bestimme $R$ im Maßstab 1 cm ≙ 10 kN.",
+    "skizze": {
+     "breite": 520,
+     "hoehe": 260,
+     "titel": "Lageplan und Kräfteplan",
+     "elemente": [
+      {
+       "t": "text",
+       "bei": [
+        110,
+        24
+       ],
+       "text": "Lageplan",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        80,
+        80
+       ],
+       "winkel": 0,
+       "laenge": 90,
+       "modus": "weg",
+       "label": "F_1",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        80,
+        80
+       ],
+       "winkel": 90,
+       "laenge": 120,
+       "modus": "weg",
+       "label": "F_2",
+       "lan": "spitze"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        80,
+        80
+       ]
+      },
+      {
+       "t": "linie",
+       "von": [
+        240,
+        30
+       ],
+       "nach": [
+        240,
+        240
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "text",
+       "bei": [
+        380,
+        24
+       ],
+       "text": "Kräfteplan (1 cm ≙ 10 kN)",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        300,
+        60
+       ],
+       "winkel": 0,
+       "laenge": 120,
+       "modus": "weg",
+       "label": "3 cm ≙ F_1",
+       "lan": "mitte"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        420,
+        60
+       ],
+       "winkel": 90,
+       "laenge": 160,
+       "modus": "weg",
+       "label": "4 cm ≙ F_2",
+       "lan": "mitte",
+       "lseite": "andere"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        300,
+        60
+       ],
+       "winkel": 53.13010235415598,
+       "laenge": 200,
+       "modus": "weg",
+       "art": "res",
+       "label": "R",
+       "lan": "mitte"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        300,
+        60
+       ],
+       "label": "(A)",
+       "lpos": [
+        -16,
+        -10
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        420,
+        220
+       ],
+       "label": "(E)",
+       "lpos": [
+        16,
+        8
+       ]
+      }
+     ]
+    },
+    "schritte": [
+     "Ursprung A wählen, Maßstab 1 cm ≙ 10 kN.",
+     "$F_1$ als 3,0 cm langen Pfeil nach rechts zeichnen, an seine Spitze $F_2$ als 4,0 cm langen Pfeil nach unten.",
+     "$R$ von A zum Endpunkt E: gemessen 5,0 cm → $R = 5{,}0\\cdot 10 = 50\\,\\text{kN}$.",
+     "Kontrolle rechnerisch: $R = \\sqrt{30^2 + 40^2} = 50\\,\\text{kN}$ ✓; Neigung $\\arctan(40/30) = 53{,}1°$ unter der Horizontalen."
+    ],
+    "ergebnis": "$R = 50\\,\\text{kN}$ nach rechts unten, $53{,}1°$ zur Horizontalen"
+   },
+   "fehler": [
+    {
+     "falsch": "Im Kräfteplan alle Kräfte vom selben Punkt aus zeichnen.",
+     "richtig": "Im Kräfteplan wird **Spitze an Ende** gezeichnet; vom gemeinsamen Punkt aus zeichnet man im Lageplan."
+    },
+    {
+     "falsch": "Die Resultierende von E nach A zeichnen.",
+     "richtig": "$R$ führt vom Anfangspunkt (A) zum Endpunkt (E). Die umgekehrte Kraft wäre die Gleichgewichtskraft."
+    },
+    {
+     "falsch": "Länge in cm als Ergebnis angeben.",
+     "richtig": "Die gemessene Länge mit dem Maßstab in kN umrechnen."
+    }
+   ],
+   "aufgaben": [
+    "T2.2a",
+    "T2.2b",
+    "T2.2c",
+    "VS-2.1-B2",
+    "T2.2d"
+   ]
+  },
+  {
+   "id": "L2.3",
+   "titel": "Eine Kraft in zwei Richtungen zerlegen",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "2.2",
+    "seite": "25–26"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "2",
+     "inhalt": "Kraftzerlegung zeichnerisch (Wirkungslinien durch Anfangs- und Endpunkt) und rechnerisch"
+    },
+    {
+     "anhang": "A7",
+     "seite": "1",
+     "inhalt": "Sinussatz und Kosinussatz für die nicht orthogonale Zerlegung"
+    }
+   ],
+   "kernidee": {
+    "text": "Die **Zerlegung** ist die Umkehrung der Reduktion. In der Ebene ist sie in **zwei** vorgegebene Richtungen eindeutig (im Raum in drei). Mehr Richtungen führen zu unendlich vielen Möglichkeiten. Sinnvoll sind die Richtungen der Koordinatenachsen oder der Stabachsen.\n\nBei **senkrechten** Richtungen nutzt man Sinus und Kosinus im rechtwinkligen Dreieck. Bei **schiefen** Richtungen konstruiert man das Kräfteparallelogramm: Durch Anfang (A) und Ende (E) von F werden die beiden Wirkungslinien gezeichnet – die Dreiecksseiten sind die Teilkräfte (Abb. 2-6). Rechnerisch liefert der **Sinussatz** im Kräftedreieck dasselbe.",
+    "viz": {
+     "id": "zerlegung"
+    }
+   },
+   "merke": {
+    "text": "Zerlegung in die Achsen (α von der z-Achse): $R_x = R\\sin\\alpha$, $R_z = R\\cos\\alpha$.\nPositive Koordinatenrichtung → +, negative → −.\n\nSchiefe Richtungen (Winkel $\\beta_1 < \\beta_F < \\beta_2$ zur Horizontalen), Sinussatz im Kräftedreieck:\n$$F_1 = F\\,\\frac{\\sin(\\beta_2-\\beta_F)}{\\sin(\\beta_2-\\beta_1)},\\qquad F_2 = F\\,\\frac{\\sin(\\beta_F-\\beta_1)}{\\sin(\\beta_2-\\beta_1)}$$\n(Der Sinussatz ist das mathematische Werkzeug für die Konstruktion aus Abb. 2-6.)"
+   },
+   "beispiel": {
+    "titel": "Zerlegung in zwei schiefe Richtungen",
+    "text": "Die Kraft $F = 50\\,\\text{kN}$ zeigt unter $40°$ zur Horizontalen nach rechts oben. Sie soll in die Richtungen $15°$ ($F_1$) und $75°$ ($F_2$) zerlegt werden.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 300,
+     "titel": "Zerlegung in zwei Richtungen",
+     "elemente": [
+      {
+       "t": "linie",
+       "von": [
+        120,
+        250
+       ],
+       "nach": [
+        400,
+        250
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "linie",
+       "von": [
+        120,
+        250
+       ],
+       "nach": [
+        400.1184896238298,
+        174.94247692026897
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        120,
+        250
+       ],
+       "nach": [
+        179.52838037357978,
+        27.837059953514284
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        120,
+        250
+       ],
+       "winkel": -40,
+       "laenge": 175,
+       "modus": "weg",
+       "label": "F = 50 kN",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        120,
+        250
+       ],
+       "winkel": -15,
+       "laenge": 116,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "F_1",
+       "lan": "spitze",
+       "gestrichelt": true
+      },
+      {
+       "t": "kraft",
+       "an": [
+        120,
+        250
+       ],
+       "winkel": -75,
+       "laenge": 85,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "F_2",
+       "lan": "spitze",
+       "gestrichelt": true
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        120,
+        250
+       ],
+       "von": -15,
+       "bis": 0,
+       "r": 130,
+       "text": "15°"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        120,
+        250
+       ],
+       "von": -40,
+       "bis": 0,
+       "r": 90,
+       "text": "40°"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        120,
+        250
+       ],
+       "von": -75,
+       "bis": 0,
+       "r": 50,
+       "text": "75°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        120,
+        250
+       ]
+      }
+     ]
+    },
+    "schritte": [
+     "Winkel im Kräftedreieck: Gegenüber $F_1$ liegt $75° - 40° = 35°$, gegenüber $F_2$ liegt $40° - 15° = 25°$, gegenüber $F$ liegt $180° - (75° - 15°) = 120°$ (Sinus wie $60°$).",
+     "$F_1 = 50\\cdot\\dfrac{\\sin 35°}{\\sin 60°} = 50\\cdot\\dfrac{0{,}5736}{0{,}8660} = 33{,}12\\,\\text{kN}$",
+     "$F_2 = 50\\cdot\\dfrac{\\sin 25°}{\\sin 60°} = 50\\cdot\\dfrac{0{,}4226}{0{,}8660} = 24{,}40\\,\\text{kN}$",
+     "Probe in x: $33{,}12\\cos 15° + 24{,}40\\cos 75° = 31{,}99 + 6{,}32 = 38{,}30 = 50\\cos 40°$ ✓"
+    ],
+    "ergebnis": "$F_1 = 33{,}12\\,\\text{kN}$, $F_2 = 24{,}40\\,\\text{kN}$"
+   },
+   "fehler": [
+    {
+     "falsch": "Bei schiefen Richtungen $F_1 = F\\cos(\\beta_F - \\beta_1)$ rechnen.",
+     "richtig": "Das ist die senkrechte Projektion – sie stimmt nur, wenn die beiden Richtungen senkrecht aufeinander stehen. Sonst Kräfteparallelogramm/Sinussatz."
+    },
+    {
+     "falsch": "Eine Kraft in drei Richtungen der Ebene „eindeutig“ zerlegen.",
+     "richtig": "In der Ebene ist die Zerlegung nur in **zwei** Richtungen eindeutig."
+    },
+    {
+     "falsch": "Die Winkel im Kräftedreieck vertauschen.",
+     "richtig": "Jeder Teilkraft liegt der Winkel zwischen F und der **anderen** Richtung gegenüber."
+    }
+   ],
+   "aufgaben": [
+    "T2.3a",
+    "G3@1",
+    "UE-1.1-A2",
+    "G3@2",
+    "T2.3b"
+   ]
+  },
+  {
+   "id": "L2.4",
+   "titel": "Gleichgewicht im zentralen Kräftesystem",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "3",
+     "inhalt": "Gleichgewicht: Krafteck geschlossen, $\\sum F_{ix} = 0$, $\\sum F_{iz} = 0$"
+    }
+   ],
+   "kernidee": {
+    "text": "Nach dem **Gleichgewichtssatz** (Axiom 6) ist ein Körper unter zwei Kräften im Gleichgewicht, wenn sie gleich groß, entgegengesetzt und auf einer Wirkungslinie sind – die Resultierende ist null. Der **Überlagerungssatz** (Axiom 7) erlaubt, beliebig viele weitere Gleichgewichtsgruppen hinzuzufügen, ohne die Wirkung zu ändern.\n\nGrafisch heißt Gleichgewicht: Das **Krafteck schließt sich**. Rechnerisch gibt es für ein zentrales ebenes System **zwei** Gleichgewichtsbedingungen – damit lassen sich **zwei** unbekannte Kräfte bestimmen, z. B. die Kräfte in zwei Seilen, die eine Last halten.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 300,
+     "titel": "Seilknoten",
+     "elemente": [
+      {
+       "t": "seil",
+       "von": [
+        90.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        326.06601717798213,
+        68.93398282201788
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "wand",
+       "von": [
+        65.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        115.0961894323342,
+        100.00000000000001
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "wand",
+       "von": [
+        301.06601717798213,
+        68.93398282201788
+       ],
+       "nach": [
+        351.06601717798213,
+        68.93398282201788
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        90.0961894323342,
+        100.00000000000001
+       ]
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        326.06601717798213,
+        68.93398282201788
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        220,
+        175
+       ],
+       "nach": [
+        220,
+        220
+       ]
+      },
+      {
+       "t": "rechteck",
+       "x": 196,
+       "y": 220,
+       "b": 48,
+       "h": 32
+      },
+      {
+       "t": "text",
+       "bei": [
+        252,
+        237
+       ],
+       "text": "G = 12 kN",
+       "anker": "start"
+      },
+      {
+       "t": "linie",
+       "von": [
+        130,
+        175
+       ],
+       "nach": [
+        310,
+        175
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": 180,
+       "bis": 210,
+       "r": 52,
+       "text": "30°"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": -45,
+       "bis": 0,
+       "r": 52,
+       "text": "45°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        220,
+        175
+       ],
+       "label": "K",
+       "lpos": [
+        0,
+        18
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        137.0480947161671,
+        131.5
+       ],
+       "text": "Seil 1",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        293.03300858899104,
+        115.96699141100893
+       ],
+       "text": "Seil 2",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 210,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_1",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 315,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_2",
+       "lan": "spitze"
+      }
+     ],
+     "K": [
+      220,
+      175
+     ]
+    }
+   },
+   "merke": {
+    "text": "$$\\sum_{i=1}^{n} F_{ix} = 0,\\qquad \\sum_{i=1}^{n} F_{iz} = 0$$\n**Vorgehen:**\n1. Koordinatensystem festlegen\n2. Freikörperbild zeichnen (Seile ziehen immer **vom Knoten weg**)\n3. alle bekannten und unbekannten Kräfte in x- und z-Komponenten zerlegen\n4. alle Kräfte eindeutig beschriftet eintragen\n5. Gleichgewichtsbedingungen aufstellen\n6. nach den Unbekannten auflösen (und mit einer Probe kontrollieren)"
+   },
+   "beispiel": {
+    "titel": "Lampe an zwei gleich geneigten Seilen",
+    "text": "Eine Last $G = 12\\,\\text{kN}$ hängt an zwei Seilen, die beide unter $30°$ gegen die Horizontale geneigt sind. Gesucht sind die Seilkräfte.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 300,
+     "titel": "Seilknoten",
+     "elemente": [
+      {
+       "t": "seil",
+       "von": [
+        90.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        349.9038105676658,
+        100.00000000000001
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "wand",
+       "von": [
+        65.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        115.0961894323342,
+        100.00000000000001
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "wand",
+       "von": [
+        324.9038105676658,
+        100.00000000000001
+       ],
+       "nach": [
+        374.9038105676658,
+        100.00000000000001
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        90.0961894323342,
+        100.00000000000001
+       ]
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        349.9038105676658,
+        100.00000000000001
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        220,
+        175
+       ],
+       "nach": [
+        220,
+        220
+       ]
+      },
+      {
+       "t": "rechteck",
+       "x": 196,
+       "y": 220,
+       "b": 48,
+       "h": 32
+      },
+      {
+       "t": "text",
+       "bei": [
+        252,
+        237
+       ],
+       "text": "G = 12 kN",
+       "anker": "start"
+      },
+      {
+       "t": "linie",
+       "von": [
+        130,
+        175
+       ],
+       "nach": [
+        310,
+        175
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": 180,
+       "bis": 210,
+       "r": 52,
+       "text": "30°"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": -30,
+       "bis": 0,
+       "r": 52,
+       "text": "30°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        220,
+        175
+       ],
+       "label": "K",
+       "lpos": [
+        0,
+        18
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        137.0480947161671,
+        131.5
+       ],
+       "text": "Seil 1",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        304.9519052838329,
+        131.5
+       ],
+       "text": "Seil 2",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 210,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_1",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 330,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_2",
+       "lan": "spitze"
+      }
+     ],
+     "K": [
+      220,
+      175
+     ]
+    },
+    "schritte": [
+     "Freikörperbild des Knotens: $G$ nach unten, $S_1$ nach links oben, $S_2$ nach rechts oben (Zug).",
+     "$\\sum X = 0:\\ -S_1\\cos 30° + S_2\\cos 30° = 0$ → $S_1 = S_2 = S$ (Symmetrie)",
+     "$\\sum Z = 0:\\ G - S_1\\sin 30° - S_2\\sin 30° = 0$ → $12 - 2S\\cdot 0{,}5 = 0$ → $S = 12\\,\\text{kN}$",
+     "Probe: Krafteck aus $G$, $S_1$, $S_2$ schließt sich – z-Komponenten $2\\cdot 12\\cdot\\sin 30° = 12\\,\\text{kN} = G$ ✓"
+    ],
+    "ergebnis": "$S_1 = S_2 = 12\\,\\text{kN}$ – bei nur $30°$ Neigung ist jede Seilkraft so groß wie die ganze Last!"
+   },
+   "fehler": [
+    {
+     "falsch": "Seilkräfte zum Knoten hin einzeichnen (Druck).",
+     "richtig": "Seile können nur **Zug** übertragen – im Freikörperbild zeigen Seilkräfte vom Knoten weg."
+    },
+    {
+     "falsch": "Je flacher die Seile, desto kleiner die Seilkräfte.",
+     "richtig": "Umgekehrt: Bei flachen Seilen trägt der Sinus wenig – die Seilkräfte werden groß ($S = G/(2\\sin\\beta)$ bei Symmetrie)."
+    },
+    {
+     "falsch": "Nur $\\sum Z = 0$ aufstellen.",
+     "richtig": "Für zwei Unbekannte braucht man **beide** Gleichgewichtsbedingungen."
+    }
+   ],
+   "aufgaben": [
+    "T2.4a",
+    "T2.4b",
+    "G5@1",
+    "UE-1.1-A3",
+    "T2.4c"
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "kapitel": 2,
+   "id": "T2.1a",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K2.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Was ist ein zentrales Kräftesystem?",
+   "text": "Wann spricht man von einem zentralen Kräftesystem?",
+   "optionen": [
+    {
+     "text": "Wenn sich die Wirkungslinien aller Kräfte in einem Punkt schneiden.",
+     "richtig": true
+    },
+    {
+     "text": "Wenn alle Kräfte gleich groß sind.",
+     "feedback": "Die Beträge spielen keine Rolle."
+    },
+    {
+     "text": "Wenn alle Kräfte parallel sind.",
+     "feedback": "Parallele Kräfte ohne Schnittpunkt sind ein allgemeines Kräftesystem (Kap. 3)."
+    },
+    {
+     "text": "Wenn die Kräfte im Schwerpunkt angreifen.",
+     "feedback": "Entscheidend ist der gemeinsame Schnittpunkt der Wirkungslinien."
+    }
+   ],
+   "tipps": [
+    "Skript S. 19: „… deren Wirkungslinien sich in einem Punkt (Zentralpunkt) schneiden.“"
+   ],
+   "loesung": {
+    "text": "Die Wirkungslinien schneiden sich in einem gemeinsamen Zentralpunkt. Ein solches System kann einen Körper nur verschieben, nicht verdrehen."
+   },
+   "skript": {
+    "abschnitt": "2",
+    "seite": "19"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.1b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K2.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Zwei senkrechte Kräfte",
+   "daten": {
+    "Fv": 12,
+    "Fh": 16
+   },
+   "text": "Am Punkt A greifen $F_1 = 12\\,\\text{kN}$ senkrecht nach unten und $F_2 = 16\\,\\text{kN}$ waagerecht nach rechts an. Bestimme $R_x$, $R_z$ und $R$.",
+   "koordinaten": "Koordinatensystem wie im Skript: **x nach rechts positiv, z nach unten positiv**. Winkel β werden zur Horizontalen gemessen.",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 310,
+    "titel": "Zentrales Kräftesystem",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       36,
+       36
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       70,
+       160
+      ],
+      "nach": [
+       370,
+       160
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 90,
+      "laenge": 90,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_1 = 12 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 0,
+      "laenge": 120,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_2 = 16 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       220,
+       160
+      ],
+      "label": "A",
+      "lpos": [
+       -12,
+       14
+      ]
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Rx",
+     "label": "R_x",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 16,
+     "rechnung": "Fh"
+    },
+    {
+     "id": "Rz",
+     "label": "R_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 12,
+     "rechnung": "Fv"
+    },
+    {
+     "id": "R",
+     "label": "R",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 20,
+     "rechnung": "hypot(Fh, Fv)",
+     "fehler": [
+      {
+       "wert": 28,
+       "typ": "skalar",
+       "text": "Kräfte sind Vektoren – die Beträge dürfen nicht einfach addiert werden."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "R*R - Rx*Rx - Rz*Rz"
+   ],
+   "tipps": [
+    "Welche Kraft hat nur eine x-, welche nur eine z-Komponente?",
+    "$R = \\sqrt{R_x^2 + R_z^2}$",
+    "$R_x = 16\\,\\text{kN}$, $R_z = +12\\,\\text{kN}$ (nach unten)"
+   ],
+   "loesung": {
+    "schritte": [
+     "$R_x = 16\\,\\text{kN}$, $R_z = 12\\,\\text{kN}$ (nach unten → positiv)",
+     "$R = \\sqrt{16^2 + 12^2} = 20\\,\\text{kN}$, Neigung $\\arctan(12/16) = 36{,}9°$ unter der Horizontalen"
+    ],
+    "ergebnis": "$R = 20\\,\\text{kN}$ nach rechts unten"
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "20"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.1c",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K2.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Kann ein zentrales System drehen?",
+   "text": "Wahr oder falsch?",
+   "aussage": "Ein zentrales Kräftesystem kann einen starren Körper verdrehen.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Alle Wirkungslinien gehen durch denselben Punkt – es entsteht kein Moment um diesen Punkt, nur eine Verschiebung.",
+     "richtig": true
+    },
+    {
+     "text": "Es kann ihn nur drehen, nicht verschieben.",
+     "feedback": "Genau umgekehrt."
+    },
+    {
+     "text": "Ob er sich dreht, hängt nur von der Größe der Kräfte ab.",
+     "feedback": "Entscheidend ist die Lage der Wirkungslinien."
+    }
+   ],
+   "tipps": [
+    "Skript S. 19, Abb. 2-1."
+   ],
+   "loesung": {
+    "text": "Falsch. Ein zentrales Kräftesystem kann einen Körper nur geradlinig verschieben (Translation), aber nicht drehen."
+   },
+   "skript": {
+    "abschnitt": "2",
+    "seite": "19"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.1d",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K2.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Tangens-Falle",
+   "text": "Die Komponenten einer Resultierenden sind $R_x = -10\\,\\text{kN}$ und $R_z = -10\\,\\text{kN}$. Der Taschenrechner liefert $\\arctan(R_z/R_x) = 45°$. Wohin zeigt die Resultierende?",
+   "koordinaten": "Koordinatensystem wie im Skript: **x nach rechts positiv, z nach unten positiv**. Winkel β werden zur Horizontalen gemessen.",
+   "optionen": [
+    {
+     "text": "Nach links oben, 45° zur Horizontalen",
+     "richtig": true
+    },
+    {
+     "text": "Nach rechts unten, 45° zur Horizontalen",
+     "feedback": "Der Quotient ist derselbe, aber beide Komponenten sind negativ: links (x < 0) und oben (z < 0)."
+    },
+    {
+     "text": "Nach rechts oben, 45° zur Horizontalen",
+     "feedback": "Prüfe das Vorzeichen von $R_x$."
+    },
+    {
+     "text": "Nach links unten, 45° zur Horizontalen",
+     "feedback": "z zeigt nach unten – negatives $R_z$ bedeutet nach oben."
+    }
+   ],
+   "tipps": [
+    "Der Arkustangens unterscheidet nicht zwischen gegenüberliegenden Quadranten. Schau auf die Vorzeichen."
+   ],
+   "loesung": {
+    "text": "R_x < 0 → links, R_z < 0 → oben (z nach unten). R zeigt nach links oben unter 45°; Betrag $R = \\sqrt{200} = 14{,}14$ kN."
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "20"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.2a",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K2.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Vorgehen im Kräfteplan",
+   "text": "Bringe die Arbeitsschritte zur grafischen Bestimmung der Resultierenden in die richtige Reihenfolge.",
+   "elemente": [
+    "Ursprung (A) wählen",
+    "Maßstab festlegen",
+    "erste Kraft maßstäblich antragen",
+    "nächste Kraft an die Pfeilspitze anhängen",
+    "Resultierende von (A) nach (E) einzeichnen",
+    "Länge messen und mit dem Maßstab umrechnen"
+   ],
+   "tipps": [
+    "Ohne Maßstab kann man nichts antragen; die Resultierende entsteht erst am Schluss."
+   ],
+   "loesung": {
+    "text": "Ursprung → Maßstab → Kräfte Spitze an Ende → R von A nach E → messen und umrechnen."
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "22"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.2b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K2.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Resultierende ablesen",
+   "daten": {
+    "m": 25,
+    "l": 6.2
+   },
+   "text": "Ein Kräfteplan ist im Maßstab 1 cm ≙ 25 kN gezeichnet. Die Strecke von (A) nach (E) misst 6,2 cm. Wie groß ist die Resultierende?",
+   "koordinaten": "Ergebnis in kN.",
+   "felder": [
+    {
+     "id": "R",
+     "label": "R",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 155,
+     "rechnung": "l*m"
+    }
+   ],
+   "probe": [
+    "R/m - l"
+   ],
+   "tipps": [
+    "1 cm entspricht 25 kN.",
+    "R = Länge × Maßstab",
+    "6,2 × 25 = ?"
+   ],
+   "loesung": {
+    "schritte": [
+     "$R = 6{,}2\\,\\text{cm}\\cdot 25\\,\\text{kN/cm} = 155\\,\\text{kN}$"
+    ]
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "22"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.2c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K2.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Reihenfolge im Krafteck",
+   "text": "Drei Kräfte werden im Kräfteplan einmal in der Reihenfolge F₁, F₂, F₃ und einmal in der Reihenfolge F₃, F₁, F₂ aneinandergesetzt. Was gilt für die Resultierende?",
+   "optionen": [
+    {
+     "text": "Sie ist in beiden Fällen gleich (Betrag und Richtung).",
+     "richtig": true
+    },
+    {
+     "text": "Nur der Betrag ist gleich, die Richtung ändert sich.",
+     "feedback": "Vektoraddition ist kommutativ – auch die Richtung bleibt gleich."
+    },
+    {
+     "text": "Sie hängt von der Reihenfolge ab.",
+     "feedback": "Das Krafteck sieht anders aus, A und E bleiben aber gleich (Abb. 2-3)."
+    },
+    {
+     "text": "Nur die erste Reihenfolge ist zulässig.",
+     "feedback": "Die Reihenfolge ist beliebig."
+    }
+   ],
+   "tipps": [
+    "Skript Abb. 2-3 zeigt drei verschiedene Reihenfolgen."
+   ],
+   "loesung": {
+    "text": "Die Reihenfolge ist beliebig – die Resultierende bleibt gleich (Vektoraddition)."
+   },
+   "skript": {
+    "abschnitt": "2.1, Abb. 2-3",
+    "seite": "19–20, 23"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.2d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K2.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lageplan oder Kräfteplan?",
+   "text": "Wahr oder falsch?",
+   "aussage": "Im Kräfteplan werden die Kräfte an ihren tatsächlichen Angriffspunkten am Bauteil gezeichnet.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Das ist der Lageplan. Im Kräfteplan werden die Kräfte maßstäblich hintereinander gesetzt (Spitze an Ende).",
+     "richtig": true
+    },
+    {
+     "text": "Im Kräfteplan werden gar keine Richtungen gezeichnet.",
+     "feedback": "Doch – Größe **und** Richtung werden maßstäblich übernommen."
+    },
+    {
+     "text": "Lage- und Kräfteplan sind dasselbe.",
+     "feedback": "Lageplan: Geometrie mit Angriffspunkten. Kräfteplan: nur die Kräfte im Kraftmaßstab."
+    }
+   ],
+   "tipps": [
+    "Skript S. 22: Lageplan und Kräfteplan nebeneinander."
+   ],
+   "loesung": {
+    "text": "Falsch – die Angriffspunkte zeigt der Lageplan. Im Kräfteplan (Krafteck) stehen die Kräfte Spitze an Ende."
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "22"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.2e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K2.2",
+    "K2.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Drei Kräfte zeichnerisch",
+   "daten": {
+    "F1": 25,
+    "F2": 40,
+    "F3": 20,
+    "b3": 45
+   },
+   "text": "Am Punkt A greifen $F_1 = 25\\,\\text{kN}$ waagerecht nach rechts, $F_2 = 40\\,\\text{kN}$ senkrecht nach unten und $F_3 = 20\\,\\text{kN}$ nach links oben unter $45°$ zur Horizontalen an. Zeichne den Kräfteplan im **Skizzenblock** (Maßstab 1 cm ≙ 10 kN) und trage die abgelesenen Werte ein. (Zeichengenauigkeit: Toleranz ±3 % bzw. ±2°.)",
+   "koordinaten": "β_R = Winkel der Resultierenden zur Horizontalen (0° bis 90°).",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 310,
+    "titel": "Zentrales Kräftesystem",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       36,
+       36
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       70,
+       160
+      ],
+      "nach": [
+       370,
+       160
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 0,
+      "laenge": 100,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_1 = 25 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 90,
+      "laenge": 130,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_2 = 40 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 225,
+      "laenge": 90,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_3 = 20 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       220,
+       160
+      ],
+      "von": 180,
+      "bis": 225,
+      "r": 62,
+      "text": "45°"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       220,
+       160
+      ],
+      "label": "A",
+      "lpos": [
+       -12,
+       14
+      ]
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "R",
+     "label": "R",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 28.04500613148402,
+     "rechnung": "hypot(F1 - F3*cosd(b3), F2 - F3*sind(b3))",
+     "tol": {
+      "rel": 0.03
+     }
+    },
+    {
+     "id": "bR",
+     "label": "\\beta_R",
+     "dim": "winkel",
+     "einheit": "°",
+     "wert": 67.22218774237722,
+     "rechnung": "atand((F2 - F3*sind(b3))/(F1 - F3*cosd(b3)))",
+     "tol": {
+      "abs": 2
+     }
+    }
+   ],
+   "probe": [
+    "R*cosd(bR) - (F1 - F3*cosd(b3))",
+    "R*sind(bR) - (F2 - F3*sind(b3))"
+   ],
+   "tipps": [
+    "Ursprung wählen, Kräfte Spitze an Ende: 2,5 cm nach rechts, 4,0 cm nach unten, 2,0 cm nach links oben (45°).",
+    "Rechnerische Kontrolle: $R_x = 25 - 20\\cos 45°$, $R_z = 40 - 20\\sin 45°$",
+    "$R_x = 10{,}86\\,\\text{kN}$, $R_z = 25{,}86\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "Kräfteplan: 2,5 cm → , 4,0 cm ↓, 2,0 cm ↖ (45°). Von A nach E messen: etwa 2,8 cm.",
+     "Rechnerisch: $R_x = 25 - 20\\cos 45° = 10{,}86\\,\\text{kN}$; $R_z = 40 - 20\\sin 45° = 25{,}86\\,\\text{kN}$",
+     "$R = \\sqrt{10{,}86^2 + 25{,}86^2} = 28{,}05\\,\\text{kN}$; $\\beta_R = \\arctan(25{,}86/10{,}86) = 67{,}2°$ (nach rechts unten)"
+    ],
+    "ergebnis": "$R \\approx 28\\,\\text{kN}$ nach rechts unten, $\\beta_R \\approx 67°$"
+   },
+   "skript": {
+    "abschnitt": "2.1",
+    "seite": "22–24"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.3a",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K2.3"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Eindeutige Zerlegung",
+   "text": "In wie viele vorgegebene Richtungen lässt sich eine Kraft **in der Ebene eindeutig** zerlegen?",
+   "optionen": [
+    {
+     "text": "In zwei Richtungen",
+     "richtig": true
+    },
+    {
+     "text": "In drei Richtungen",
+     "feedback": "Drei Richtungen sind im **Raum** eindeutig."
+    },
+    {
+     "text": "In beliebig viele Richtungen",
+     "feedback": "Möglich schon – aber dann nicht mehr eindeutig."
+    },
+    {
+     "text": "Nur in die Richtungen der Koordinatenachsen",
+     "feedback": "Die Richtungen dürfen beliebig sein, auch nicht senkrecht."
+    }
+   ],
+   "tipps": [
+    "Wie viele Gleichungen hat man in der Ebene für die Komponenten?"
+   ],
+   "loesung": {
+    "text": "Zwei Richtungen in der Ebene, drei im Raum. Bei mehr Richtungen gibt es unendlich viele Lösungen."
+   },
+   "skript": {
+    "abschnitt": "2.2",
+    "seite": "25"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.3b",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K2.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Projektion oder Parallelogramm?",
+   "text": "Wahr oder falsch?",
+   "aussage": "Auch bei nicht senkrecht aufeinander stehenden Richtungen gilt: Teilkraft = F · cos(Winkel zwischen F und der Richtung).",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Die Projektion liefert die Teilkräfte nur bei senkrechten Richtungen. Sonst gilt das Kräfteparallelogramm (z. B. Sinussatz).",
+     "richtig": true
+    },
+    {
+     "text": "Die Formel gilt immer, weil Kräfte Vektoren sind.",
+     "feedback": "Gerade weil die Teilkräfte zusammen F ergeben müssen, reicht die Projektion bei schiefen Richtungen nicht."
+    },
+    {
+     "text": "Bei schiefen Richtungen ist die Zerlegung unmöglich.",
+     "feedback": "Sie ist möglich und eindeutig (Abb. 2-6)."
+    }
+   ],
+   "tipps": [
+    "Zeichne das Parallelogramm: Sind die Seiten gleich den senkrechten Projektionen?"
+   ],
+   "loesung": {
+    "text": "Falsch. Bei schiefen Richtungen sind die Parallelogrammseiten nicht gleich den Projektionen. Konstruktion nach Abb. 2-6 bzw. Sinussatz im Kräftedreieck."
+   },
+   "skript": {
+    "abschnitt": "2.2, Abb. 2-6",
+    "seite": "26"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.3c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K2.3"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Zerlegung außerhalb des Winkels",
+   "text": "Eine Kraft F liegt **außerhalb** des Winkels, den die beiden vorgegebenen Wirkungslinien (Pfeilrichtungen) einschließen. Was gilt für die Teilkräfte, wenn man sie in den eingezeichneten Pfeilrichtungen positiv zählt?",
+   "optionen": [
+    {
+     "text": "Eine Teilkraft wird negativ – sie wirkt entgegen der eingezeichneten Richtung.",
+     "richtig": true
+    },
+    {
+     "text": "Beide Teilkräfte sind positiv und kleiner als F.",
+     "feedback": "Das gilt nur, wenn F zwischen den Richtungen liegt."
+    },
+    {
+     "text": "Die Zerlegung ist nicht möglich.",
+     "feedback": "Sie ist möglich, solange die Richtungen nicht parallel sind."
+    },
+    {
+     "text": "Beide Teilkräfte werden negativ.",
+     "feedback": "Dann läge −F zwischen den Richtungen. Probiere es in der Visualisierung von Lektion 2.3 aus."
+    }
+   ],
+   "tipps": [
+    "Probiere es in der interaktiven Zerlegung (Lektion 2.3) aus: Schiebe β_F über β_2 hinaus."
+   ],
+   "loesung": {
+    "text": "Eine Teilkraft wird negativ. Das Parallelogramm „klappt“ über die Wirkungslinie; die Teilkraft zeigt dann entgegen der angenommenen Pfeilrichtung."
+   },
+   "skript": {
+    "abschnitt": "2.2",
+    "seite": "25–26"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.4a",
+   "typ": "fkb",
+   "kompetenzen": [
+    "K2.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freikörperbild eines Seilknotens",
+   "text": "Eine Last G hängt am Knoten K, der von zwei Seilen gehalten wird. Schneide den Knoten frei und trage **alle Kräfte am Knoten** ein.",
+   "koordinaten": "Seile können nur ziehen. Die Last hängt über ein senkrechtes Seil am Knoten.",
+   "szene": {
+    "breite": 440,
+    "hoehe": 300,
+    "titel": "Seilknoten",
+    "elemente": [
+     {
+      "t": "seil",
+      "von": [
+       90.0961894323342,
+       100.00000000000001
+      ],
+      "nach": [
+       220,
+       175
+      ]
+     },
+     {
+      "t": "seil",
+      "von": [
+       326.06601717798213,
+       68.93398282201788
+      ],
+      "nach": [
+       220,
+       175
+      ]
+     },
+     {
+      "t": "wand",
+      "von": [
+       65.0961894323342,
+       100.00000000000001
+      ],
+      "nach": [
+       115.0961894323342,
+       100.00000000000001
+      ],
+      "richtung": 270
+     },
+     {
+      "t": "wand",
+      "von": [
+       301.06601717798213,
+       68.93398282201788
+      ],
+      "nach": [
+       351.06601717798213,
+       68.93398282201788
+      ],
+      "richtung": 270
+     },
+     {
+      "t": "gelenk",
+      "bei": [
+       90.0961894323342,
+       100.00000000000001
+      ]
+     },
+     {
+      "t": "gelenk",
+      "bei": [
+       326.06601717798213,
+       68.93398282201788
+      ]
+     },
+     {
+      "t": "seil",
+      "von": [
+       220,
+       175
+      ],
+      "nach": [
+       220,
+       220
+      ]
+     },
+     {
+      "t": "rechteck",
+      "x": 196,
+      "y": 220,
+      "b": 48,
+      "h": 32
+     },
+     {
+      "t": "text",
+      "bei": [
+       252,
+       237
+      ],
+      "text": "G = 12 kN",
+      "anker": "start"
+     },
+     {
+      "t": "linie",
+      "von": [
+       130,
+       175
+      ],
+      "nach": [
+       310,
+       175
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       220,
+       175
+      ],
+      "von": 180,
+      "bis": 210,
+      "r": 52,
+      "text": "30°"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       220,
+       175
+      ],
+      "von": -45,
+      "bis": 0,
+      "r": 52,
+      "text": "45°"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       220,
+       175
+      ],
+      "label": "K",
+      "lpos": [
+       0,
+       18
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       137.0480947161671,
+       131.5
+      ],
+      "text": "Seil 1",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       293.03300858899104,
+       115.96699141100893
+      ],
+      "text": "Seil 2",
+      "klasse": "klein"
+     }
+    ],
+    "K": [
+     220,
+     175
+    ]
+   },
+   "punkte": [
+    {
+     "id": "K",
+     "bei": [
+      220,
+      175
+     ],
+     "name": "Knoten K"
+    }
+   ],
+   "richtungen": [
+    210
+   ],
+   "palette": [
+    {
+     "id": "S1",
+     "label": "S_1",
+     "art": "schnitt",
+     "modus": "weg"
+    },
+    {
+     "id": "S2",
+     "label": "S_2",
+     "art": "schnitt",
+     "modus": "weg"
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "art": "last",
+     "modus": "weg"
+    }
+   ],
+   "erwartet": [
+    {
+     "punkt": "K",
+     "labels": [
+      "S1"
+     ],
+     "winkel": 210,
+     "richtungText": "S₁ wirkt entlang Seil 1 und zieht vom Knoten weg (nach links oben, 30° zur Horizontalen).",
+     "hinweis": "Seil 1 fehlt: Es wurde durchgeschnitten und muss durch die Seilkraft S₁ ersetzt werden."
+    },
+    {
+     "punkt": "K",
+     "labels": [
+      "S2"
+     ],
+     "winkel": 315,
+     "richtungText": "S₂ wirkt entlang Seil 2 und zieht vom Knoten weg (nach rechts oben, 45°).",
+     "hinweis": "Seil 2 fehlt: Ersetze es durch die Seilkraft S₂."
+    },
+    {
+     "punkt": "K",
+     "labels": [
+      "G"
+     ],
+     "winkel": 90,
+     "richtungText": "Die Last zieht über das senkrechte Seil nach unten.",
+     "hinweis": "Die Last fehlt: Das senkrechte Seil zur Last wurde geschnitten."
+    }
+   ],
+   "tipps": [
+    "Welche drei Seile wurden beim Freischneiden durchtrennt?",
+    "Jede Seilkraft liegt auf der Seilachse und zieht vom Knoten weg.",
+    "S₁ nach links oben (210°), S₂ nach rechts oben (315°), G nach unten."
+   ],
+   "loesung": {
+    "text": "Am Knoten wirken drei Kräfte eines zentralen Systems: S₁ entlang Seil 1 nach links oben, S₂ entlang Seil 2 nach rechts oben (beide Zug) und G nach unten.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 300,
+     "titel": "Seilknoten",
+     "elemente": [
+      {
+       "t": "seil",
+       "von": [
+        90.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        326.06601717798213,
+        68.93398282201788
+       ],
+       "nach": [
+        220,
+        175
+       ]
+      },
+      {
+       "t": "wand",
+       "von": [
+        65.0961894323342,
+        100.00000000000001
+       ],
+       "nach": [
+        115.0961894323342,
+        100.00000000000001
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "wand",
+       "von": [
+        301.06601717798213,
+        68.93398282201788
+       ],
+       "nach": [
+        351.06601717798213,
+        68.93398282201788
+       ],
+       "richtung": 270
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        90.0961894323342,
+        100.00000000000001
+       ]
+      },
+      {
+       "t": "gelenk",
+       "bei": [
+        326.06601717798213,
+        68.93398282201788
+       ]
+      },
+      {
+       "t": "seil",
+       "von": [
+        220,
+        175
+       ],
+       "nach": [
+        220,
+        220
+       ]
+      },
+      {
+       "t": "rechteck",
+       "x": 196,
+       "y": 220,
+       "b": 48,
+       "h": 32
+      },
+      {
+       "t": "text",
+       "bei": [
+        252,
+        237
+       ],
+       "text": "G = 12 kN",
+       "anker": "start"
+      },
+      {
+       "t": "linie",
+       "von": [
+        130,
+        175
+       ],
+       "nach": [
+        310,
+        175
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": 180,
+       "bis": 210,
+       "r": 52,
+       "text": "30°"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        220,
+        175
+       ],
+       "von": -45,
+       "bis": 0,
+       "r": 52,
+       "text": "45°"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        220,
+        175
+       ],
+       "label": "K",
+       "lpos": [
+        0,
+        18
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        137.0480947161671,
+        131.5
+       ],
+       "text": "Seil 1",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        293.03300858899104,
+        115.96699141100893
+       ],
+       "text": "Seil 2",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 210,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_1",
+       "lan": "spitze"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        220,
+        175
+       ],
+       "winkel": 315,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "schnitt",
+       "label": "S_2",
+       "lan": "spitze"
+      }
+     ],
+     "K": [
+      220,
+      175
+     ]
+    }
+   },
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.4b",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K2.4"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Vorgehen beim Gleichgewicht",
+   "text": "Bringe die Schritte zur Lösung einer Gleichgewichtsaufgabe in die Reihenfolge des Skripts.",
+   "elemente": [
+    "Orientierung des Koordinatensystems festlegen",
+    "Freikörperbild zeichnen",
+    "alle Kräfte in x- und z-Komponenten zerlegen",
+    "alle Kräfte eindeutig beschriftet einzeichnen",
+    "Gleichgewichtsbedingungen aufstellen",
+    "Gleichungen nach den unbekannten Kräften auflösen"
+   ],
+   "tipps": [
+    "Skript S. 27, „Vorgehensweise Gleichgewicht in der x-z Ebene“."
+   ],
+   "loesung": {
+    "text": "KS festlegen → FKB → zerlegen → einzeichnen → ΣF_ix = 0, ΣF_iz = 0 → auflösen."
+   },
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.4c",
+   "typ": "schritte",
+   "kompetenzen": [
+    "K2.4"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Seilkräfte Schritt für Schritt",
+   "daten": {
+    "G": 10,
+    "b1": 40,
+    "b2": 60
+   },
+   "text": "Eine Last $G = 10\\,\\text{kN}$ hängt am Knoten K. Seil 1 ist um $40°$, Seil 2 um $60°$ gegen die Horizontale geneigt. Bestimme die Seilkräfte Schritt für Schritt.",
+   "koordinaten": "Koordinatensystem wie im Skript: **x nach rechts positiv, z nach unten positiv**. Winkel β werden zur Horizontalen gemessen. Seilkräfte positiv als Zug.",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 300,
+    "titel": "Seilknoten",
+    "elemente": [
+     {
+      "t": "seil",
+      "von": [
+       105.0933335321533,
+       78.58185854701911
+      ],
+      "nach": [
+       220,
+       175
+      ]
+     },
+     {
+      "t": "seil",
+      "von": [
+       295,
+       45.0961894323342
+      ],
+      "nach": [
+       220,
+       175
+      ]
+     },
+     {
+      "t": "wand",
+      "von": [
+       80.0933335321533,
+       78.58185854701911
+      ],
+      "nach": [
+       130.09333353215328,
+       78.58185854701911
+      ],
+      "richtung": 270
+     },
+     {
+      "t": "wand",
+      "von": [
+       270,
+       45.0961894323342
+      ],
+      "nach": [
+       320,
+       45.0961894323342
+      ],
+      "richtung": 270
+     },
+     {
+      "t": "gelenk",
+      "bei": [
+       105.0933335321533,
+       78.58185854701911
+      ]
+     },
+     {
+      "t": "gelenk",
+      "bei": [
+       295,
+       45.0961894323342
+      ]
+     },
+     {
+      "t": "seil",
+      "von": [
+       220,
+       175
+      ],
+      "nach": [
+       220,
+       220
+      ]
+     },
+     {
+      "t": "rechteck",
+      "x": 196,
+      "y": 220,
+      "b": 48,
+      "h": 32
+     },
+     {
+      "t": "text",
+      "bei": [
+       252,
+       237
+      ],
+      "text": "G = 10 kN",
+      "anker": "start"
+     },
+     {
+      "t": "linie",
+      "von": [
+       130,
+       175
+      ],
+      "nach": [
+       310,
+       175
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       220,
+       175
+      ],
+      "von": 180,
+      "bis": 220,
+      "r": 52,
+      "text": "40°"
+     },
+     {
+      "t": "winkel",
+      "bei": [
+       220,
+       175
+      ],
+      "von": -60,
+      "bis": 0,
+      "r": 52,
+      "text": "60°"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       220,
+       175
+      ],
+      "label": "K",
+      "lpos": [
+       0,
+       18
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       144.54666676607664,
+       120.79092927350956
+      ],
+      "text": "Seil 1",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       277.5,
+       104.0480947161671
+      ],
+      "text": "Seil 2",
+      "klasse": "klein"
+     }
+    ],
+    "K": [
+     220,
+     175
+    ]
+   },
+   "schritte": [
+    {
+     "titel": "Freikörperbild",
+     "text": "Trage alle Kräfte am Knoten ein.",
+     "aufgabe": {
+      "typ": "fkb",
+      "szene": {
+       "breite": 440,
+       "hoehe": 300,
+       "titel": "Seilknoten",
+       "elemente": [
+        {
+         "t": "seil",
+         "von": [
+          105.0933335321533,
+          78.58185854701911
+         ],
+         "nach": [
+          220,
+          175
+         ]
+        },
+        {
+         "t": "seil",
+         "von": [
+          295,
+          45.0961894323342
+         ],
+         "nach": [
+          220,
+          175
+         ]
+        },
+        {
+         "t": "wand",
+         "von": [
+          80.0933335321533,
+          78.58185854701911
+         ],
+         "nach": [
+          130.09333353215328,
+          78.58185854701911
+         ],
+         "richtung": 270
+        },
+        {
+         "t": "wand",
+         "von": [
+          270,
+          45.0961894323342
+         ],
+         "nach": [
+          320,
+          45.0961894323342
+         ],
+         "richtung": 270
+        },
+        {
+         "t": "gelenk",
+         "bei": [
+          105.0933335321533,
+          78.58185854701911
+         ]
+        },
+        {
+         "t": "gelenk",
+         "bei": [
+          295,
+          45.0961894323342
+         ]
+        },
+        {
+         "t": "seil",
+         "von": [
+          220,
+          175
+         ],
+         "nach": [
+          220,
+          220
+         ]
+        },
+        {
+         "t": "rechteck",
+         "x": 196,
+         "y": 220,
+         "b": 48,
+         "h": 32
+        },
+        {
+         "t": "text",
+         "bei": [
+          252,
+          237
+         ],
+         "text": "G = 10 kN",
+         "anker": "start"
+        },
+        {
+         "t": "linie",
+         "von": [
+          130,
+          175
+         ],
+         "nach": [
+          310,
+          175
+         ],
+         "stil": "hilf"
+        },
+        {
+         "t": "winkel",
+         "bei": [
+          220,
+          175
+         ],
+         "von": 180,
+         "bis": 220,
+         "r": 52,
+         "text": "40°"
+        },
+        {
+         "t": "winkel",
+         "bei": [
+          220,
+          175
+         ],
+         "von": -60,
+         "bis": 0,
+         "r": 52,
+         "text": "60°"
+        },
+        {
+         "t": "punkt",
+         "bei": [
+          220,
+          175
+         ],
+         "label": "K",
+         "lpos": [
+          0,
+          18
+         ]
+        },
+        {
+         "t": "text",
+         "bei": [
+          144.54666676607664,
+          120.79092927350956
+         ],
+         "text": "Seil 1",
+         "klasse": "klein"
+        },
+        {
+         "t": "text",
+         "bei": [
+          277.5,
+          104.0480947161671
+         ],
+         "text": "Seil 2",
+         "klasse": "klein"
+        }
+       ],
+       "K": [
+        220,
+        175
+       ]
+      },
+      "punkte": [
+       {
+        "id": "K",
+        "bei": [
+         220,
+         175
+        ],
+        "name": "Knoten K"
+       }
+      ],
+      "richtungen": [
+       220,
+       300
+      ],
+      "palette": [
+       {
+        "id": "S1",
+        "label": "S_1",
+        "art": "schnitt",
+        "modus": "weg"
+       },
+       {
+        "id": "S2",
+        "label": "S_2",
+        "art": "schnitt",
+        "modus": "weg"
+       },
+       {
+        "id": "G",
+        "label": "G",
+        "art": "last",
+        "modus": "weg"
+       }
+      ],
+      "erwartet": [
+       {
+        "punkt": "K",
+        "labels": [
+         "S1"
+        ],
+        "winkel": 220,
+        "richtungText": "S₁ zieht entlang Seil 1 vom Knoten weg (220°)."
+       },
+       {
+        "punkt": "K",
+        "labels": [
+         "S2"
+        ],
+        "winkel": 300,
+        "richtungText": "S₂ zieht entlang Seil 2 vom Knoten weg (300°)."
+       },
+       {
+        "punkt": "K",
+        "labels": [
+         "G"
+        ],
+        "winkel": 90
+       }
+      ]
+     },
+     "loesung": "S₁ nach links oben (40°), S₂ nach rechts oben (60°), G nach unten."
+    },
+    {
+     "titel": "Gleichgewichtsbedingungen",
+     "aufgabe": {
+      "typ": "auswahl",
+      "optionen": [
+       {
+        "text": "$\\sum X:\\ -S_1\\cos 40° + S_2\\cos 60° = 0$ und $\\sum Z:\\ G - S_1\\sin 40° - S_2\\sin 60° = 0$",
+        "richtig": true
+       },
+       {
+        "text": "$\\sum X:\\ -S_1\\sin 40° + S_2\\sin 60° = 0$ und $\\sum Z:\\ G - S_1\\cos 40° - S_2\\cos 60° = 0$",
+        "feedback": "Sinus und Kosinus vertauscht – die Winkel liegen an der Horizontalen an."
+       },
+       {
+        "text": "$\\sum X:\\ S_1\\cos 40° + S_2\\cos 60° = 0$ und $\\sum Z:\\ G + S_1\\sin 40° + S_2\\sin 60° = 0$",
+        "feedback": "Vorzeichen prüfen: S₁ zeigt nach links (−x), beide Seilkräfte zeigen nach oben (−z)."
+       },
+       {
+        "text": "$\\sum Z:\\ G - S_1 - S_2 = 0$",
+        "feedback": "Die Seile sind geneigt – nur ihre z-Komponenten tragen G. Außerdem fehlt ΣX."
+       }
+      ]
+     },
+     "loesung": "$\\sum X = 0:\\ -S_1\\cos 40° + S_2\\cos 60° = 0$; $\\sum Z = 0:\\ G - S_1\\sin 40° - S_2\\sin 60° = 0$"
+    },
+    {
+     "titel": "Auflösen",
+     "aufgabe": {
+      "typ": "zahl",
+      "felder": [
+       {
+        "id": "S1",
+        "label": "S_1",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 5.077133059428726,
+        "rechnung": "G*cosd(b2)/sind(b1+b2)",
+        "fehler": [
+         {
+          "wert": 7.778619134302062,
+          "typ": "vertauscht",
+          "text": "Das ist S₂ – das steilere Seil trägt mehr."
+         }
+        ]
+       },
+       {
+        "id": "S2",
+        "label": "S_2",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 7.778619134302062,
+        "rechnung": "G*cosd(b1)/sind(b1+b2)",
+        "fehler": [
+         {
+          "wert": 5.077133059428726,
+          "typ": "vertauscht",
+          "text": "Das ist S₁."
+         }
+        ]
+       }
+      ],
+      "probe": [
+       "-S1*cosd(b1) + S2*cosd(b2)",
+       "G - S1*sind(b1) - S2*sind(b2)"
+      ]
+     },
+     "loesung": "Aus ΣX: $S_1 = S_2\\cos 60°/\\cos 40°$; in ΣZ einsetzen → $S_2 = \\dfrac{G\\cos 40°}{\\sin 100°} = 7{,}78\\,\\text{kN}$, $S_1 = \\dfrac{G\\cos 60°}{\\sin 100°} = 5{,}08\\,\\text{kN}$"
+    },
+    {
+     "titel": "Probe",
+     "text": "Kontrolliere mit der Summe der z-Komponenten der Seilkräfte.",
+     "aufgabe": {
+      "typ": "zahl",
+      "felder": [
+       {
+        "id": "P",
+        "label": "S_1\\sin 40° + S_2\\sin 60°",
+        "dim": "kraft",
+        "einheit": "kN",
+        "wert": 10,
+        "rechnung": "(G*cosd(b2)/sind(b1+b2))*sind(b1) + (G*cosd(b1)/sind(b1+b2))*sind(b2)"
+       }
+      ],
+      "probe": [
+       "P - G"
+      ]
+     },
+     "loesung": "$5{,}08\\cdot 0{,}643 + 7{,}78\\cdot 0{,}866 = 3{,}26 + 6{,}74 = 10{,}0\\,\\text{kN} = G$ ✓"
+    }
+   ],
+   "tipps": [
+    "Zentrales System mit zwei Unbekannten → zwei Gleichgewichtsbedingungen.",
+    "Seile ziehen vom Knoten weg: S₁ hat negative x- und z-Komponenten, S₂ positive x- und negative z-Komponente.",
+    "$S_1 = \\dfrac{G\\cos\\beta_2}{\\sin(\\beta_1+\\beta_2)}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "FKB: S₁ (links oben, 40°), S₂ (rechts oben, 60°), G (unten).",
+     "$\\sum X = 0:\\ -S_1\\cos 40° + S_2\\cos 60° = 0$",
+     "$\\sum Z = 0:\\ 10 - S_1\\sin 40° - S_2\\sin 60° = 0$",
+     "$S_1 = 5{,}08\\,\\text{kN}$, $S_2 = 7{,}78\\,\\text{kN}$",
+     "Probe: $5{,}08\\sin 40° + 7{,}78\\sin 60° = 10{,}0\\,\\text{kN}$ ✓"
+    ]
+   },
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.4d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K2.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Flache Seile",
+   "text": "Wahr oder falsch?",
+   "aussage": "Hängt eine Last symmetrisch an zwei Seilen, werden die Seilkräfte kleiner, je flacher die Seile gespannt sind.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Aus $\\sum Z = 0$ folgt $S = G/(2\\sin\\beta)$ – bei kleinem β werden die Seilkräfte groß.",
+     "richtig": true
+    },
+    {
+     "text": "Flache Seile sind länger und tragen deshalb mehr.",
+     "feedback": "Die Seillänge spielt im Gleichgewicht keine Rolle – nur der Winkel."
+    },
+    {
+     "text": "Die Seilkräfte sind unabhängig vom Winkel immer G/2.",
+     "feedback": "Nur bei senkrechten Seilen (β = 90°)."
+    }
+   ],
+   "tipps": [
+    "Stelle ΣZ = 0 für den symmetrischen Fall auf."
+   ],
+   "loesung": {
+    "text": "Falsch. $S = G/(2\\sin\\beta)$: Bei β = 90° ist $S = G/2$, bei β = 30° schon $S = G$, bei β = 10° etwa $2{,}9\\,G$."
+   },
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   }
+  },
+  {
+   "kapitel": 2,
+   "id": "T2.4e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K2.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Gleichgewichtskraft bestimmen",
+   "daten": {
+    "F1": 15,
+    "F2": 20
+   },
+   "text": "An einem Ring ziehen $F_1 = 15\\,\\text{kN}$ waagerecht nach rechts und $F_2 = 20\\,\\text{kN}$ senkrecht nach oben. Welche Kraft G hält den Ring im Gleichgewicht? Gib $G_x$, $G_z$ und den Betrag $G$ an.",
+   "koordinaten": "Koordinatensystem wie im Skript: **x nach rechts positiv, z nach unten positiv**. Winkel β werden zur Horizontalen gemessen.",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 310,
+    "titel": "Zentrales Kräftesystem",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       36,
+       36
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       70,
+       160
+      ],
+      "nach": [
+       370,
+       160
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 0,
+      "laenge": 100,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_1 = 15 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 270,
+      "laenge": 120,
+      "modus": "weg",
+      "art": "last",
+      "label": "F_2 = 20 kN",
+      "lan": "spitze"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       220,
+       160
+      ],
+      "winkel": 126.86989764584402,
+      "laenge": 110,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "G = ?",
+      "lan": "spitze",
+      "gestrichelt": true
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       220,
+       160
+      ],
+      "label": "A",
+      "lpos": [
+       -12,
+       14
+      ]
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Gx",
+     "label": "G_x",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": -15,
+     "rechnung": "-F1"
+    },
+    {
+     "id": "Gz",
+     "label": "G_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 20,
+     "rechnung": "F2",
+     "fehler": []
+    },
+    {
+     "id": "G",
+     "label": "G",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 25,
+     "rechnung": "hypot(F1, F2)"
+    }
+   ],
+   "probe": [
+    "F1 + Gx",
+    "-F2 + Gz",
+    "G*G - Gx*Gx - Gz*Gz"
+   ],
+   "tipps": [
+    "Gleichgewicht: $\\sum F_{ix} = 0$ und $\\sum F_{iz} = 0$ – einschließlich G.",
+    "$15 + G_x = 0$ und $-20 + G_z = 0$ (F₂ zeigt nach oben → negativ)",
+    "$G_x = -15\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\sum X = 0:\\ 15 + G_x = 0$ → $G_x = -15\\,\\text{kN}$ (nach links)",
+     "$\\sum Z = 0:\\ -20 + G_z = 0$ → $G_z = +20\\,\\text{kN}$ (nach unten)",
+     "$G = \\sqrt{15^2 + 20^2} = 25\\,\\text{kN}$, nach links unten, $\\arctan(20/15) = 53{,}1°$ zur Horizontalen"
+    ],
+    "ergebnis": "$G = 25\\,\\text{kN}$ nach links unten"
+   },
+   "skript": {
+    "abschnitt": "2.3",
+    "seite": "27"
+   }
+  }
+ ],
+ "boss": {
+  "anzahl": 8,
+  "pool": [
+   "T2.1b",
+   "T2.1c",
+   "T2.1d",
+   "T2.2b",
+   "T2.2c",
+   "T2.2d",
+   "T2.2e",
+   "T2.3b",
+   "T2.3c",
+   "T2.4a",
+   "T2.4c",
+   "T2.4d",
+   "T2.4e",
+   "UE-1.1-A1",
+   "UE-1.1-A2",
+   "UE-1.1-A3",
+   "VS-2.1-B1"
+  ]
+ }
+}

@@ -1,0 +1,326 @@
+{
+  "version": "2026-12-01",
+  "quelle": "Vorlesungsskript Baustatik 1 (GB-S1), FH Potsdam, Rev. 02 vom 01.09.2026",
+  "hilfsmittel": {
+    "titel": "Hilfsmittel zur Klausur Baustatik 1 (GB-S1)",
+    "stand": "Rev. 01 vom 01.10.2025 (gültig ab WS 25)",
+    "anhaenge": {
+      "A1": "Griechisches Alphabet",
+      "A2": "Schnittgrößenkonvention und Koordinatensystem",
+      "A3": "Rand- bzw. Lagerungsbedingungen",
+      "A4": "Zusammenhang von Schnittgrößen und äußerer Belastung",
+      "A5": "Reduktion von verteilten Lasten",
+      "A6": "Schnittgrößen und Auflager einfacher Systeme",
+      "A7": "Trigonometrie",
+      "A8": "Zentrale und allgemeine Kräftesysteme",
+      "A9": "Festigkeitslehre Stäbe",
+      "A10": "Festigkeitslehre Biegung",
+      "BT": "Auszüge Bautabellen: Durchbiegungen (S. 4.25), Stahlbauprofile (S. 8.159–8.175)"
+    }
+  },
+  "kapitel": [
+    {
+      "nr": 1,
+      "titel": "Grundlagen",
+      "seiten": "S. 1–18",
+      "datei": "kapitel-01.json",
+      "kompetenzen": [
+        {
+          "id": "K1.1",
+          "titel": "Aufgaben und Nachweise der Tragwerksplanung zuordnen (GZT/GZG)"
+        },
+        {
+          "id": "K1.2",
+          "titel": "Tragwerk in ein statisches System überführen (Tragwerksart, Stützweite, Lastabtrag)"
+        },
+        {
+          "id": "K1.3",
+          "titel": "Axiome der Mechanik und Schnittprinzip anwenden"
+        },
+        {
+          "id": "K1.4",
+          "titel": "Einheiten umrechnen, Gewichtskräfte und Linienlasten berechnen"
+        },
+        {
+          "id": "K1.5",
+          "titel": "Koordinatensystem und Freiheitsgrade angeben",
+          "hilfsmittel": [
+            {
+              "anhang": "A2",
+              "seite": "1",
+              "inhalt": "Koordinatensystem $x$, $z$ mit Verschiebungen $u_x$, $u_z$ und Verdrehung $\\varphi_y$"
+            }
+          ]
+        },
+        {
+          "id": "K1.6",
+          "titel": "Kraft darstellen und in Komponenten zerlegen",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "2",
+              "inhalt": "orthogonale Zerlegung in 8 Schritten: $F_x = R\\sin\\alpha$, $F_z = R\\cos\\alpha$ ($\\alpha$ von der $z$-Achse), Vorzeichenregel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 2,
+      "titel": "Zentrale Kräftesysteme",
+      "seiten": "S. 19–27",
+      "datei": "kapitel-02.json",
+      "kompetenzen": [
+        {
+          "id": "K2.1",
+          "titel": "Resultierende rechnerisch bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "1",
+              "inhalt": "Resultierende rechnerisch: $R_x = \\sum F_{ix}$, $R_z = \\sum F_{iz}$, $R = \\sqrt{R_x^2 + R_z^2}$, $\\alpha = \\arctan(R_x/R_z)$"
+            }
+          ]
+        },
+        {
+          "id": "K2.2",
+          "titel": "Resultierende grafisch bestimmen (Kräfteplan)",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "1",
+              "inhalt": "Resultierende zeichnerisch: Krafteck mit gleichem Umfahrungssinn, $R$ vom Anfangs- zum Endpunkt"
+            }
+          ]
+        },
+        {
+          "id": "K2.3",
+          "titel": "Kraft in zwei vorgegebene Richtungen zerlegen",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "2",
+              "inhalt": "Kraftzerlegung zeichnerisch (Wirkungslinien durch Anfangs- und Endpunkt) und rechnerisch"
+            },
+            {
+              "anhang": "A7",
+              "seite": "1",
+              "inhalt": "Sinussatz und Kosinussatz für die nicht orthogonale Zerlegung"
+            }
+          ]
+        },
+        {
+          "id": "K2.4",
+          "titel": "Gleichgewicht eines zentralen Kräftesystems aufstellen und lösen",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "3",
+              "inhalt": "Gleichgewicht: Krafteck geschlossen, $\\sum F_{ix} = 0$, $\\sum F_{iz} = 0$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nr": 3,
+      "titel": "Allgemeine Kräftesysteme",
+      "seiten": "S. 28–34",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K3.1",
+          "titel": "Momente berechnen (Hebelarm, Drehsinn)"
+        },
+        {
+          "id": "K3.2",
+          "titel": "Kräftepaar und Versetzungsmoment anwenden"
+        },
+        {
+          "id": "K3.3",
+          "titel": "Lage der Resultierenden paralleler Kräfte (Momentensatz)"
+        },
+        {
+          "id": "K3.4",
+          "titel": "Gleichgewichtsbedingungen in der Ebene aufstellen und kontrollieren"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "titel": "Schwerpunkt",
+      "seiten": "S. 35–40",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K4.1",
+          "titel": "Schwerpunktdefinitionen und Symmetrie anwenden"
+        },
+        {
+          "id": "K4.2",
+          "titel": "Schwerpunkt zusammengesetzter Flächen tabellarisch berechnen"
+        }
+      ]
+    },
+    {
+      "nr": 5,
+      "titel": "Ermittlung von Auflagerreaktionen",
+      "seiten": "S. 41–51",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K5.1",
+          "titel": "Lagerarten, Symbole, Wertigkeit und Reaktionen zuordnen"
+        },
+        {
+          "id": "K5.2",
+          "titel": "Freikörperbild mit Lagerreaktionen erstellen"
+        },
+        {
+          "id": "K5.3",
+          "titel": "Statisch bestimmte und kinematische Systeme erkennen"
+        },
+        {
+          "id": "K5.4",
+          "titel": "Auflagerreaktionen berechnen und kontrollieren"
+        }
+      ]
+    },
+    {
+      "nr": 6,
+      "titel": "Schnittgrößen ebener Stabtragwerke",
+      "seiten": "S. 52–82",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K6.1",
+          "titel": "Modellannahmen und Berechnungstheorien einordnen"
+        },
+        {
+          "id": "K6.2",
+          "titel": "Schnittgrößenkonvention mit Bezugsfaser anwenden"
+        },
+        {
+          "id": "K6.3",
+          "titel": "Verteilte Lasten reduzieren (Resultierende und Lage)"
+        },
+        {
+          "id": "K6.4",
+          "titel": "Zusammenhänge q–V–M und n–N anwenden"
+        },
+        {
+          "id": "K6.5",
+          "titel": "Schnittgrößen mit Teil-, Knoten- und Kontrollschnitten berechnen"
+        },
+        {
+          "id": "K6.6",
+          "titel": "Zustandslinien N, V, M zeichnen und einhängen"
+        },
+        {
+          "id": "K6.7",
+          "titel": "Querkraftnullstelle und maximales Feldmoment bestimmen"
+        },
+        {
+          "id": "K6.8",
+          "titel": "Proportionalität und Superposition nutzen"
+        },
+        {
+          "id": "K6.9",
+          "titel": "Normalkraftverläufe bei Längsbelastung bestimmen"
+        }
+      ]
+    },
+    {
+      "nr": 7,
+      "titel": "Schnittgrößen von Rahmensystemen",
+      "seiten": "S. 83–94",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K7.1",
+          "titel": "Grad der statischen Unbestimmtheit bestimmen"
+        },
+        {
+          "id": "K7.2",
+          "titel": "Knotengleichgewicht an Rahmenecken"
+        },
+        {
+          "id": "K7.3",
+          "titel": "Zustandslinien von Rahmen und geknickten Trägern"
+        },
+        {
+          "id": "K7.4",
+          "titel": "Gelenkarten und Pendelstäbe erkennen und anwenden"
+        },
+        {
+          "id": "K7.5",
+          "titel": "Auflagerreaktionen von Dreigelenkrahmen berechnen"
+        },
+        {
+          "id": "K7.6",
+          "titel": "Zustandslinien von Dreigelenkrahmen bestimmen"
+        }
+      ]
+    },
+    {
+      "nr": 8,
+      "titel": "Spannungen und Verformungen",
+      "seiten": "S. 95–152",
+      "datei": null,
+      "kompetenzen": [
+        {
+          "id": "K8.1",
+          "titel": "Normalspannung, Spannungsnachweis, Auslastung"
+        },
+        {
+          "id": "K8.2",
+          "titel": "Dehnung und Längenänderung aus N und Temperatur"
+        },
+        {
+          "id": "K8.3",
+          "titel": "Zwangskräfte bei statisch unbestimmter Lagerung"
+        },
+        {
+          "id": "K8.4",
+          "titel": "DGL des Dehnstabs mit Randbedingungen lösen"
+        },
+        {
+          "id": "K8.5",
+          "titel": "Querschnittswerte A, S, I, W, i bestimmen"
+        },
+        {
+          "id": "K8.6",
+          "titel": "Biegespannung, Nachweis, Bemessung, Beanspruchbarkeit"
+        },
+        {
+          "id": "K8.7",
+          "titel": "Spannungsverteilung ↔ resultierendes Kräftepaar"
+        },
+        {
+          "id": "K8.8",
+          "titel": "Zusammengesetzte Querschnitte mit Steiner"
+        },
+        {
+          "id": "K8.9",
+          "titel": "Spannungen aus N und M, Spannungsnulllinie"
+        },
+        {
+          "id": "K8.10",
+          "titel": "Doppelbiegung"
+        },
+        {
+          "id": "K8.11",
+          "titel": "Randspannungen ohne Zugfestigkeit (Kern, klaffende Fuge)"
+        },
+        {
+          "id": "K8.12",
+          "titel": "Biegelinie über DGL und Randbedingungen"
+        },
+        {
+          "id": "K8.13",
+          "titel": "Durchbiegung (Superposition, Tabellen) und Dimensionierung im GZG"
+        }
+      ]
+    }
+  ]
+}
