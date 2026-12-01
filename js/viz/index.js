@@ -4,6 +4,7 @@
  *   kraefteplan    – 2–3 Kräfte: Lageplan und Kräfteplan, Reihenfolge wählbar
  *   zerlegung      – Kraft F in zwei vorgegebene Richtungen zerlegen (Parallelogramm)
  *   kippen         – lose aufgelegtes Brett: Last P und Hebelarm ändern → A, B, Lage von R, Kippen
+ *   balance        – Stab aus vier Teilen auf dem Finger: Schwerpunkt, Moment um den Finger (Abb. 4-1/4-2)
  */
 import { h } from '../ui/dom.js';
 import { renderSketch } from '../ui/sketch.js';
@@ -195,7 +196,48 @@ function kippen(opts = {}) {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen };
+/* ---------- Schwerpunkt: Stab auf dem Finger (Skript Abb. 4-1/4-2) ---------- */
+function balance() {
+  const v = vizShell('Ausprobieren: Wo liegt der Schwerpunkt?');
+  const seg = 4; // cm je Teil
+  const st = { xF: 6, G4: 3 };
+  const k = 22, x0 = 82, y0 = 120;
+  const X = (x) => x0 + x * k;
+  function draw() {
+    const G = [2, 1, 1, st.G4];
+    const xi = G.map((_, i) => seg * i + seg / 2);
+    const Gs = G.reduce((s, g) => s + g, 0);
+    const xs = G.reduce((s, g, i) => s + g * xi[i], 0) / Gs;
+    const M = Gs * (xs - st.xF); // ↷ positiv: Schwerpunkt rechts vom Finger → kippt nach rechts
+    const lage = Math.abs(xs - st.xF) < 0.15 ? 0 : Math.sign(M);
+    const th = lage * 5 * RAD;
+    const F = [X(st.xF), y0 + 10];
+    const rot = (p) => [F[0] + (p[0] - F[0]) * Math.cos(th) - (p[1] - F[1]) * Math.sin(th), F[1] + (p[0] - F[0]) * Math.sin(th) + (p[1] - F[1]) * Math.cos(th)];
+    const el = [];
+    G.forEach((g, i) => {
+      const a = X(seg * i), b = X(seg * (i + 1));
+      el.push({ t: 'koerper', punkte: [rot([a, y0 - 10]), rot([b, y0 - 10]), rot([b, y0 + 10]), rot([a, y0 + 10])] });
+      if (g > 0) el.push({ t: 'kraft', an: rot([X(xi[i]), y0 - 10]), winkel: 90, laenge: 22 + g * 8, modus: 'zu', label: `${fmt(g, 1)} N`, lan: 'start' });
+    });
+    el.push({ t: 'kraft', an: rot([X(xs), y0 + 10]), winkel: 90, laenge: 46, modus: 'weg', art: 'res', label: `G = ${fmt(Gs, 1)} N`, lan: 'spitze' });
+    el.push({ t: 'punkt', bei: rot([X(xs), y0]), label: 'S', lpos: [0, -16] });
+    el.push({ t: 'kraft', an: F, winkel: 270, laenge: 54, modus: 'zu', art: 'reakt', label: 'Finger', lan: 'start', lseite: 'andere' });
+    el.push({ t: 'mass', von: [X(0), 226], nach: [X(xs), 226], abstand: 0, text: `x_S = ${fmt(xs, 2)} cm`, hilfslinien: false });
+    v.fig.replaceChildren(renderSketch({ breite: 520, hoehe: 250, titel: 'Stab aus vier Teilen auf dem Finger', elemente: el }));
+    const tx = (x) => fmt(x, 2).replace(',', '{,}');
+    v.read.innerHTML = `${texHtml(`x_S = \\dfrac{\\sum G_i x_i}{\\sum G_i} = \\dfrac{${G.map((g, i) => `${tx(g)}\\cdot ${tx(xi[i])}`).join(' + ')}}{${tx(Gs)}} = ${tx(xs)}\\,\\text{cm}`)}<br>`
+      + `Moment um den Finger: ${texHtml(`M = G\\cdot(x_S - x_F) = ${tx(Gs)}\\cdot(${tx(xs)} - ${tx(st.xF)}) = ${tx(M)}\\,\\text{N cm}`)}<br>`
+      + (lage === 0 ? '<strong>Der Stab balanciert:</strong> Finger und Gewichtskraft liegen auf einer Wirkungslinie – ein zentrales Kräftesystem.'
+        : `<strong>Der Stab kippt nach ${lage > 0 ? 'rechts' : 'links'}:</strong> Gewichtskraft und Fingerkraft liegen nicht auf einer Wirkungslinie (allgemeines Kräftesystem) – das Moment kann der Finger nicht aufnehmen.`);
+  }
+  const s1 = slider('x_F\\;[\\text{cm}]', 0, 16, 0.1, st.xF, 'cm', (x) => { st.xF = x; draw(); });
+  const s2 = slider('G_4\\;[\\text{N}]', 0, 5, 0.5, st.G4, 'N', (x) => { st.G4 = x; draw(); });
+  v.ctrls.append(s1.row, s2.row);
+  s1.init(); s2.init();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

@@ -341,6 +341,24 @@ console.log('Kapitel 3');
   ok(await p4.locator('article.task h2', { hasText: 'Kippt das Brett' }).count() > 0 && await p4.locator('article.task svg.sketch').count() > 0, 'Generator G6 (Stufe 3) mit Skizze');
   await go(p4, A, '#/boss/3');
   ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 3 verfügbar');
+
+  /* ---- Kapitel 4 (gleicher Kontext, alle Kapitel frei) ---- */
+  console.log('Kapitel 4');
+  await go(p4, A, '#/lektion/L4.1');
+  const rd = p4.locator('.viz .callout');
+  ok(/kippt nach rechts/.test(await rd.innerText()), 'Schwerpunkt-Visualisierung: Finger links von S → kippt nach rechts');
+  await p4.locator('.viz input[type=range]').first().fill('8.9');
+  await p4.waitForTimeout(200);
+  ok(/balanciert/.test(await rd.innerText()), 'Schwerpunkt-Visualisierung: Finger unter S (8,86 cm) → balanciert');
+  await go(p4, A, '#/aufgabe/T4.3c');
+  const i5 = p4.locator('article.task input[inputmode=decimal]');
+  await i5.nth(0).fill('324'); await i5.nth(1).fill('3132'); await i5.nth(2).fill('9,67');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T4.3c: T-Querschnitt tabellarisch richtig (z̄_S = 9,67 cm)');
+  await go(p4, A, '#/aufgabe/gen:G7:202:2');
+  ok(await p4.locator('article.task svg.sketch .loch').count() > 0, 'Generator G7 zeichnet den Ausschnitt als negative Fläche');
+  await go(p4, A, '#/boss/4');
+  ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 4 verfügbar');
   await c4.close();
 }
 
@@ -349,7 +367,7 @@ console.log('Layout');
 for (const [w, h, name] of [[800, 1280, 'tablet-hoch'], [1280, 800, 'tablet-quer'], [1920, 1080, 'desktop'], [640, 900, 'splitscreen']]) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w <= 1280 });
   const p = await newPage(c);
-  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/uebersicht', '#/pfad']) {
+  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/uebersicht', '#/pfad']) {
     await go(p, A, r);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, `${name}: ${r} ohne horizontales Scrollen`);

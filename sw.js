@@ -7,7 +7,7 @@
  *   und werden dabei NIE gelöscht – gelöscht werden nur alte Datei-Caches.
  * - VERSION und ASSETS werden von tools/release.mjs automatisch gesetzt.
  */
-const VERSION = '1.1.0-6a2fce4abb';
+const VERSION = '1.2.0-76d6d42991';
 const CACHE = `sq-${VERSION}`;
 const ASSETS = /*ASSETS*/[
   "./",
@@ -21,6 +21,7 @@ const ASSETS = /*ASSETS*/[
   "inhalte/kapitel-01.json",
   "inhalte/kapitel-02.json",
   "inhalte/kapitel-03.json",
+  "inhalte/kapitel-04.json",
   "inhalte/kurs.json",
   "inhalte/kurspaket.enc.json",
   "js/app.js",
@@ -33,6 +34,7 @@ const ASSETS = /*ASSETS*/[
   "js/generators/kraefte.js",
   "js/generators/momente.js",
   "js/generators/rng.js",
+  "js/generators/schwerpunkt.js",
   "js/main.js",
   "js/router.js",
   "js/state/db.js",

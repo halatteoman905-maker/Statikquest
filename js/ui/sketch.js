@@ -162,13 +162,14 @@ const EL = {
 
   /** Rechteckiger Körper */
   rechteck(e) {
-    return s('rect', { x: e.x, y: e.y, width: e.b, height: e.h, class: e.leer ? 'geo' : 'koerper', 'stroke-width': 1.5, rx: e.rx || 0 });
+    // loch: Ausschnitt (Hintergrundfarbe, gestrichelter Rand) – über eine gefüllte Fläche gelegt
+    return s('rect', { x: e.x, y: e.y, width: e.b, height: e.h, class: e.loch ? 'loch' : e.leer ? 'geo' : 'koerper', 'stroke-width': 1.5, rx: e.rx || 0 });
   },
 
   /** Polygon-Körper */
-  koerper(e) { return s('polygon', { points: e.punkte.map(pt).join(' '), class: e.leer ? 'geo' : 'koerper' }); },
+  koerper(e) { return s('polygon', { points: e.punkte.map(pt).join(' '), class: e.loch ? 'loch' : e.leer ? 'geo' : 'koerper' }); },
 
-  kreis(e) { return s('circle', { cx: e.bei[0], cy: e.bei[1], r: e.r, class: e.leer ? 'geo' : 'koerper' }); },
+  kreis(e) { return s('circle', { cx: e.bei[0], cy: e.bei[1], r: e.r, class: e.loch ? 'loch' : e.leer ? 'geo' : 'koerper' }); },
 
   /** Schraube in einer Wand (Kraftangriff am Kopf: bei) */
   schraube(e) {

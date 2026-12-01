@@ -398,6 +398,8 @@ svg.sketch .hilf { stroke: var(--sk-hilf); stroke-width: 1.2; stroke-dasharray: 
 svg.sketch .strichpunkt { stroke: var(--sk-hilf); stroke-width: 1.2; stroke-dasharray: 10 3 2 3; fill: none; }
 svg.sketch .schraff { stroke: var(--sk-geo); stroke-width: 1.2; }
 svg.sketch .koerper { fill: var(--sk-fuell); stroke: var(--sk-geo); stroke-width: 1.5; }
+/* Ausschnitt (negative Fläche): Hintergrund, gestrichelter Rand */
+svg.sketch .loch { fill: var(--surface); stroke: var(--sk-geo); stroke-width: 1.5; stroke-dasharray: 5 3; }
 svg.sketch .knoten { fill: var(--surface); stroke: var(--sk-geo); stroke-width: 2; }
 svg.sketch .last { stroke: var(--sk-last); fill: var(--sk-last); color: var(--sk-last); }
 svg.sketch .reakt { stroke: var(--sk-reakt); fill: var(--sk-reakt); color: var(--sk-reakt); }

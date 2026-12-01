@@ -1,0 +1,2622 @@
+{
+ "kapitel": 4,
+ "lektionen": [
+  {
+   "id": "L4.1",
+   "titel": "Was ist der Schwerpunkt?",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "4.1–4.2",
+    "seite": "35–37"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "Schwerpunkt mit dem Momentensatz: $\\bar z_S = \\dfrac{\\int \\bar z\\,dA}{\\int dA} = \\dfrac{\\sum \\bar z_i A_i}{\\sum A_i}$"
+    },
+    {
+     "anhang": "A5",
+     "seite": "1",
+     "inhalt": "Die Resultierende einer verteilten Last greift im **Schwerpunkt** der Lastfunktion an."
+    }
+   ],
+   "kernidee": {
+    "text": "Der **Schwerpunkt** S ist der Punkt, in dem man sich das ganze, über den Körper verteilte Gewicht als **eine** Resultierende $G$ vorstellen kann. Man braucht ihn ständig:\n- beim Freischneiden: Dort greift die Gewichtskraft an,\n- bei Streckenlasten: Dort greift ihre Resultierende an,\n- für Querschnittswerte in der Festigkeitslehre,\n- für Hebevorgänge und Nachweise der Lagesicherheit.\n\nAnschaulich (Abb. 4-1): Ein Taschenrechner lässt sich auf **einem** Finger balancieren, wenn der Finger genau unter S liegt. Gewichtskraft und Fingerkraft liegen dann auf einer Wirkungslinie – ein **zentrales** Kräftesystem. Liegt der Finger daneben, entsteht ein **allgemeines** Kräftesystem mit einem Moment, das der Finger nicht aufnehmen kann: Der Rechner kippt und fällt herunter.\n\nBerechnet wird S mit dem **Momentensatz** (Abb. 4-2): Man zerlegt den Körper in Teile mit bekannten Gewichten $G_i$ und Schwerpunkten $x_i$.",
+    "viz": {
+     "id": "balance"
+    }
+   },
+   "merke": {
+    "text": "$$x_S = \\frac{\\sum G_i\\, x_i}{\\sum G_i}$$\n- **Gewichtsschwerpunkt** $x_S = \\int x\\,dG / \\int dG$. Mit $dG = g\\,dm$ kürzt sich $g$: **Massenmittelpunkt** $\\int x\\,dm/\\int dm$.\n- Mit $dm = \\rho\\,dV$: **Volumenmittelpunkt** $\\int x\\,\\rho\\,dV/\\int\\rho\\,dV$; bei **homogenen** Körpern (ρ konstant) kürzt sich ρ: $\\int x\\,dV/\\int dV$.\n- Zusammengesetzte Körper: Integral → Summe, $x_S = \\sum x_i m_i/\\sum m_i$ bzw. $\\sum x_i V_i/\\sum V_i$.\n- Symmetrie: S liegt in der Symmetrieebene, bei mehreren im Schnittpunkt."
+   },
+   "beispiel": {
+    "titel": "Wo hängt man den Balken an?",
+    "text": "Ein $3{,}0\\,\\text{m}$ langer Balken besteht links aus einem $1{,}0\\,\\text{m}$ langen Stahlstück ($G_1 = 0{,}9\\,\\text{kN}$) und rechts aus $2{,}0\\,\\text{m}$ Holz ($G_2 = 0{,}3\\,\\text{kN}$). Wo muss der Kranhaken angreifen, damit der Balken waagerecht hängt?",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 270,
+     "titel": "Balken aus Stahl und Holz",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        214
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        120
+       ],
+       "nach": [
+        400,
+        120
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        125,
+        120
+       ],
+       "winkel": 90,
+       "laenge": 42,
+       "modus": "zu",
+       "label": "G_1 = 0,9 kN",
+       "lan": "start",
+       "art": "last"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        290,
+        120
+       ],
+       "winkel": 90,
+       "laenge": 80,
+       "modus": "zu",
+       "label": "G_2 = 0,3 kN",
+       "lan": "start",
+       "art": "last"
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        70,
+        120
+       ],
+       "label": "x = 0",
+       "lpos": [
+        0,
+        22
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        192
+       ],
+       "nach": [
+        125,
+        192
+       ],
+       "abstand": 0,
+       "text": "0,5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        125,
+        192
+       ],
+       "nach": [
+        180,
+        192
+       ],
+       "abstand": 0,
+       "text": "0,5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        180,
+        192
+       ],
+       "nach": [
+        290,
+        192
+       ],
+       "abstand": 0,
+       "text": "1,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        290,
+        192
+       ],
+       "nach": [
+        400,
+        192
+       ],
+       "abstand": 0,
+       "text": "1,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        196
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "Teilschwerpunkte in der Mitte der Teile: $x_1 = 0{,}5\\,\\text{m}$, $x_2 = 1{,}0 + 1{,}0 = 2{,}0\\,\\text{m}$",
+     "$G = 0{,}9 + 0{,}3 = 1{,}2\\,\\text{kN}$; $\\sum G_i x_i = 0{,}9\\cdot 0{,}5 + 0{,}3\\cdot 2{,}0 = 1{,}05\\,\\text{kNm}$",
+     "$x_S = 1{,}05 / 1{,}2 = 0{,}875\\,\\text{m}$ vom linken Ende",
+     "Probe um S: $0{,}9\\cdot(0{,}5 - 0{,}875) + 0{,}3\\cdot(2{,}0 - 0{,}875) = -0{,}3375 + 0{,}3375 = 0$ ✓"
+    ],
+    "ergebnis": "Haken bei $x_S = 0{,}875\\,\\text{m}$ – deutlich näher am schweren Stahlende als an der Balkenmitte (1,5 m)."
+   },
+   "fehler": [
+    {
+     "falsch": "Der Schwerpunkt liegt immer in der geometrischen Mitte des Körpers.",
+     "richtig": "Nur bei **homogenen** Körpern mit entsprechender Symmetrie. Unterschiedliche Dichten verschieben S zum schwereren Teil."
+    },
+    {
+     "falsch": "Massen- und Volumenmittelpunkt sind immer gleich.",
+     "richtig": "Nur wenn die Dichte konstant ist (homogener Körper); dann kürzt sich $\\rho$ heraus (Skript S. 37)."
+    },
+    {
+     "falsch": "Beim Momentensatz für den Schwerpunkt nimmt man die Abstände zu den Teilrändern.",
+     "richtig": "Jedes Teilgewicht greift in **seinem eigenen Schwerpunkt** an – bei einem homogenen Stababschnitt in dessen Mitte."
+    }
+   ],
+   "aufgaben": [
+    "T4.1a",
+    "T4.1b",
+    "T4.1c",
+    "T4.1d",
+    "T4.1e"
+   ]
+  },
+  {
+   "id": "L4.2",
+   "titel": "Flächenschwerpunkt, Grundformen und Symmetrie",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "4.3–4.4",
+    "seite": "37–39"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "2",
+     "inhalt": "Tabelle der Querschnitte: Flächen von Rechteck, I-Profil, Dreieck, rechtwinkligem Dreieck, Kreis, Kreisring"
+    },
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "Schwerpunkt mit dem Momentensatz: $\\bar z_S = \\sum \\bar z_i A_i / \\sum A_i$"
+    }
+   ],
+   "kernidee": {
+    "text": "Für **ebene Flächen** (z. B. Querschnitte) rechnet man genauso wie bei Körpern, nur mit der Fläche $dA$ statt dem Volumen $dV$:\n$$y_S = \\frac{\\int y\\,dA}{\\int dA},\\qquad z_S = \\frac{\\int z\\,dA}{\\int dA}$$\nFür einfache **Grundformen** stehen Fläche und Schwerpunkt in Tabellen (Abb. 4-4): Rechteck, rechtwinkliges Dreieck, Kreis.\n\n**Symmetrie spart Arbeit:** Bei symmetrischen Flächen liegt S auf der **Symmetrieachse**, bei mehreren Achsen im **Schnittpunkt** (Abb. 4-3): Kreis (unendlich viele Achsen) und Rechteck oder I-Profil (doppelt symmetrisch) – S liegt in der Mitte. Beim T-Profil (einfach symmetrisch) kennt man nur die Achse, die Lage auf ihr muss man ausrechnen.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 265,
+     "titel": "Rechtwinkliges Dreieck: S liegt bei 1/3 der Katheten vom rechten Winkel",
+     "elemente": [
+      {
+       "t": "koerper",
+       "punkte": [
+        [
+         90,
+         205
+        ],
+        [
+         310,
+         205
+        ],
+        [
+         310,
+         40
+        ]
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        90,
+        227
+       ],
+       "nach": [
+        310,
+        227
+       ],
+       "abstand": 0,
+       "text": "b = 12 cm",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        336,
+        40
+       ],
+       "nach": [
+        336,
+        205
+       ],
+       "abstand": 0,
+       "text": "h = 9 cm",
+       "hilfslinien": false
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        236.66666666666666,
+        150
+       ],
+       "label": "S",
+       "lpos": [
+        -14,
+        -10
+       ],
+       "offen": true
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Form | Fläche | Schwerpunkt |\n|---|---|---|\n| Rechteck $b\\times h$ | $A = b\\cdot h$ | Mitte: $b/2$, $h/2$ |\n| rechtwinkliges Dreieck | $A = \\tfrac12\\,b\\cdot h$ | $\\tfrac13$ der Kathete vom rechten Winkel, also $\\tfrac23 b$ vom spitzen Winkel und $\\tfrac13 h$ über der Grundlinie |\n| Kreis | $A = \\pi\\, d^2/4$ | Mittelpunkt ($r$ von jeder Tangente) |\n\n- Symmetrieachse → S liegt auf ihr; zwei Achsen → S im Schnittpunkt.\n- Abb. 4-4 zeichnet z **nach oben**. In der App wird das Bezugssystem in jeder Aufgabe angegeben."
+   },
+   "beispiel": {
+    "titel": "Schwerpunkt eines Dreiecks",
+    "text": "Ein rechtwinkliges Dreieck hat die Katheten $b = 12\\,\\text{cm}$ (waagerecht) und $h = 9\\,\\text{cm}$ (senkrecht, rechts). Bestimme Fläche und Lage des Schwerpunkts.",
+    "skizze": {
+     "breite": 440,
+     "hoehe": 265,
+     "titel": "Rechtwinkliges Dreieck",
+     "elemente": [
+      {
+       "t": "koerper",
+       "punkte": [
+        [
+         90,
+         205
+        ],
+        [
+         310,
+         205
+        ],
+        [
+         310,
+         40
+        ]
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        90,
+        227
+       ],
+       "nach": [
+        310,
+        227
+       ],
+       "abstand": 0,
+       "text": "b = 12 cm",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        336,
+        40
+       ],
+       "nach": [
+        336,
+        205
+       ],
+       "abstand": 0,
+       "text": "h = 9 cm",
+       "hilfslinien": false
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        236.66666666666666,
+        150
+       ],
+       "label": "S",
+       "lpos": [
+        -14,
+        -10
+       ],
+       "offen": true
+      }
+     ]
+    },
+    "schritte": [
+     "Fläche: $A = \\tfrac12\\cdot 12\\cdot 9 = 54\\,\\text{cm}^2$",
+     "Waagerecht: $\\tfrac23 b = 8\\,\\text{cm}$ vom spitzen Winkel links, also $\\tfrac13 b = 4\\,\\text{cm}$ von der senkrechten Kathete",
+     "Senkrecht: $\\tfrac13 h = 3\\,\\text{cm}$ über der Grundlinie"
+    ],
+    "ergebnis": "$A = 54\\,\\text{cm}^2$; S liegt $4\\,\\text{cm}$ links der senkrechten Kathete und $3\\,\\text{cm}$ über der Grundlinie."
+   },
+   "fehler": [
+    {
+     "falsch": "Der Schwerpunkt eines Dreiecks liegt auf halber Höhe.",
+     "richtig": "Beim Dreieck liegt S bei **einem Drittel** der Höhe über der Grundlinie (Abb. 4-4)."
+    },
+    {
+     "falsch": "Ein T-Profil ist symmetrisch, also liegt S in seiner Mitte.",
+     "richtig": "Das T-Profil ist nur **einfach** symmetrisch. S liegt auf der senkrechten Achse, die Höhenlage muss man berechnen."
+    },
+    {
+     "falsch": "Der Schwerpunkt muss im Material liegen.",
+     "richtig": "Bei Ringen, Winkeln oder U-Formen kann S auch außerhalb des Materials liegen."
+    }
+   ],
+   "aufgaben": [
+    "T4.2a",
+    "T4.2b",
+    "T4.2f",
+    "T4.2c",
+    "T4.2d"
+   ]
+  },
+  {
+   "id": "L4.3",
+   "titel": "Zusammengesetzte Flächen mit Ausschnitten",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "4.5",
+    "seite": "38–40"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "$\\bar z_S = \\sum \\bar z_i A_i / \\sum A_i$ (Momentensatz, Teilquerschnitte)"
+    },
+    {
+     "anhang": "A10",
+     "seite": "3",
+     "inhalt": "Tabellarische Berechnung mit beliebigem, sinnvollem Bezugssystem $\\bar y, \\bar z$ (z. B. Oberkante)"
+    }
+   ],
+   "kernidee": {
+    "text": "Besteht eine Fläche aus Grundformen, ersetzt man das Integral durch eine **Summe**:\n$$y_S = \\frac{\\sum y_i A_i}{\\sum A_i},\\qquad z_S = \\frac{\\sum z_i A_i}{\\sum A_i}$$\n**Vorgehen (Skript S. 38):**\n1. Bezugssystem wählen – auf einer Symmetrieachse, sonst Ursprung an einer Kante.\n2. Fläche in Einzelflächen zerlegen.\n3. Teilschwerpunkte aus Tabellenwerten bestimmen.\n4. Teilflächen aus Tabellenwerten bestimmen.\n5. Flächen mit Material erhalten ein **positives** Vorzeichen.\n6. Ausschnitte (Löcher, Kerben) zählen als **negative Fläche**.\n7. Alles tabellarisch zusammenstellen.\n\nDer Trick mit den Ausschnitten: Man rechnet die volle Fläche und zieht das Loch wieder ab – mit seiner Fläche **und** seinem Moment.",
+    "skizze": {
+     "breite": 470,
+     "hoehe": 283,
+     "titel": "U-Rinne: volles Rechteck minus Ausschnitt",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 90,
+       "y": 70,
+       "b": 260,
+       "h": 173.33333333333331
+      },
+      {
+       "t": "rechteck",
+       "x": 133.33333333333331,
+       "y": 70,
+       "b": 173.33333333333331,
+       "h": 130,
+       "loch": true
+      },
+      {
+       "t": "linie",
+       "von": [
+        34,
+        70
+       ],
+       "nach": [
+        90,
+        70
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        34,
+        70
+       ],
+       "winkel": 0,
+       "laenge": 30,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "ȳ",
+       "lpos": [
+        70,
+        60
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        34,
+        70
+       ],
+       "winkel": 90,
+       "laenge": 30,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z̄",
+       "lpos": [
+        22,
+        104
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        90,
+        54
+       ],
+       "nach": [
+        133.33333333333331,
+        54
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        133.33333333333331,
+        54
+       ],
+       "nach": [
+        306.66666666666663,
+        54
+       ],
+       "abstand": 0,
+       "text": "20",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        306.66666666666663,
+        54
+       ],
+       "nach": [
+        350,
+        54
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        372,
+        70
+       ],
+       "nach": [
+        372,
+        200
+       ],
+       "abstand": 0,
+       "text": "15",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        372,
+        200
+       ],
+       "nach": [
+        372,
+        243.33333333333331
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Fläche | $A_i$ | $\\bar z_{Si}$ | $A_i\\cdot\\bar z_{Si}$ |\n|---|---|---|---|\n| 1 (voll) | $+$ | Mitte | $+$ |\n| 2 (Ausschnitt) | $-$ | Mitte des Ausschnitts | $-$ |\n| Σ | $\\sum A_i$ | | $\\sum A_i\\bar z_{Si}$ |\n\n$$\\bar z_S = \\frac{\\sum A_i\\,\\bar z_{Si}}{\\sum A_i}$$\nNegativ ist nur die **Fläche** des Ausschnitts, seine Schwerpunktkoordinate wird ganz normal im Bezugssystem eingesetzt."
+   },
+   "beispiel": {
+    "titel": "U-Rinne",
+    "text": "Aus einem Rechteck $30\\times 20\\,\\text{cm}$ (Breite × Höhe) ist oben mittig ein Rechteck $20\\times 15\\,\\text{cm}$ ausgeschnitten (eine Rinne). Wo liegt der Schwerpunkt? Bezugssystem an der Oberkante, $\\bar z$ nach unten.",
+    "skizze": {
+     "breite": 470,
+     "hoehe": 283,
+     "titel": "U-Rinne",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 90,
+       "y": 70,
+       "b": 260,
+       "h": 173.33333333333331
+      },
+      {
+       "t": "rechteck",
+       "x": 133.33333333333331,
+       "y": 70,
+       "b": 173.33333333333331,
+       "h": 130,
+       "loch": true
+      },
+      {
+       "t": "linie",
+       "von": [
+        34,
+        70
+       ],
+       "nach": [
+        90,
+        70
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        34,
+        70
+       ],
+       "winkel": 0,
+       "laenge": 30,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "ȳ",
+       "lpos": [
+        70,
+        60
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        34,
+        70
+       ],
+       "winkel": 90,
+       "laenge": 30,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z̄",
+       "lpos": [
+        22,
+        104
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        90,
+        54
+       ],
+       "nach": [
+        133.33333333333331,
+        54
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        133.33333333333331,
+        54
+       ],
+       "nach": [
+        306.66666666666663,
+        54
+       ],
+       "abstand": 0,
+       "text": "20",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        306.66666666666663,
+        54
+       ],
+       "nach": [
+        350,
+        54
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        372,
+        70
+       ],
+       "nach": [
+        372,
+        200
+       ],
+       "abstand": 0,
+       "text": "15",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        372,
+        200
+       ],
+       "nach": [
+        372,
+        243.33333333333331
+       ],
+       "abstand": 0,
+       "text": "5",
+       "hilfslinien": false
+      }
+     ]
+    },
+    "schritte": [
+     "Symmetrisch zur senkrechten Achse → S liegt auf ihr, gesucht ist nur $\\bar z_S$.",
+     "| Fläche | $A_i$ [cm²] | $\\bar z_{Si}$ [cm] | $A_i\\bar z_{Si}$ [cm³] |\n|---|---|---|---|\n| 1 Rechteck | 600 | 10,0 | 6000 |\n| 2 Ausschnitt | −300 | 7,5 | −2250 |\n| **Σ** | 300 | | 3750 |",
+     "$\\bar z_S = 3750 / 300 = 12{,}5\\,\\text{cm}$ unter der Oberkante",
+     "Plausibel: Der Ausschnitt nimmt oben Material weg – S rückt nach **unten** (unter die halbe Höhe 10 cm)."
+    ],
+    "ergebnis": "$\\bar z_S = 12{,}5\\,\\text{cm}$ unter der Oberkante. Die Rinnensohle liegt bei 15 cm – S liegt also 2,5 cm **über** der Sohle im leeren Innenraum der Rinne, außerhalb des Materials."
+   },
+   "fehler": [
+    {
+     "falsch": "Der Ausschnitt wird wie eine zusätzliche Fläche addiert.",
+     "richtig": "Ausschnitte haben eine **negative** Fläche (Skript S. 38) – sie werden in $\\sum A_i$ und in $\\sum A_i\\bar z_{Si}$ abgezogen."
+    },
+    {
+     "falsch": "Beim Ausschnitt ist auch die Schwerpunktkoordinate negativ.",
+     "richtig": "Negativ ist nur die Fläche. Die Koordinate ergibt sich wie immer aus dem gewählten Bezugssystem."
+    },
+    {
+     "falsch": "Das Bezugssystem muss im Schwerpunkt liegen.",
+     "richtig": "Man wählt ein beliebiges, aber **sinnvolles** System (z. B. Oberkante, Abb. 4-5). Das Ergebnis $\\bar z_S$ bezieht sich dann auf dieses System."
+    }
+   ],
+   "aufgaben": [
+    "T4.3a",
+    "VS-4-B1",
+    "T4.3b",
+    "G7@2",
+    "T4.3c"
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "kapitel": 4,
+   "id": "T4.1a",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wozu braucht man den Schwerpunkt?",
+   "text": "Wofür ist die Lage des Schwerpunkts laut Skript von Bedeutung?",
+   "optionen": [
+    {
+     "text": "Lage der Gewichtskraft beim Freischneiden",
+     "richtig": true
+    },
+    {
+     "text": "Angriffspunkt der Resultierenden einer Streckenlast",
+     "richtig": true
+    },
+    {
+     "text": "Berechnung von Querschnittswerten (Festigkeitslehre)",
+     "richtig": true
+    },
+    {
+     "text": "Hebevorgänge und Nachweise der Lagesicherheit",
+     "richtig": true
+    },
+    {
+     "text": "Bestimmung der Dichte eines Baustoffs",
+     "richtig": false,
+     "feedback": "Die Dichte ist eine Materialeigenschaft – sie wird für den Schwerpunkt gebraucht, nicht umgekehrt."
+    },
+    {
+     "text": "Festlegung der Stützweite eines Trägers",
+     "richtig": false,
+     "feedback": "Die Stützweite folgt aus den Auflagern (Kap. 1), nicht aus dem Schwerpunkt."
+    }
+   ],
+   "tipps": [
+    "Skript S. 35, Aufzählung in 4.1."
+   ],
+   "loesung": {
+    "text": "Laut Skript S. 35: Lage der Gewichtskraft beim Freischneiden, Angriffspunkt der Resultierenden von Streckenlasten, Querschnittswerte, Hebevorgänge, dynamische Simulationen und Nachweise der Lagesicherheit."
+   },
+   "skript": {
+    "abschnitt": "4.1",
+    "seite": "35"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.1b",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Der Taschenrechner auf dem Finger",
+   "text": "Ein Taschenrechner liegt auf einem Finger, der **nicht** genau unter dem Schwerpunkt ist. Was passiert und warum?",
+   "optionen": [
+    {
+     "text": "Er kippt: Gewichtskraft und Fingerkraft liegen nicht auf einer Wirkungslinie, es entsteht ein Moment, das der Finger nicht aufnehmen kann.",
+     "richtig": true
+    },
+    {
+     "text": "Er bleibt liegen, weil die Fingerkraft gleich der Gewichtskraft ist.",
+     "feedback": "ΣV = 0 reicht nicht: Im allgemeinen Kräftesystem muss auch ΣM = 0 erfüllt sein."
+    },
+    {
+     "text": "Er rutscht seitlich weg, weil ein zentrales Kräftesystem entsteht.",
+     "feedback": "Zentral wäre es nur, wenn sich die Wirkungslinien in einem Punkt träfen – hier liegen sie parallel nebeneinander."
+    },
+    {
+     "text": "Er kippt nur, wenn er schwerer als der Finger stark ist.",
+     "feedback": "Selbst bei passender Kraft bleibt das Moment G · Ausmitte übrig."
+    }
+   ],
+   "tipps": [
+    "Abb. 4-1: zentrales oder allgemeines Kräftesystem?"
+   ],
+   "loesung": {
+    "text": "Bei exzentrischem Finger treffen sich die Wirkungslinien von Eigengewicht und Fingerkraft nicht – allgemeines Kräftesystem. Das Moment G · Ausmitte kann ein einzelner Finger nicht aufnehmen: Der Rechner dreht sich und fällt herunter (Skript S. 35)."
+   },
+   "skript": {
+    "abschnitt": "4.1.1, Abb. 4-1",
+    "seite": "35"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.1c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Stange mit Gewicht anheben",
+   "daten": {
+    "G1": 0.6,
+    "x1": 1,
+    "G2": 1.2,
+    "x2": 1.75
+   },
+   "text": "Eine $2{,}0\\,\\text{m}$ lange Stahlstange ($G_1 = 0{,}60\\,\\text{kN}$) trägt ein Betongewicht ($G_2 = 1{,}20\\,\\text{kN}$), dessen Mittelpunkt $0{,}25\\,\\text{m}$ vor dem rechten Ende liegt. An welcher Stelle $x_S$ muss man die Stange anheben, damit sie waagerecht hängt?",
+   "koordinaten": "x vom linken Ende nach rechts positiv; Gewichtskräfte nach unten.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 270,
+    "titel": "Stange mit Betongewicht",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       214
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       120
+      ],
+      "nach": [
+       400,
+       120
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       235,
+       120
+      ],
+      "winkel": 90,
+      "laenge": 42,
+      "modus": "zu",
+      "label": "G_1 = 0,60 kN",
+      "lan": "start",
+      "art": "last"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       358.75,
+       120
+      ],
+      "winkel": 90,
+      "laenge": 80,
+      "modus": "zu",
+      "label": "G_2 = 1,20 kN",
+      "lan": "start",
+      "art": "last"
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       70,
+       120
+      ],
+      "label": "x = 0",
+      "lpos": [
+       0,
+       22
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       192
+      ],
+      "nach": [
+       235,
+       192
+      ],
+      "abstand": 0,
+      "text": "1,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       235,
+       192
+      ],
+      "nach": [
+       358.75,
+       192
+      ],
+      "abstand": 0,
+      "text": "0,75",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       358.75,
+       192
+      ],
+      "nach": [
+       400,
+       192
+      ],
+      "abstand": 0,
+      "text": "0,25",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       196
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "xS",
+     "label": "x_S",
+     "dim": "laenge",
+     "einheit": "m",
+     "wert": 1.5000000000000002,
+     "rechnung": "(G1*x1 + G2*x2)/(G1 + G2)",
+     "fehler": [
+      {
+       "wert": 1.375,
+       "typ": "typisch",
+       "text": "Einfacher Mittelwert – das schwerere Betongewicht zieht den Schwerpunkt zu sich. Mit den Gewichten wichten."
+      },
+      {
+       "wert": 1,
+       "typ": "typisch",
+       "text": "Das ist die Stangenmitte. Das Betongewicht verschiebt den Schwerpunkt nach rechts."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "G1*(x1 - xS) + G2*(x2 - xS)"
+   ],
+   "tipps": [
+    "Der Haken muss genau über dem Gesamtschwerpunkt liegen. Teilschwerpunkte: Stangenmitte und Mittelpunkt des Gewichts.",
+    "$x_S = \\dfrac{G_1 x_1 + G_2 x_2}{G_1 + G_2}$ mit $x_1 = 1{,}0\\,\\text{m}$, $x_2 = 1{,}75\\,\\text{m}$",
+    "$\\sum G_i x_i = 2{,}7\\,\\text{kNm}$, $G = 1{,}8\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$x_1 = 1{,}0\\,\\text{m}$ (Stangenmitte), $x_2 = 2{,}0 - 0{,}25 = 1{,}75\\,\\text{m}$",
+     "$x_S = \\dfrac{0{,}60\\cdot 1{,}0 + 1{,}20\\cdot 1{,}75}{0{,}60 + 1{,}20} = \\dfrac{2{,}7}{1{,}8} = 1{,}50\\,\\text{m}$"
+    ],
+    "ergebnis": "$x_S = 1{,}50\\,\\text{m}$ vom linken Ende"
+   },
+   "skript": {
+    "abschnitt": "4.2, Abb. 4-2",
+    "seite": "36"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.1d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Massen- und Volumenmittelpunkt",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Bei einem homogenen Körper fallen Massenmittelpunkt und Volumenmittelpunkt zusammen.",
+   "richtig": true,
+   "begruendungen": [
+    {
+     "text": "Bei konstanter Dichte kürzt sich ρ aus ∫x ρ dV / ∫ρ dV heraus.",
+     "richtig": true
+    },
+    {
+     "text": "Das gilt nur, wenn der Körper symmetrisch ist.",
+     "feedback": "Symmetrie ist nicht nötig – entscheidend ist die konstante Dichte."
+    },
+    {
+     "text": "Massen- und Volumenmittelpunkt sind immer gleich.",
+     "feedback": "Bei verschiedenen Dichten (inhomogen) nicht."
+    }
+   ],
+   "tipps": [
+    "Setze $dm = \\rho\\,dV$ in $\\int x\\,dm / \\int dm$ ein. Was passiert mit $\\rho$, wenn es konstant ist?"
+   ],
+   "loesung": {
+    "text": "Wahr. Mit dm = ρ dV und konstantem ρ kürzt sich die Dichte: Massenmittelpunkt = Volumenmittelpunkt (Skript 4.2.3/4.2.4)."
+   },
+   "skript": {
+    "abschnitt": "4.2.2–4.2.4",
+    "seite": "36–37"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.1e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Würfel aus Beton und Stahl",
+   "daten": {
+    "r1": 2400,
+    "r2": 7850,
+    "x1": 10,
+    "x2": 30
+   },
+   "text": "Zwei gleich große Würfel (Kantenlänge $20\\,\\text{cm}$) sind zu einem Quader verbunden: links Normalbeton ($\\rho = 2400\\,\\text{kg/m}^3$), rechts Stahl ($\\rho = 7850\\,\\text{kg/m}^3$, Tab. 1-2). Bestimme den **Massenmittelpunkt** $x_S$ und den **Volumenmittelpunkt** $x_V$, jeweils vom linken Ende.",
+   "koordinaten": "x vom linken Ende nach rechts positiv, Maße in cm.",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 170,
+    "titel": "Beton- und Stahlwürfel",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 100,
+      "y": 40,
+      "b": 120,
+      "h": 80
+     },
+     {
+      "t": "rechteck",
+      "x": 220,
+      "y": 40,
+      "b": 120,
+      "h": 80,
+      "rx": 0
+     },
+     {
+      "t": "text",
+      "bei": [
+       160,
+       85
+      ],
+      "text": "Beton"
+     },
+     {
+      "t": "text",
+      "bei": [
+       280,
+       85
+      ],
+      "text": "Stahl"
+     },
+     {
+      "t": "mass",
+      "von": [
+       100,
+       145
+      ],
+      "nach": [
+       220,
+       145
+      ],
+      "abstand": 0,
+      "text": "20 cm",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       220,
+       145
+      ],
+      "nach": [
+       340,
+       145
+      ],
+      "abstand": 0,
+      "text": "20 cm",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "xS",
+     "label": "x_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 25.317073170731707,
+     "rechnung": "(r1*x1 + r2*x2)/(r1 + r2)",
+     "fehler": [
+      {
+       "wert": 20,
+       "typ": "typisch",
+       "text": "Das ist der Volumenmittelpunkt. Wegen der verschiedenen Dichten liegt der Massenmittelpunkt näher am Stahl."
+      }
+     ]
+    },
+    {
+     "id": "xV",
+     "label": "x_V",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 20,
+     "rechnung": "(x1 + x2)/2"
+    }
+   ],
+   "probe": [
+    "r1*(x1 - xS) + r2*(x2 - xS)"
+   ],
+   "tipps": [
+    "Gleiches Volumen $V$: Die Massen verhalten sich wie die Dichten, $m_i = \\rho_i V$ – $V$ kürzt sich.",
+    "$x_S = \\dfrac{\\rho_1 x_1 + \\rho_2 x_2}{\\rho_1 + \\rho_2}$ mit $x_1 = 10$, $x_2 = 30\\,\\text{cm}$; $x_V$: nur Geometrie",
+    "$x_V = 20\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "Massen: $m_1 = 2400\\cdot 0{,}008 = 19{,}2\\,\\text{kg}$, $m_2 = 7850\\cdot 0{,}008 = 62{,}8\\,\\text{kg}$",
+     "$x_S = \\dfrac{19{,}2\\cdot 10 + 62{,}8\\cdot 30}{82{,}0} = 25{,}32\\,\\text{cm}$",
+     "$x_V = \\dfrac{V\\cdot 10 + V\\cdot 30}{2V} = 20{,}0\\,\\text{cm}$ (geometrische Mitte)",
+     "Der Massenmittelpunkt liegt 5,3 cm in Richtung Stahl verschoben – der Körper ist inhomogen."
+    ],
+    "ergebnis": "$x_S = 25{,}32\\,\\text{cm}$, $x_V = 20{,}0\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.2.2–4.3",
+    "seite": "36–37"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.1f",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Welcher Schwerpunkt?",
+   "text": "Ordne die Formel dem passenden Schwerpunktbegriff zu.",
+   "paare": [
+    {
+     "links": "∫x dG / ∫dG",
+     "rechts": "Schwerpunkt der Gewichtskraft"
+    },
+    {
+     "links": "∫x dm / ∫dm",
+     "rechts": "Massenmittelpunkt"
+    },
+    {
+     "links": "∫x ρ dV / ∫ρ dV",
+     "rechts": "Volumenmittelpunkt bei inhomogenen Körpern"
+    },
+    {
+     "links": "∫x dV / ∫dV",
+     "rechts": "Volumenmittelpunkt bei homogenen Körpern"
+    },
+    {
+     "links": "∫y dA / ∫dA",
+     "rechts": "Flächenschwerpunkt"
+    }
+   ],
+   "tipps": [
+    "Skript 4.2.1 bis 4.4: Gewicht → Masse → Volumen → Fläche."
+   ],
+   "loesung": {
+    "text": "G: Gewichtsschwerpunkt (4.2.1); m: Massenmittelpunkt (4.2.2); ρ dV: Volumenmittelpunkt inhomogen (4.2.3); dV: homogen (4.2.4); dA: Flächenschwerpunkt (4.4)."
+   },
+   "skript": {
+    "abschnitt": "4.2–4.4",
+    "seite": "36–38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2a",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Symmetrie beim T-Profil",
+   "text": "Was weiß man über den Schwerpunkt eines T-Querschnitts (einfach symmetrisch, Abb. 4-3), ohne zu rechnen?",
+   "optionen": [
+    {
+     "text": "Er liegt auf der senkrechten Symmetrieachse; seine Höhenlage muss berechnet werden.",
+     "richtig": true
+    },
+    {
+     "text": "Er liegt genau in der Mitte der Gesamthöhe.",
+     "feedback": "Das gälte nur bei einer zweiten, waagerechten Symmetrieachse."
+    },
+    {
+     "text": "Er liegt im Schnittpunkt von Flansch und Steg.",
+     "feedback": "Nur zufällig – die Lage folgt aus dem Momentensatz."
+    },
+    {
+     "text": "Man weiß nichts, ohne zu rechnen.",
+     "feedback": "Die Symmetrieachse verrät schon eine Koordinate."
+    }
+   ],
+   "tipps": [
+    "Wie viele Symmetrieachsen hat das T-Profil?"
+   ],
+   "loesung": {
+    "text": "Einfach symmetrisch: S liegt auf der Symmetrieachse (eine Koordinate bekannt). Die Lage auf der Achse ergibt sich aus z_S = Σ z_i A_i / Σ A_i."
+   },
+   "skript": {
+    "abschnitt": "4.5, Abb. 4-3",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2b",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K4.1",
+    "K4.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Schwerpunkte der Grundformen",
+   "text": "Ordne jeder Grundform die Lage ihres Schwerpunkts zu (Abb. 4-3, 4-4).",
+   "paare": [
+    {
+     "links": "Rechteck b × h",
+     "rechts": "in der Mitte: b/2 und h/2"
+    },
+    {
+     "links": "Rechtwinkliges Dreieck",
+     "rechts": "1/3 der Katheten vom rechten Winkel entfernt"
+    },
+    {
+     "links": "Kreis",
+     "rechts": "im Mittelpunkt (r von jeder Tangente)"
+    },
+    {
+     "links": "I-Profil (doppelt symmetrisch)",
+     "rechts": "im Schnittpunkt der beiden Symmetrieachsen"
+    },
+    {
+     "links": "T-Profil (einfach symmetrisch)",
+     "rechts": "auf der Symmetrieachse, Höhe berechnen"
+    }
+   ],
+   "tipps": [
+    "Bei mehreren Symmetrieachsen liegt S in ihrem Schnittpunkt."
+   ],
+   "loesung": {
+    "text": "Rechteck: Mitte. Dreieck: 1/3 der Katheten vom rechten Winkel (2/3 b vom spitzen Winkel, h/3 über der Grundlinie). Kreis: Mittelpunkt. I-Profil: Schnittpunkt der Achsen. T-Profil: auf der Achse, Lage rechnen."
+   },
+   "skript": {
+    "abschnitt": "4.5, Abb. 4-3/4-4",
+    "seite": "38–39"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Schwerpunkt eines Dreiecks",
+   "daten": {
+    "b": 30,
+    "h": 45
+   },
+   "text": "Ein rechtwinkliges Dreieck hat die waagerechte Kathete $b = 30\\,\\text{cm}$ (unten) und die senkrechte Kathete $h = 45\\,\\text{cm}$ (rechts). Wie weit liegt der Schwerpunkt S von der **senkrechten** Kathete ($a_1$) und von der **waagerechten** Kathete ($a_2$) entfernt?",
+   "koordinaten": "$a_1$ und $a_2$ sind senkrechte Abstände von den Katheten (Beträge, cm).",
+   "skizze": {
+    "breite": 440,
+    "hoehe": 270,
+    "titel": "Rechtwinkliges Dreieck",
+    "elemente": [
+     {
+      "t": "koerper",
+      "punkte": [
+       [
+        90,
+        210
+       ],
+       [
+        203.33333333333331,
+        210
+       ],
+       [
+        203.33333333333331,
+        40
+       ]
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       90,
+       232
+      ],
+      "nach": [
+       203.33333333333331,
+       232
+      ],
+      "abstand": 0,
+      "text": "b = 30 cm",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       229.33333333333331,
+       40
+      ],
+      "nach": [
+       229.33333333333331,
+       210
+      ],
+      "abstand": 0,
+      "text": "h = 45 cm",
+      "hilfslinien": false
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       165.55555555555554,
+       153.33333333333331
+      ],
+      "label": "S",
+      "lpos": [
+       -14,
+       -10
+      ],
+      "offen": true
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "a1",
+     "label": "a_1",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 10,
+     "rechnung": "b/3",
+     "fehler": [
+      {
+       "wert": 20,
+       "typ": "typisch",
+       "text": "$\\tfrac23 b$ ist der Abstand vom **spitzen Winkel**. Von der senkrechten Kathete sind es $\\tfrac13 b$."
+      },
+      {
+       "wert": 15,
+       "typ": "typisch",
+       "text": "Halbe Kathete gilt beim Rechteck, nicht beim Dreieck."
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "label": "a_2",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 15,
+     "rechnung": "h/3",
+     "fehler": [
+      {
+       "wert": 22.5,
+       "typ": "typisch",
+       "text": "Beim Dreieck liegt S bei **einem Drittel** der Höhe."
+      },
+      {
+       "wert": 30,
+       "typ": "typisch",
+       "text": "Das ist der Abstand von der Spitze oben. Von der Grundlinie sind es $h/3$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "a1 + 2*b/3 - b",
+    "a2*3 - h"
+   ],
+   "tipps": [
+    "Abb. 4-4: Der Schwerpunkt liegt bei einem Drittel der Katheten vom rechten Winkel aus.",
+    "$a_1 = b/3$, $a_2 = h/3$",
+    "$a_1 = 10\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$a_1 = b/3 = 30/3 = 10\\,\\text{cm}$ (bzw. $\\tfrac23 b = 20\\,\\text{cm}$ vom spitzen Winkel)",
+     "$a_2 = h/3 = 45/3 = 15\\,\\text{cm}$ über der Grundlinie",
+     "Fläche zum Vergleich: $A = \\tfrac12\\cdot 30\\cdot 45 = 675\\,\\text{cm}^2$"
+    ],
+    "ergebnis": "$a_1 = 10\\,\\text{cm}$, $a_2 = 15\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.5, Abb. 4-4",
+    "seite": "39"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "L-Fläche",
+   "daten": {
+    "a": 10,
+    "H": 40,
+    "B": 40,
+    "t": 10
+   },
+   "text": "Ein L-förmiger Querschnitt besteht aus einem senkrechten Schenkel $10\\times 40\\,\\text{cm}$ und einem waagerechten Schenkel, der unten rechts anschließt (Gesamtbreite $40\\,\\text{cm}$, Dicke $10\\,\\text{cm}$). Bestimme $\\bar y_S$ und $\\bar z_S$.",
+   "koordinaten": "Bezugssystem an der **Oberkante**: $\\bar z$ nach unten, $\\bar y$ von der **linken Kante** nach rechts. Maße in cm. Ausschnitte zählen als **negative Fläche**.",
+   "skizze": {
+    "breite": 470,
+    "hoehe": 310,
+    "titel": "L-Fläche",
+    "elemente": [
+     {
+      "t": "koerper",
+      "punkte": [
+       [
+        90,
+        70
+       ],
+       [
+        140,
+        70
+       ],
+       [
+        140,
+        220
+       ],
+       [
+        290,
+        220
+       ],
+       [
+        290,
+        270
+       ],
+       [
+        90,
+        270
+       ]
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       140,
+       220
+      ],
+      "nach": [
+       140,
+       270
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "linie",
+      "von": [
+       34,
+       70
+      ],
+      "nach": [
+       90,
+       70
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 0,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "ȳ",
+      "lpos": [
+       70,
+       60
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 90,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z̄",
+      "lpos": [
+       22,
+       104
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       90,
+       54
+      ],
+      "nach": [
+       140,
+       54
+      ],
+      "abstand": 0,
+      "text": "10",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       140,
+       54
+      ],
+      "nach": [
+       290,
+       54
+      ],
+      "abstand": 0,
+      "text": "30",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       312,
+       70
+      ],
+      "nach": [
+       312,
+       220
+      ],
+      "abstand": 0,
+      "text": "30",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       312,
+       220
+      ],
+      "nach": [
+       312,
+       270
+      ],
+      "abstand": 0,
+      "text": "10",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "yS",
+     "label": "\\bar y_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 13.571428571428571,
+     "rechnung": "(a*H*a/2 + (B-a)*t*(a + (B-a)/2))/(a*H + (B-a)*t)",
+     "fehler": [
+      {
+       "wert": 26.428571428571427,
+       "typ": "vertauscht",
+       "text": "Das ist $\\bar z_S$ – die Koordinaten sind vertauscht."
+      }
+     ]
+    },
+    {
+     "id": "zS",
+     "label": "\\bar z_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 26.428571428571427,
+     "rechnung": "(a*H*(H/2) + (B-a)*t*(H - t/2))/(a*H + (B-a)*t)"
+    }
+   ],
+   "probe": [
+    "a*H*(a/2 - yS) + (B-a)*t*(a + (B-a)/2 - yS)",
+    "a*H*(H/2 - zS) + (B-a)*t*(H - t/2 - zS)"
+   ],
+   "tipps": [
+    "Zerlege überlappungsfrei: senkrechter Schenkel über die volle Höhe (Fläche 1), waagerechter Schenkel rechts daneben (Fläche 2).",
+    "Fläche 1: $A_1 = 400$, $\\bar y = 5$, $\\bar z = 20$; Fläche 2: $A_2 = 300$, $\\bar y = 25$, $\\bar z = 35$",
+    "$\\sum A_i = 700\\,\\text{cm}^2$"
+   ],
+   "loesung": {
+    "text": "| Fläche | $A_i$ [cm²] | $\\bar y_{Si}$ | $A_i\\bar y_{Si}$ | $\\bar z_{Si}$ | $A_i\\bar z_{Si}$ |\n|---|---|---|---|---|---|\n| 1 | 400 | 5,0 | 2000 | 20,0 | 8000 |\n| 2 | 300 | 25,0 | 7500 | 35,0 | 10500 |\n| **Σ** | 700 | | 9500 | | 18500 |",
+    "schritte": [
+     "$\\bar y_S = 9500/700 = 13{,}57\\,\\text{cm}$",
+     "$\\bar z_S = 18500/700 = 26{,}43\\,\\text{cm}$",
+     "S liegt außerhalb des Materials in der Innenecke des Winkels – das ist normal."
+    ],
+    "ergebnis": "$\\bar y_S = 13{,}57\\,\\text{cm}$, $\\bar z_S = 26{,}43\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.5",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2e",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K4.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Liegt S immer im Material?",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Der Schwerpunkt einer Fläche liegt immer innerhalb des Materials.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Bei einem Kreisring liegt S im Mittelpunkt – dort ist kein Material. Ebenso bei Winkeln oder U-Formen.",
+     "richtig": true
+    },
+    {
+     "text": "Doch, sonst könnte man die Fläche nicht im Schwerpunkt unterstützen.",
+     "feedback": "Der Schwerpunkt ist ein Rechenpunkt (Lage der Resultierenden), kein Materialpunkt."
+    },
+    {
+     "text": "Nur bei Dreiecken liegt S außerhalb.",
+     "feedback": "Beim Dreieck liegt S innen (1/3 der Höhe)."
+    }
+   ],
+   "tipps": [
+    "Denke an einen Ring oder ein L."
+   ],
+   "loesung": {
+    "text": "Falsch. S ist die Lage der Resultierenden; sie kann außerhalb des Materials liegen, z. B. beim Kreisring (Mittelpunkt), beim Winkel (Innenecke) oder bei der U-Rinne."
+   },
+   "skript": {
+    "abschnitt": "4.4–4.5",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.2f",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Kreisfläche",
+   "daten": {
+    "dd": 20
+   },
+   "text": "Ein Kreis mit $d = 20\\,\\text{cm}$ berührt zwei senkrecht zueinander stehende Kanten (Abb. 4-4). Bestimme die Fläche $A$ und den Abstand $a$ des Schwerpunkts von jeder der beiden Kanten.",
+   "koordinaten": "Abstände von den Kanten (cm).",
+   "skizze": {
+    "breite": 400,
+    "hoehe": 230,
+    "titel": "Kreisfläche",
+    "elemente": [
+     {
+      "t": "linie",
+      "von": [
+       120,
+       190
+      ],
+      "nach": [
+       320,
+       190
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "linie",
+      "von": [
+       120,
+       190
+      ],
+      "nach": [
+       120,
+       20
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "kreis",
+      "bei": [
+       190,
+       120
+      ],
+      "r": 70
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       190,
+       120
+      ],
+      "label": "S",
+      "lpos": [
+       14,
+       -10
+      ],
+      "offen": true
+     },
+     {
+      "t": "mass",
+      "von": [
+       120,
+       36
+      ],
+      "nach": [
+       260,
+       36
+      ],
+      "abstand": 0,
+      "text": "d = 20 cm",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "A",
+     "label": "A",
+     "dim": "flaeche",
+     "einheit": "cm²",
+     "wert": 314.1592653589793,
+     "rechnung": "PI*dd*dd/4",
+     "fehler": [
+      {
+       "wert": 1256.6370614359173,
+       "typ": "faktor",
+       "text": "Mit dem **Durchmesser** gilt $A = \\pi d^2/4$ (mit dem Radius $\\pi r^2$)."
+      }
+     ]
+    },
+    {
+     "id": "a",
+     "label": "a",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 10,
+     "rechnung": "dd/2"
+    }
+   ],
+   "probe": [
+    "A - PI*a*a"
+   ],
+   "tipps": [
+    "Kreis: unendlich viele Symmetrieachsen – S liegt im Mittelpunkt.",
+    "$A = \\pi d^2/4$; Abstand zur Tangente $= r$",
+    "$r = 10\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$A = \\pi\\cdot 20^2/4 = 314{,}16\\,\\text{cm}^2$",
+     "S im Mittelpunkt: $a = r = 10\\,\\text{cm}$ von jeder Kante"
+    ],
+    "ergebnis": "$A = 314{,}16\\,\\text{cm}^2$, $a = 10\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.5, Abb. 4-4",
+    "seite": "39"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3a",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Vorgehen beim Flächenschwerpunkt",
+   "text": "Bringe die Schritte in die Reihenfolge des Skripts (S. 38).",
+   "elemente": [
+    "Bezugssystem wählen (Symmetrie beachten, sonst Ursprung an einer Kante)",
+    "Fläche in Einzelflächen zerlegen",
+    "Teilschwerpunkte aus Tabellenwerten bestimmen",
+    "Teilflächen aus Tabellenwerten bestimmen",
+    "Vorzeichen: Material positiv, Ausschnitte negativ",
+    "Tabellarisch zusammenstellen und Schwerpunkt berechnen"
+   ],
+   "tipps": [
+    "Zuerst das Koordinatensystem, zuletzt die Tabelle."
+   ],
+   "loesung": {
+    "text": "KS wählen → zerlegen → Teilschwerpunkte → Teilflächen → Vorzeichen (Ausschnitte negativ) → Tabelle und Σ."
+   },
+   "skript": {
+    "abschnitt": "4.5",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Platte mit Bohrung",
+   "daten": {
+    "B": 40,
+    "H": 30,
+    "dd": 10,
+    "yl": 30
+   },
+   "text": "Eine Rechteckplatte $40\\times 30\\,\\text{cm}$ (Breite × Höhe) hat eine kreisrunde Bohrung $d = 10\\,\\text{cm}$. Ihr Mittelpunkt liegt $30\\,\\text{cm}$ von der linken Kante und auf halber Höhe. Bestimme die Fläche $A$ und $\\bar y_S$.",
+   "koordinaten": "Bezugssystem an der **Oberkante**: $\\bar z$ nach unten, $\\bar y$ von der **linken Kante** nach rechts. Maße in cm. Ausschnitte zählen als **negative Fläche**. Die Platte ist symmetrisch zur waagerechten Mittellinie: $\\bar z_S = 15\\,\\text{cm}$.",
+   "skizze": {
+    "breite": 470,
+    "hoehe": 305,
+    "titel": "Platte mit Bohrung",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 90,
+      "y": 70,
+      "b": 260,
+      "h": 195
+     },
+     {
+      "t": "kreis",
+      "bei": [
+       285,
+       167.5
+      ],
+      "r": 32.5,
+      "loch": true
+     },
+     {
+      "t": "linie",
+      "von": [
+       34,
+       70
+      ],
+      "nach": [
+       90,
+       70
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 0,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "ȳ",
+      "lpos": [
+       70,
+       60
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 90,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z̄",
+      "lpos": [
+       22,
+       104
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       90,
+       54
+      ],
+      "nach": [
+       285,
+       54
+      ],
+      "abstand": 0,
+      "text": "30",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       285,
+       54
+      ],
+      "nach": [
+       350,
+       54
+      ],
+      "abstand": 0,
+      "text": "10",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       372,
+       70
+      ],
+      "nach": [
+       372,
+       167.5
+      ],
+      "abstand": 0,
+      "text": "15",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       372,
+       167.5
+      ],
+      "nach": [
+       372,
+       265
+      ],
+      "abstand": 0,
+      "text": "15",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "A",
+     "label": "A",
+     "dim": "flaeche",
+     "einheit": "cm²",
+     "wert": 1121.460183660255,
+     "rechnung": "B*H - PI*dd*dd/4"
+    },
+    {
+     "id": "yS",
+     "label": "\\bar y_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 19.299664691764587,
+     "rechnung": "(B*H*B/2 - PI*dd*dd/4*yl)/(B*H - PI*dd*dd/4)",
+     "fehler": [
+      {
+       "wert": 20.614293081341742,
+       "typ": "vorzeichen",
+       "text": "Die Bohrung ist ein **Ausschnitt** – negative Fläche, in beiden Summen abziehen."
+      },
+      {
+       "wert": 20,
+       "typ": "typisch",
+       "text": "Das ist die Plattenmitte. Die Bohrung rechts verschiebt S nach links."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "B*H*(B/2 - yS) - PI*dd*dd/4*(yl - yS)"
+   ],
+   "tipps": [
+    "Fläche 1: volle Platte; Fläche 2: Bohrung mit negativer Fläche.",
+    "$A_1 = 1200\\,\\text{cm}^2$ bei $\\bar y = 20$; $A_2 = -\\pi\\cdot 10^2/4 = -78{,}54\\,\\text{cm}^2$ bei $\\bar y = 30$",
+    "$\\sum A_i = 1121{,}46\\,\\text{cm}^2$"
+   ],
+   "loesung": {
+    "text": "| Fläche | $A_i$ [cm²] | $\\bar y_{Si}$ [cm] | $A_i\\bar y_{Si}$ [cm³] |\n|---|---|---|---|\n| 1 Platte | 1200,00 | 20,0 | 24 000,0 |\n| 2 Bohrung | −78,54 | 30,0 | −2 356,2 |\n| **Σ** | 1121,46 | | 21 643,8 |",
+    "schritte": [
+     "$\\bar y_S = 21\\,643{,}8 / 1121{,}46 = 19{,}30\\,\\text{cm}$",
+     "S rückt um 0,70 cm von der Bohrung weg nach links."
+    ],
+    "ergebnis": "$A = 1121{,}46\\,\\text{cm}^2$, $\\bar y_S = 19{,}30\\,\\text{cm}$ (und $\\bar z_S = 15\\,\\text{cm}$)"
+   },
+   "skript": {
+    "abschnitt": "4.5",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "T-Querschnitt tabellarisch",
+   "daten": {
+    "B": 30,
+    "t": 6,
+    "b": 6,
+    "h": 24
+   },
+   "text": "Ein T-Querschnitt hat einen Flansch $30\\times 6\\,\\text{cm}$ (oben) und einen mittigen Steg $6\\times 24\\,\\text{cm}$. Fülle die Summenzeile der Tabelle aus und bestimme $\\bar z_S$ von der Oberkante.",
+   "koordinaten": "Bezugssystem an der **Oberkante**: $\\bar z$ nach unten, $\\bar y$ von der **linken Kante** nach rechts. Maße in cm. Ausschnitte zählen als **negative Fläche**.",
+   "skizze": {
+    "breite": 470,
+    "hoehe": 310,
+    "titel": "T-Querschnitt",
+    "elemente": [
+     {
+      "t": "koerper",
+      "punkte": [
+       [
+        90,
+        70
+       ],
+       [
+        290,
+        70
+       ],
+       [
+        290,
+        110
+       ],
+       [
+        210,
+        110
+       ],
+       [
+        210,
+        270
+       ],
+       [
+        170,
+        270
+       ],
+       [
+        170,
+        110
+       ],
+       [
+        90,
+        110
+       ]
+      ]
+     },
+     {
+      "t": "linie",
+      "von": [
+       170,
+       110
+      ],
+      "nach": [
+       210,
+       110
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "linie",
+      "von": [
+       34,
+       70
+      ],
+      "nach": [
+       90,
+       70
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 0,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "ȳ",
+      "lpos": [
+       70,
+       60
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 90,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z̄",
+      "lpos": [
+       22,
+       104
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       90,
+       54
+      ],
+      "nach": [
+       170,
+       54
+      ],
+      "abstand": 0,
+      "text": "12",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       170,
+       54
+      ],
+      "nach": [
+       210,
+       54
+      ],
+      "abstand": 0,
+      "text": "6",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       210,
+       54
+      ],
+      "nach": [
+       290,
+       54
+      ],
+      "abstand": 0,
+      "text": "12",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       312,
+       70
+      ],
+      "nach": [
+       312,
+       110
+      ],
+      "abstand": 0,
+      "text": "6",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       312,
+       110
+      ],
+      "nach": [
+       312,
+       270
+      ],
+      "abstand": 0,
+      "text": "24",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "SA",
+     "label": "\\sum A_i",
+     "dim": "flaeche",
+     "einheit": "cm²",
+     "wert": 324,
+     "rechnung": "B*t + b*h"
+    },
+    {
+     "id": "SAz",
+     "label": "\\sum A_i\\bar z_{Si}",
+     "dim": "volumen",
+     "einheit": "cm³",
+     "wert": 3132,
+     "rechnung": "B*t*t/2 + b*h*(t + h/2)",
+     "fehler": [
+      {
+       "wert": 2268,
+       "typ": "typisch",
+       "text": "Der Stegschwerpunkt liegt **unter dem Flansch**: $\\bar z = t + h/2 = 6 + 12 = 18\\,\\text{cm}$."
+      }
+     ]
+    },
+    {
+     "id": "zS",
+     "label": "\\bar z_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 9.666666666666666,
+     "rechnung": "(B*t*t/2 + b*h*(t + h/2))/(B*t + b*h)",
+     "fehler": [
+      {
+       "wert": 15,
+       "typ": "typisch",
+       "text": "Halbe Höhe gilt nur bei doppelter Symmetrie."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "B*t*(t/2 - zS) + b*h*(t + h/2 - zS)",
+    "zS*SA - SAz"
+   ],
+   "tipps": [
+    "Fläche 1 Flansch (oben), Fläche 2 Steg (darunter). Teilschwerpunkte in den Rechteckmitten.",
+    "Flansch: $A_1 = 180$, $\\bar z_1 = 3$; Steg: $A_2 = 144$, $\\bar z_2 = 18\\,\\text{cm}$",
+    "$\\sum A_i = 324\\,\\text{cm}^2$"
+   ],
+   "loesung": {
+    "text": "| Fläche | $A_i$ [cm²] | $\\bar z_{Si}$ [cm] | $A_i\\bar z_{Si}$ [cm³] |\n|---|---|---|---|\n| 1 Flansch | 180 | 3,0 | 540 |\n| 2 Steg | 144 | 18,0 | 2592 |\n| **Σ** | 324 | | 3132 |",
+    "schritte": [
+     "$\\bar z_S = 3132 / 324 = 9{,}67\\,\\text{cm}$ unter der Oberkante",
+     "Der Flansch zieht S nach oben – weit über die halbe Höhe (15 cm)."
+    ],
+    "ergebnis": "$\\sum A_i = 324\\,\\text{cm}^2$, $\\sum A_i\\bar z_{Si} = 3132\\,\\text{cm}^3$, $\\bar z_S = 9{,}67\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.5, Tabelle 4-1",
+    "seite": "40"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Platte mit Eckausschnitt",
+   "daten": {
+    "B": 40,
+    "H": 24,
+    "b": 10,
+    "h": 8
+   },
+   "text": "Aus einer Platte $40\\times 24\\,\\text{cm}$ (Breite × Höhe) ist in der **oberen linken Ecke** ein Rechteck $10\\times 8\\,\\text{cm}$ ausgeschnitten. Bestimme $\\bar y_S$ und $\\bar z_S$.",
+   "koordinaten": "Bezugssystem an der **Oberkante**: $\\bar z$ nach unten, $\\bar y$ von der **linken Kante** nach rechts. Maße in cm. Ausschnitte zählen als **negative Fläche**.",
+   "skizze": {
+    "breite": 470,
+    "hoehe": 266,
+    "titel": "Platte mit Eckausschnitt",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 90,
+      "y": 70,
+      "b": 260,
+      "h": 156
+     },
+     {
+      "t": "rechteck",
+      "x": 90,
+      "y": 70,
+      "b": 65,
+      "h": 52,
+      "loch": true
+     },
+     {
+      "t": "linie",
+      "von": [
+       34,
+       70
+      ],
+      "nach": [
+       90,
+       70
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 0,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "ȳ",
+      "lpos": [
+       70,
+       60
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       34,
+       70
+      ],
+      "winkel": 90,
+      "laenge": 30,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z̄",
+      "lpos": [
+       22,
+       104
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       90,
+       54
+      ],
+      "nach": [
+       155,
+       54
+      ],
+      "abstand": 0,
+      "text": "10",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       155,
+       54
+      ],
+      "nach": [
+       350,
+       54
+      ],
+      "abstand": 0,
+      "text": "30",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       372,
+       70
+      ],
+      "nach": [
+       372,
+       122
+      ],
+      "abstand": 0,
+      "text": "8",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       372,
+       122
+      ],
+      "nach": [
+       372,
+       226
+      ],
+      "abstand": 0,
+      "text": "16",
+      "hilfslinien": false
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "yS",
+     "label": "\\bar y_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 21.363636363636363,
+     "rechnung": "(B*H*B/2 - b*h*b/2)/(B*H - b*h)",
+     "fehler": [
+      {
+       "wert": 18.846153846153847,
+       "typ": "vorzeichen",
+       "text": "Ausschnitt **abziehen** (negative Fläche)."
+      }
+     ]
+    },
+    {
+     "id": "zS",
+     "label": "\\bar z_S",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 12.727272727272727,
+     "rechnung": "(B*H*H/2 - b*h*h/2)/(B*H - b*h)",
+     "fehler": [
+      {
+       "wert": 11.384615384615385,
+       "typ": "vorzeichen",
+       "text": "Ausschnitt **abziehen** (negative Fläche)."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "B*H*(B/2 - yS) - b*h*(b/2 - yS)",
+    "B*H*(H/2 - zS) - b*h*(h/2 - zS)"
+   ],
+   "tipps": [
+    "Volle Platte minus Eckausschnitt. Beide Koordinaten verschieben sich – weg von der fehlenden Ecke.",
+    "$A_1 = 960$ bei $(20;\\,12)$; $A_2 = -80$ bei $(5;\\,4)$",
+    "$\\sum A_i = 880\\,\\text{cm}^2$"
+   ],
+   "loesung": {
+    "text": "| Fläche | $A_i$ [cm²] | $\\bar y_{Si}$ | $A_i\\bar y_{Si}$ | $\\bar z_{Si}$ | $A_i\\bar z_{Si}$ |\n|---|---|---|---|---|---|\n| 1 Platte | 960 | 20,0 | 19 200 | 12,0 | 11 520 |\n| 2 Ausschnitt | −80 | 5,0 | −400 | 4,0 | −320 |\n| **Σ** | 880 | | 18 800 | | 11 200 |",
+    "schritte": [
+     "$\\bar y_S = 18\\,800/880 = 21{,}36\\,\\text{cm}$",
+     "$\\bar z_S = 11\\,200/880 = 12{,}73\\,\\text{cm}$",
+     "Beide Werte sind größer als die Plattenmitte (20; 12): S rückt von der fehlenden Ecke weg nach rechts unten."
+    ],
+    "ergebnis": "$\\bar y_S = 21{,}36\\,\\text{cm}$, $\\bar z_S = 12{,}73\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "4.5",
+    "seite": "38"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3e",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Negative Fläche – negative Koordinate?",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Bei einem Ausschnitt setzt man sowohl die Fläche als auch die Schwerpunktkoordinate negativ ein.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Nur die Fläche ist negativ. Die Koordinate ergibt sich wie bei jeder Teilfläche aus dem Bezugssystem.",
+     "richtig": true
+    },
+    {
+     "text": "Richtig, sonst würde der Ausschnitt doppelt abgezogen.",
+     "feedback": "Zwei Minuszeichen würden den Ausschnitt im Moment sogar wieder **addieren**."
+    },
+    {
+     "text": "Die Koordinate ist negativ, die Fläche positiv.",
+     "feedback": "Umgekehrt: Die Fläche ist negativ (Skript S. 38: „negative Fläche“)."
+    }
+   ],
+   "tipps": [
+    "Was steht in der Tabelle 4-1 in Spalte (3) für die Fehlfläche?"
+   ],
+   "loesung": {
+    "text": "Falsch. Negativ ist nur die Fläche A₂ des Ausschnitts. Ihr Schwerpunktabstand z̄_S2 wird normal (hier positiv) eingesetzt; das Produkt A₂·z̄_S2 wird dadurch negativ."
+   },
+   "skript": {
+    "abschnitt": "4.5, Tabelle 4-1",
+    "seite": "38–40"
+   }
+  },
+  {
+   "kapitel": 4,
+   "id": "T4.3f",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K4.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Welches Bezugssystem?",
+   "text": "Zwei Studierende berechnen den Schwerpunkt desselben Querschnitts – eine mit Bezug zur Oberkante, einer mit Bezug zur Unterkante. Was gilt?",
+   "optionen": [
+    {
+     "text": "Beide finden denselben Punkt S; nur die Zahlenwerte unterscheiden sich, weil sie sich auf verschiedene Bezugskanten beziehen.",
+     "richtig": true
+    },
+    {
+     "text": "Nur das Bezugssystem an der Oberkante ist richtig.",
+     "feedback": "Das Skript verlangt ein beliebiges, aber sinnvolles System (Abb. 4-5)."
+    },
+    {
+     "text": "Die Ergebnisse widersprechen sich, einer hat sich verrechnet.",
+     "feedback": "Die Werte ergänzen sich zur Gesamthöhe: $z_{oben} + z_{unten} = H$."
+    },
+    {
+     "text": "Das Bezugssystem muss immer im Schwerpunkt liegen.",
+     "feedback": "Den Schwerpunkt sucht man ja erst – man startet mit einem bequemen System."
+    }
+   ],
+   "tipps": [
+    "„Wahl eines beliebigen, aber sinnvollen Koordinatensystems“ (Abb. 4-5)."
+   ],
+   "loesung": {
+    "text": "Die Lage von S ist eindeutig. Mit Bezug zur Oberkante erhält man z̄_S, mit Bezug zur Unterkante H − z̄_S. Sinnvoll sind Systeme auf Symmetrieachsen oder an Kanten."
+   },
+   "skript": {
+    "abschnitt": "4.5, Abb. 4-5",
+    "seite": "38–40"
+   }
+  }
+ ],
+ "boss": {
+  "anzahl": 8,
+  "pool": [
+   "T4.1b",
+   "T4.1c",
+   "T4.1d",
+   "T4.1e",
+   "T4.2a",
+   "T4.2c",
+   "T4.2d",
+   "T4.2e",
+   "T4.3b",
+   "T4.3c",
+   "T4.3d",
+   "T4.3e",
+   "T4.3f",
+   "VS-4-B1",
+   "UE-2.1-B1"
+  ]
+ }
+}

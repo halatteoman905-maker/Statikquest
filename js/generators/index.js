@@ -10,8 +10,9 @@ import { mulberry32, newSeed } from './rng.js';
 import { G1, G2, G3, G5 } from './kraefte.js';
 import { G4 } from './einheiten.js';
 import { G6 } from './momente.js';
+import { G7 } from './schwerpunkt.js';
 
-export const GENERATORS = { G1, G2, G3, G4, G5, G6 };
+export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7 };
 
 const PROBE_TOL = 1e-6;
 

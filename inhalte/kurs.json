@@ -164,15 +164,39 @@
       "nr": 4,
       "titel": "Schwerpunkt",
       "seiten": "S. 35–40",
-      "datei": null,
+      "datei": "kapitel-04.json",
       "kompetenzen": [
         {
           "id": "K4.1",
-          "titel": "Schwerpunktdefinitionen und Symmetrie anwenden"
+          "titel": "Schwerpunktdefinitionen und Symmetrie anwenden",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "1",
+              "inhalt": "Schwerpunkt mit dem Momentensatz: $\\bar z_S = \\sum \\bar z_i A_i / \\sum A_i$"
+            },
+            {
+              "anhang": "A5",
+              "seite": "1",
+              "inhalt": "Resultierende einer verteilten Last greift im Schwerpunkt der Lastfunktion an"
+            }
+          ]
         },
         {
           "id": "K4.2",
-          "titel": "Schwerpunkt zusammengesetzter Flächen tabellarisch berechnen"
+          "titel": "Schwerpunkt zusammengesetzter Flächen tabellarisch berechnen",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "1",
+              "inhalt": "Schwerpunkt mit dem Momentensatz: $\\bar z_S = \\sum \\bar z_i A_i / \\sum A_i$"
+            },
+            {
+              "anhang": "A10",
+              "seite": "3",
+              "inhalt": "Tabellarische Berechnung mit Bezugssystem $\\bar y, \\bar z$"
+            }
+          ]
         }
       ]
     },
