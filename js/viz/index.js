@@ -242,21 +242,22 @@ function auflager() {
   const v = vizShell('Ausprobieren: Wie verteilt sich die Last auf die Auflager?');
   const L = 6;
   const st = { F: 50, x: 3 };
-  const x0 = 80, W = 360, y = 130;
+  const x0 = 130, W = 280, y = 100;
   const X = (x) => x0 + (x * W) / L;
   function draw() {
     const B = (st.F * st.x) / L, A = st.F - B;
-    const sc = 1.3;
+    const sc = 0.85;
     const el = [
       { t: 'stab', von: [X(0), y], nach: [X(L), y] },
       { t: 'festlager', bei: [X(0), y] }, { t: 'loslager', bei: [X(L), y] },
-      { t: 'text', bei: [X(0) - 26, y + 14], text: '(A)' }, { t: 'text', bei: [X(L) + 26, y + 14], text: '(B)' },
+      { t: 'text', bei: [X(0), y - 18], text: '(A)' }, { t: 'text', bei: [X(L), y - 18], text: '(B)' },
       { t: 'kraft', an: [X(st.x), y], winkel: 90, laenge: 40 + st.F * 0.6, modus: 'zu', label: `F = ${fmt(st.F, 0)} kN`, lan: 'start' },
     ];
-    if (A > 0.5) el.push({ t: 'kraft', an: [X(0) - 2, y + 30], winkel: 270, laenge: A * sc, modus: 'weg', art: 'reakt', label: `A_z = ${fmt(A, 1)} kN`, lan: 'spitze', lpos: [X(0) - 46, y + 30 - A * sc / 2] });
-    if (B > 0.5) el.push({ t: 'kraft', an: [X(L) + 2, y + 30], winkel: 270, laenge: B * sc, modus: 'weg', art: 'reakt', label: `B_z = ${fmt(B, 1)} kN`, lan: 'spitze', lpos: [X(L) + 48, y + 30 - B * sc / 2] });
-    el.push({ t: 'mass', von: [X(0), y + 92], nach: [X(st.x), y + 92], abstand: 0, text: `x = ${fmt(st.x, 1)} m`, hilfslinien: false });
-    v.fig.replaceChildren(renderSketch({ breite: 520, hoehe: 250, titel: 'Einfeldträger mit wandernder Last', elemente: el }));
+    // Reaktionen unter den Lagern, Pfeilspitze am Lager; Beschriftung seitlich
+    if (A > 0.5) el.push({ t: 'kraft', an: [X(0), y + 34], winkel: 270, laenge: 12 + A * sc, modus: 'zu', art: 'reakt', label: `A_z = ${fmt(A, 1)} kN`, lpos: [X(0) - 62, y + 40 + A * sc / 2] });
+    if (B > 0.5) el.push({ t: 'kraft', an: [X(L), y + 34], winkel: 270, laenge: 12 + B * sc, modus: 'zu', art: 'reakt', label: `B_z = ${fmt(B, 1)} kN`, lpos: [X(L) + 62, y + 40 + B * sc / 2] });
+    el.push({ t: 'mass', von: [X(0), y + 140], nach: [X(st.x), y + 140], abstand: 0, text: `x = ${fmt(st.x, 1)} m`, hilfslinien: false });
+    v.fig.replaceChildren(renderSketch({ breite: 540, hoehe: 270, titel: 'Einfeldträger mit wandernder Last', elemente: el }));
     const tx = (x) => fmt(x, 2).replace(',', '{,}');
     v.read.innerHTML = `${texHtml(`\\sum M_{(A)} = 0\\ (\\curvearrowright):\\ ${tx(st.F)}\\cdot ${tx(st.x)} - B_z\\cdot 6 = 0 \\Rightarrow B_z = ${tx(B)}\\,\\text{kN}`)}<br>`
       + `${texHtml(`\\sum M_{(B)} = 0\\ (\\curvearrowright):\\ A_z\\cdot 6 - ${tx(st.F)}\\cdot ${tx(L - st.x)} = 0 \\Rightarrow A_z = ${tx(A)}\\,\\text{kN}`)}<br>`

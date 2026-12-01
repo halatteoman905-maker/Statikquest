@@ -52,7 +52,7 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
   - [x] Sichtprüfung im Browser, E2E-Prüfungen (107 bestanden)
   - [x] Release 1.1.0 live
 - [x] **Kap. 4 Schwerpunkt** (IV S. 35–40) → Release 1.2.0: 3 Lektionen, 18 Aufgaben, Original VS-4-B1, Generator G7, Visualisierung „balance“
-- [ ] **Kap. 5 Auflagerreaktionen** (IV S. 41–51; Originale laut Analyse) → Release 1.3.0
+- [x] **Kap. 5 Auflagerreaktionen** (IV S. 41–51) → Release 1.3.0: 4 Lektionen, 24 Aufgaben, Originale UE-3.1-U1–U3, Generator G8, Visualisierung „auflager“
 - [ ] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0
 - [ ] **Kap. 7 Rahmen** (IV S. 83–94) → Release 1.5.0
 - [ ] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0
@@ -61,5 +61,6 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 ## Protokoll
 
 - 2026-12-01: V1.0.1 live. Infrastruktur für selbstständiges Weiterarbeiten eingerichtet.
+- 2026-12-01: V1.3.0 – Kap. 5 (4 Lektionen, 24 eigene Aufgaben, Übungen 1–3, G8, Visualisierung wandernde Last; Trägerskizze mit Lagersymbolen in `js/generators/auflager.js`).
 - 2026-12-01: V1.2.0 – Kap. 4 (3 Lektionen, 18 eigene Aufgaben, Original VS-4-B1, G7, Visualisierung Schwerpunkt; Skizzen können Ausschnitte zeigen).
 - 2026-12-01: V1.1.0 – Kap. 3 (4 Lektionen, 23 eigene Aufgaben, 5 Originale, G6, Visualisierung Kippen). Behoben: Formeln in Feldhinweisen wurden als Rohtext angezeigt.
