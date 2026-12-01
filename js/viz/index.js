@@ -3,6 +3,7 @@
  *   kraftzerlegung – Kraft R, Winkel α zur z-Achse (Skript Abb. 1-16) → R_x, R_z mit Vorzeichen
  *   kraefteplan    – 2–3 Kräfte: Lageplan und Kräfteplan, Reihenfolge wählbar
  *   zerlegung      – Kraft F in zwei vorgegebene Richtungen zerlegen (Parallelogramm)
+ *   kippen         – lose aufgelegtes Brett: Last P und Hebelarm ändern → A, B, Lage von R, Kippen
  */
 import { h } from '../ui/dom.js';
 import { renderSketch } from '../ui/sketch.js';
@@ -148,7 +149,50 @@ function zerlegung() {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung };
+/* ---------- Kippen eines lose aufgelegten Bretts (Skript 3.4/3.5, Übungsskript 2.1 Bsp. 2) ---------- */
+function kippen(opts = {}) {
+  const v = vizShell('Ausprobieren: Wann kippt das Brett?');
+  const G = opts.G ?? 10, g = opts.g ?? 2, sp = opts.s ?? 4, o1 = 1, o2 = 3.2;
+  const st = { P: 4, c: 2.5 };
+  const k = 52, x0 = 40, y0 = 150;
+  const X = (x) => x0 + x * k;
+  function draw() {
+    const A = (G * (sp - g) - st.P * st.c) / sp;
+    const B = G + st.P - A;
+    const R = G + st.P, eR = (G * g + st.P * (sp + st.c)) / R; // ab A
+    const kippt = A < -1e-9;
+    // beim Kippen das Brett sichtbar um B drehen
+    const th = kippt ? 6 * RAD : 0;
+    const Bp = [X(o1 + sp), y0];
+    const rot = (x, y) => [Bp[0] + (x - Bp[0]) * Math.cos(th) - (y - Bp[1]) * Math.sin(th), Bp[1] + (x - Bp[0]) * Math.sin(th) + (y - Bp[1]) * Math.cos(th)];
+    const L = o1 + sp + o2;
+    const board = [rot(X(0), y0 - 8), rot(X(L), y0 - 8), rot(X(L), y0), rot(X(0), y0)];
+    const at = (x) => rot(X(x), y0 - 8);
+    const el = [
+      { t: 'koerper', punkte: board },
+      { t: 'koerper', punkte: [[X(o1), y0], [X(o1) - 13, y0 + 22], [X(o1) + 13, y0 + 22]], leer: true },
+      { t: 'koerper', punkte: [[X(o1 + sp), y0], [X(o1 + sp) - 13, y0 + 22], [X(o1 + sp) + 13, y0 + 22]], leer: true },
+      { t: 'text', bei: [X(o1), y0 + 40], text: 'A' }, { t: 'text', bei: [X(o1 + sp), y0 + 40], text: 'B' },
+      { t: 'kraft', an: at(o1 + g), winkel: 90, laenge: 70, modus: 'zu', label: `G = ${fmt(G, 0)} kN`, lan: 'start' },
+    ];
+    if (st.P > 0) el.push({ t: 'kraft', an: at(o1 + sp + st.c), winkel: 90, laenge: 30 + st.P * 3, modus: 'zu', label: `P = ${fmt(st.P, 1)} kN`, lan: 'start' });
+    el.push({ t: 'linie', von: [X(o1 + eR), 20], nach: [X(o1 + eR), y0 + 60], stil: 'hilf' });
+    el.push({ t: 'text', bei: [X(o1 + eR) + 4, y0 + 74], text: 'Wirkungslinie von R', klasse: 'klein', anker: 'middle' });
+    v.fig.replaceChildren(renderSketch({ breite: 520, hoehe: 250, titel: 'Lose aufgelegtes Brett', elemente: el }));
+    const tx = (x) => fmt(x, 2).replace(',', '{,}');
+    v.read.innerHTML = `${texHtml(`\\sum M_{(B)} = 0\\ (\\curvearrowright):\\ A\\cdot ${tx(sp)} - ${tx(G)}\\cdot ${tx(sp - g)} + ${tx(st.P)}\\cdot ${tx(st.c)} = 0 \\Rightarrow A = ${tx(A)}\\,\\text{kN}`)}<br>`
+      + `${texHtml(`B = G + P - A = ${tx(B)}\\,\\text{kN}`)} · Resultierende ${texHtml(`R = ${tx(R)}\\,\\text{kN}`)} im Abstand ${texHtml(`e_R = ${tx(eR)}\\,\\text{m}`)} rechts von A<br>`
+      + (kippt ? '<strong>Das Brett kippt um B:</strong> A müsste ziehen (A &lt; 0), die Resultierende liegt rechts von B.'
+        : (A < 0.05 ? '<strong>Grenzfall:</strong> A ≈ 0 – die Resultierende liegt genau über B.' : 'Das Brett liegt sicher: A drückt (A &gt; 0), die Resultierende liegt zwischen den Auflagern.'));
+  }
+  const s1 = slider('P\\;[\\text{kN}]', 0, 20, 0.5, st.P, 'kN', (x) => { st.P = x; draw(); });
+  const s2 = slider('c\\;[\\text{m}]\\ \\text{(Abstand von B)}', 0, 3, 0.1, st.c, 'm', (x) => { st.c = x; draw(); });
+  v.ctrls.append(s1.row, s2.row);
+  s1.init(); s2.init();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

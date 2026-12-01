@@ -126,7 +126,7 @@
       "nr": 3,
       "titel": "Allgemeine Kräftesysteme",
       "seiten": "S. 28–34",
-      "datei": null,
+      "datei": "kapitel-03.json",
       "kompetenzen": [
         {
           "id": "K3.1",
@@ -138,11 +138,25 @@
         },
         {
           "id": "K3.3",
-          "titel": "Lage der Resultierenden paralleler Kräfte (Momentensatz)"
+          "titel": "Lage der Resultierenden paralleler Kräfte (Momentensatz)",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "3",
+              "inhalt": "Momentensatz bei parallelen Kräften (4. Grundaufgabe): $\\sum F_i\\cdot a_i = R\\cdot a_R$"
+            }
+          ]
         },
         {
           "id": "K3.4",
-          "titel": "Gleichgewichtsbedingungen in der Ebene aufstellen und kontrollieren"
+          "titel": "Gleichgewichtsbedingungen in der Ebene aufstellen und kontrollieren",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "3",
+              "inhalt": "Gleichgewicht im allgemeinen Kräftesystem: $\\sum F_{ix} = 0$, $\\sum F_{iz} = 0$, $\\sum M_{(A)} = 0$"
+            }
+          ]
         }
       ]
     },
