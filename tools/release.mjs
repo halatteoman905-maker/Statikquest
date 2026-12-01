@@ -10,7 +10,7 @@ import { join, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 
 const root = new URL('..', import.meta.url).pathname;
-const EXCLUDE_DIRS = new Set(['.git', 'tools', 'tests', 'docs', 'node_modules', 'privat', '.github']);
+const EXCLUDE_DIRS = new Set(['.git', 'tools', 'tests', 'docs', 'node_modules', 'privat', 'tresor', '.github']);
 const EXCLUDE_FILES = /(^|\/)(\.gitignore|\.nojekyll|package(-lock)?\.json|README\.md|.*\.md|sw\.js|CNAME)$/;
 
 function walk(dir, out = []) {

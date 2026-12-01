@@ -1,0 +1,62 @@
+# Arbeitsstand Statik-Quest
+
+Live: <https://halatteoman905-maker.github.io/Statikquest/> · Repository-Zweig `main` = live
+
+Diese Datei steuert das selbstständige Weiterarbeiten (auch nach einer Unterbrechung durch das
+Nutzungslimit). Sie enthält keine Inhalte der Originalaufgaben, nur deren Nummern.
+
+## Regeln
+
+- **`main` = live.** Nur vollständige, geprüfte Kapitel. Jeder Push nach `main` aktualisiert die App
+  auf den Geräten (Hinweis „Neue Version verfügbar“, Fortschritt bleibt).
+- **`arbeit` = Zwischenstände.** Nach jedem fertigen Teilschritt: `node tools/tresor.mjs sichern`,
+  Commit auf `arbeit`, Push. So geht bei einer Unterbrechung nichts verloren.
+- **Vor jedem Push nach `main`:** `node tools/validate.mjs` (0 Fehler) → ggf.
+  `node tools/kurspaket.mjs verschluesseln` → `APP_VERSION` erhöhen → `node tools/release.mjs` →
+  `node tests/progress.test.mjs`, `node tests/generators.test.mjs`, `node tests/smoke.mjs`,
+  `node tests/e2e.mjs` alle grün → Push → Live-Seite prüfen.
+- **Nie** `privat/` oder `docs/analyse.md` unverschlüsselt committen (`.gitignore`).
+- Fachlich: Skript ist maßgeblich, nichts dazuerfinden, jede Lösung doppelt prüfen (`rechnung` +
+  unabhängige `probe`), Koordinatensystem in jeder Aufgabe, Hilfsmittel-Verweise eintragen.
+
+## Wiederaufnahme in einer neuen Arbeitsumgebung
+
+1. Repository nach `/home/user/statikquest` klonen (falls nicht vorhanden), `git checkout arbeit`.
+2. Kurspaket-Passwort nach `privat/PASSWORT.txt` schreiben (steht in der Unterhaltung; sonst den
+   Nutzer fragen und bis dahin nur eigene Inhalte und Generatoren bauen).
+3. `node tools/tresor.mjs wiederherstellen` (Analyse, Kurspaket-Quelle, Autorenskripte, Notizen).
+4. Die Skript-PDFs liegen als Sitzungs-Uploads unter `/root/.claude/uploads/<Sitzung>/`; nach
+   `privat/quellen/` kopieren und mit `pdftotext -layout` bzw. `pdftoppm` lesen.
+5. Beim ersten offenen Punkt im Fahrplan weitermachen.
+
+## Fahrplan
+
+Version je Kapitelpaket: Kap. 3 → 1.1.0, Kap. 4 → 1.2.0, Kap. 5 → 1.3.0, Kap. 6 → 1.4.0,
+Kap. 7 → 1.5.0, Kap. 8 → 1.6.0.
+
+Generator-Nummern (vergeben: G1–G5): G6 Momentensatz/Kippen (K3.3, K3.4) · G7 Schwerpunkt mit
+Ausschnitt (K4.2) · G8 Auflagerreaktionen (K5.4) · G9 Schnittgrößen-Kennwerte, x₀, max M
+(K6.5–K6.7) · G10 N-Verlauf Stützen (K6.9) · G11 Rahmen auf Fest-/Loslager (K7.3) ·
+G12 Dreigelenkrahmen (K7.5) · G13 Dehnstab (K8.1–K8.3) · G14 Querschnittswerte mit Steiner
+(K8.5, K8.8) · G15 Biegespannung, Nachweis, Bemessung (K8.6) · G16 N + M mit Nulllinie (K8.9) ·
+G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung (K8.13)
+
+- [x] **V1.0.1** Gerüst, Kap. 1, Kap. 2, Hilfsmittel-Verweise, live auf GitHub Pages
+- [ ] **Kap. 3 Allgemeine Kräftesysteme** (IV S. 28–34; Originale Ü04, Ü05, V03, V04, V05)
+  - [ ] Skript gelesen, Notizen in `privat/notizen/kap3.md`
+  - [ ] Lektionen L3.1–L3.4
+  - [ ] eigene Aufgaben (15–25)
+  - [ ] Generator G6
+  - [ ] Originale ins Kurspaket
+  - [ ] Hilfsmittel-Verweise (A5, A8 S. 3), Kapiteltest, E2E-Prüfungen
+  - [ ] Release 1.1.0 live
+- [ ] **Kap. 4 Schwerpunkt** (IV S. 35–40; Originale V06, Ü04 b) → Release 1.2.0
+- [ ] **Kap. 5 Auflagerreaktionen** (IV S. 41–51; Originale laut Analyse) → Release 1.3.0
+- [ ] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0
+- [ ] **Kap. 7 Rahmen** (IV S. 83–94) → Release 1.5.0
+- [ ] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0
+- [ ] Abschluss: Bericht an den Nutzer, geplante Aufgabe „Statik-Quest weiterbauen“ löschen
+
+## Protokoll
+
+- 2026-12-01: V1.0.1 live. Infrastruktur für selbstständiges Weiterarbeiten eingerichtet.
