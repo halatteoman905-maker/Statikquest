@@ -42,15 +42,15 @@ G12 Dreigelenkrahmen (K7.5) · G13 Dehnstab (K8.1–K8.3) · G14 Querschnittswer
 G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung (K8.13)
 
 - [x] **V1.0.1** Gerüst, Kap. 1, Kap. 2, Hilfsmittel-Verweise, live auf GitHub Pages
-- [ ] **Kap. 3 Allgemeine Kräftesysteme** (IV S. 28–34; Originale Ü04, Ü05, V03, V04, V05)
+- [x] **Kap. 3 Allgemeine Kräftesysteme** (IV S. 28–34; Originale Ü04, Ü05, V03, V04, V05)
   - [x] Skript gelesen, Notizen in `privat/notizen/kap3.md` (im Tresor)
   - [x] Lektionen L3.1–L3.4 (Autorenskript `privat/autor/k3.mjs`, bauen: `node privat/autor/bauen.mjs 3`)
   - [x] eigene Aufgaben (23)
   - [x] Generator G6 (`js/generators/momente.js`), Visualisierung „kippen“
   - [x] Originale ins Kurspaket (`privat/autor/kp3.mjs`; IDs VS-3.2-B1, VS-3.2-B2, VS-3.4-B1, UE-2.1-B1, UE-2.1-B2)
   - [x] Hilfsmittel-Verweise (A8 S. 3), Kapiteltest-Pool
-  - [ ] Sichtprüfung im Browser, E2E-Prüfungen
-  - [ ] Release 1.1.0 live
+  - [x] Sichtprüfung im Browser, E2E-Prüfungen (107 bestanden)
+  - [x] Release 1.1.0 live
 - [ ] **Kap. 4 Schwerpunkt** (IV S. 35–40; Originale V06, Ü04 b) → Release 1.2.0
 - [ ] **Kap. 5 Auflagerreaktionen** (IV S. 41–51; Originale laut Analyse) → Release 1.3.0
 - [ ] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0
@@ -61,3 +61,4 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 ## Protokoll
 
 - 2026-12-01: V1.0.1 live. Infrastruktur für selbstständiges Weiterarbeiten eingerichtet.
+- 2026-12-01: V1.1.0 – Kap. 3 (4 Lektionen, 23 eigene Aufgaben, 5 Originale, G6, Visualisierung Kippen). Behoben: Formeln in Feldhinweisen wurden als Rohtext angezeigt.

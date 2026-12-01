@@ -6,7 +6,7 @@
  *  - Enter löst „Prüfen“ aus
  */
 import { h } from './dom.js';
-import { texHtml } from './rich.js';
+import { texHtml, richInlineHtml } from './rich.js';
 import { unitsOf } from '../tasks/units.js';
 import { parseNumber } from '../tasks/check.js';
 
@@ -45,7 +45,8 @@ export function numField(field, { onEnter } = {}) {
       wrap.classList.remove('ok', 'err');
       if (state) wrap.classList.add(state);
       fb.className = 'fb' + (state ? ' ' + state : '');
-      fb.textContent = msg || '';
+      // Hinweise können Formeln ($…$) enthalten – gesetzt statt als Rohtext
+      fb.innerHTML = richInlineHtml(msg);
     },
     lock(on = true) {
       input.readOnly = on; pm.disabled = on;

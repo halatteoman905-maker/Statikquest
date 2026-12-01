@@ -62,6 +62,21 @@ export function richToHtml(src) {
   return out.replace(/\u0000(\d+)\u0000/g, (m, i) => math[Number(i)]);
 }
 
+/**
+ * Einzeiliger Rich-Text ohne Absatz-Umbruch (für kurze Hinweise, z. B. am Eingabefeld):
+ * $…$-Formeln, **fett**, *kursiv*; Text wird maskiert.
+ */
+export function richInlineHtml(src) {
+  if (src === null || src === undefined || src === '') return '';
+  const math = [];
+  let t = String(src).replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m, d, i) => {
+    math.push(katexHtml(d !== undefined ? d.trim() : i, false));
+    return `\u0000${math.length - 1}\u0000`;
+  });
+  t = inline(esc(t)).replace(/\n/g, '<br>');
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => math[Number(i)]);
+}
+
 /** Nur eine Formel (für Feldbeschriftungen) */
 export function texHtml(tex) { return katexHtml(tex, false); }
 

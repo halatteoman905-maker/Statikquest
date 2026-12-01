@@ -76,7 +76,8 @@ await go(p1, A, '#/aufgabe/T1.4a');
 const inp = p1.locator('article.task input[inputmode=decimal]').first();
 await inp.fill('5.886');
 await p1.locator('article.task button', { hasText: 'Prüfen' }).click();
-ok((await p1.locator('article.task .field .fb.err').first().innerText()).includes('g = 10'), 'typischer Fehler g = 9,81 wird gezielt erklärt');
+const fbG = p1.locator('article.task .field .fb.err').first();
+ok((await fbG.innerText()).replace(/\s+/g, '').includes('g=10') && await fbG.locator('.katex').count() > 0, 'typischer Fehler g = 9,81 wird gezielt erklärt (Formel gesetzt)');
 await inp.fill('6.0');
 await p1.locator('article.task button', { hasText: 'Prüfen' }).click();
 ok(await fbOk(p1).isVisible(), 'Zahl mit Punkt „6.0“ wird als richtig erkannt');
@@ -182,8 +183,8 @@ if (PW) {
   ok(/nicht richtig/.test(await p1.locator('#toast-root').innerText()), 'falsches Kurspaket-Passwort wird abgelehnt');
   await p1.locator('input[type=password]').fill(PW);
   await p1.locator('button', { hasText: 'Entsperren' }).click();
-  await p1.waitForSelector('text=Entsperrt – 5 Originalaufgaben', { timeout: 8000 }).catch(() => {});
-  ok(await p1.locator('text=Entsperrt – 5 Originalaufgaben').count() > 0, 'Kurspaket mit richtigem Passwort entsperrt');
+  await p1.waitForSelector('text=/Entsperrt – \\d+ Originalaufgaben/', { timeout: 8000 }).catch(() => {});
+  ok(await p1.locator('text=/Entsperrt – \\d+ Originalaufgaben/').count() > 0, 'Kurspaket mit richtigem Passwort entsperrt');
   await go(p1, A, '#/aufgabe/UE-1.1-A2');
   const kIn = p1.locator('article.task input[inputmode=decimal]');
   await kIn.nth(0).fill('16,43');
@@ -310,12 +311,45 @@ const v2 = await p3.evaluate(async () => (await caches.keys()).join(','));
 ok(v1 !== v2, `neue Version aktiv (${v1} → ${v2})`);
 ok((await xp(p3)) === xp3 && xp3 > 0, `Fortschritt nach Update erhalten (${xp3} XP)`);
 
+/* ================= Kapitel 3 ================= */
+console.log('Kapitel 3');
+{
+  const c4 = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+  const p4 = await newPage(c4);
+  await go(p4, A, '#/lektion/L3.1');
+  ok(await p4.locator('text=wird freigeschaltet, sobald').count() > 0, 'Kapitel 3 ist ohne bestandenen Kapiteltest 2 gesperrt');
+  await go(p4, A, '#/einstellungen');
+  await p4.locator('label', { hasText: 'Alle Kapitel sofort freischalten' }).click();
+  await go(p4, A, '#/lektion/L3.4');
+  ok(await p4.locator('h1', { hasText: 'Gleichgewicht' }).count() > 0 && await p4.locator('.viz').count() > 0, 'Lektion L3.4 mit Visualisierung „Kippen“');
+  const readout = p4.locator('.viz .callout');
+  ok(/liegt sicher/.test(await readout.innerText()), 'Kippen: Ausgangszustand liegt sicher (A = 2,5 kN)');
+  await p4.locator('.viz input[type=range]').first().fill('20');
+  await p4.waitForTimeout(200);
+  ok(/kippt um B/.test(await readout.innerText()), 'Kippen: mit P = 20 kN kippt das Brett');
+  ok(await p4.locator('.callout.hm', { hasText: 'Anhang A8' }).count() > 0, 'L3.4 verweist auf Hilfsmittel A8');
+  await go(p4, A, '#/aufgabe/T3.4b');
+  const i4 = p4.locator('article.task input[inputmode=decimal]');
+  await i4.nth(0).fill('7,8'); await i4.nth(1).fill('8,2');
+  await p4.keyboard.press('Enter');
+  const fb4 = p4.locator('article.task .fb.err').first();
+  ok(/Das ist B/.test(await fb4.innerText()) && await fb4.locator('.katex').count() > 0, 'T3.4b: vertauschte Auflagerkräfte erkannt, Hinweis mit gesetzter Formel');
+  await i4.nth(0).fill('8,2'); await i4.nth(1).fill('7,8');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T3.4b: A = 8,2 kN, B = 7,8 kN richtig');
+  await go(p4, A, '#/aufgabe/gen:G6:4242:3');
+  ok(await p4.locator('article.task h2', { hasText: 'Kippt das Brett' }).count() > 0 && await p4.locator('article.task svg.sketch').count() > 0, 'Generator G6 (Stufe 3) mit Skizze');
+  await go(p4, A, '#/boss/3');
+  ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 3 verfügbar');
+  await c4.close();
+}
+
 /* ================= Layout ================= */
 console.log('Layout');
 for (const [w, h, name] of [[800, 1280, 'tablet-hoch'], [1280, 800, 'tablet-quer'], [1920, 1080, 'desktop'], [640, 900, 'splitscreen']]) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w <= 1280 });
   const p = await newPage(c);
-  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/uebersicht', '#/pfad']) {
+  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/uebersicht', '#/pfad']) {
     await go(p, A, r);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, `${name}: ${r} ohne horizontales Scrollen`);

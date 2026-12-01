@@ -176,6 +176,9 @@ function kippen(opts = {}) {
       { t: 'kraft', an: at(o1 + g), winkel: 90, laenge: 70, modus: 'zu', label: `G = ${fmt(G, 0)} kN`, lan: 'start' },
     ];
     if (st.P > 0) el.push({ t: 'kraft', an: at(o1 + sp + st.c), winkel: 90, laenge: 30 + st.P * 3, modus: 'zu', label: `P = ${fmt(st.P, 1)} kN`, lan: 'start' });
+    // Abstand c der Last P von B (Kippkante) und Abstand von G zu B
+    if (st.c > 0.05) el.push({ t: 'mass', von: [X(o1 + sp), y0 + 52], nach: [X(o1 + sp + st.c), y0 + 52], abstand: 0, text: `c = ${fmt(st.c, 1)} m`, hilfslinien: false });
+    el.push({ t: 'mass', von: [X(o1 + g), y0 + 52], nach: [X(o1 + sp), y0 + 52], abstand: 0, text: `${fmt(sp - g, 1)} m`, hilfslinien: false });
     el.push({ t: 'linie', von: [X(o1 + eR), 20], nach: [X(o1 + eR), y0 + 60], stil: 'hilf' });
     el.push({ t: 'text', bei: [X(o1 + eR) + 4, y0 + 74], text: 'Wirkungslinie von R', klasse: 'klein', anker: 'middle' });
     v.fig.replaceChildren(renderSketch({ breite: 520, hoehe: 250, titel: 'Lose aufgelegtes Brett', elemente: el }));
@@ -186,7 +189,7 @@ function kippen(opts = {}) {
         : (A < 0.05 ? '<strong>Grenzfall:</strong> A ≈ 0 – die Resultierende liegt genau über B.' : 'Das Brett liegt sicher: A drückt (A &gt; 0), die Resultierende liegt zwischen den Auflagern.'));
   }
   const s1 = slider('P\\;[\\text{kN}]', 0, 20, 0.5, st.P, 'kN', (x) => { st.P = x; draw(); });
-  const s2 = slider('c\\;[\\text{m}]\\ \\text{(Abstand von B)}', 0, 3, 0.1, st.c, 'm', (x) => { st.c = x; draw(); });
+  const s2 = slider('c\\;[\\text{m}]', 0, 3, 0.1, st.c, 'm', (x) => { st.c = x; draw(); });
   v.ctrls.append(s1.row, s2.row);
   s1.init(); s2.init();
   return v.el;

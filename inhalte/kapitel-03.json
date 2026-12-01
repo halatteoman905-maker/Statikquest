@@ -58,7 +58,10 @@
        "laenge": 66,
        "modus": "weg",
        "label": "F",
-       "lan": "spitze"
+       "lpos": [
+        322.12964584044244,
+        267.5484441926058
+       ]
       },
       {
        "t": "linie",
@@ -75,10 +78,11 @@
       {
        "t": "text",
        "bei": [
-        227.06482292022122,
-        142.7742220963029
+        234.04615621379057,
+        123.49059380570674
        ],
-       "text": "a"
+       "text": "a",
+       "anker": "start"
       },
       {
        "t": "linie",
@@ -185,7 +189,10 @@
        "laenge": 66,
        "modus": "weg",
        "label": "F = 0,30 kN",
-       "lan": "spitze"
+       "lpos": [
+        295,
+        286.5448267190434
+       ]
       },
       {
        "t": "linie",
@@ -202,10 +209,11 @@
       {
        "t": "text",
        "bei": [
-        213.5,
-        152.2724133595217
+        223.48076211353316,
+        137.2724133595217
        ],
-       "text": "a = 25 cm"
+       "text": "a = 25 cm",
+       "anker": "start"
       },
       {
        "t": "linie",
@@ -457,7 +465,7 @@
         192
        ],
        "abstand": 0,
-       "text": "4",
+       "text": "4,0",
        "hilfslinien": false
       },
       {
@@ -471,7 +479,7 @@
         192
        ],
        "abstand": 0,
-       "text": "2",
+       "text": "2,0",
        "hilfslinien": false
       },
       {
@@ -618,7 +626,7 @@
         192
        ],
        "abstand": 0,
-       "text": "1",
+       "text": "1,0",
        "hilfslinien": false
       },
       {
@@ -632,7 +640,7 @@
         192
        ],
        "abstand": 0,
-       "text": "2",
+       "text": "2,0",
        "hilfslinien": false
       },
       {
@@ -646,7 +654,7 @@
         192
        ],
        "abstand": 0,
-       "text": "3",
+       "text": "3,0",
        "hilfslinien": false
       },
       {
@@ -753,7 +761,7 @@
         192
        ],
        "abstand": 0,
-       "text": "1",
+       "text": "1,0",
        "hilfslinien": false
       },
       {
@@ -767,7 +775,7 @@
         192
        ],
        "abstand": 0,
-       "text": "2",
+       "text": "2,0",
        "hilfslinien": false
       },
       {
@@ -781,7 +789,7 @@
         192
        ],
        "abstand": 0,
-       "text": "3",
+       "text": "3,0",
        "hilfslinien": false
       },
       {
@@ -966,7 +974,7 @@
         192
        ],
        "abstand": 0,
-       "text": "2",
+       "text": "2,0",
        "hilfslinien": false
       },
       {
@@ -1149,7 +1157,10 @@
       "laenge": 66,
       "modus": "weg",
       "label": "F = 0,25 kN",
-      "lan": "spitze"
+      "lpos": [
+       390,
+       122
+      ]
      },
      {
       "t": "linie",
@@ -1167,9 +1178,10 @@
       "t": "text",
       "bei": [
        245,
-       58
+       56
       ],
-      "text": "a = 40 cm"
+      "text": "a = 40 cm",
+      "anker": "start"
      },
      {
       "t": "mass",
@@ -1302,7 +1314,10 @@
       "laenge": 66,
       "modus": "weg",
       "label": "F = 0,20 kN",
-      "lan": "spitze"
+      "lpos": [
+       322.12964584044244,
+       267.5484441926058
+      ]
      },
      {
       "t": "linie",
@@ -1319,10 +1334,11 @@
      {
       "t": "text",
       "bei": [
-       227.06482292022122,
-       142.7742220963029
+       234.04615621379057,
+       123.49059380570674
       ],
-      "text": "a = 30 cm"
+      "text": "a = 30 cm",
+      "anker": "start"
      },
      {
       "t": "linie",
@@ -1621,7 +1637,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -1635,7 +1651,7 @@
        192
       ],
       "abstand": 0,
-      "text": "3",
+      "text": "3,0",
       "hilfslinien": false
      },
      {
@@ -1649,7 +1665,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -1997,7 +2013,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -2143,7 +2159,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -2157,7 +2173,7 @@
        192
       ],
       "abstand": 0,
-      "text": "3",
+      "text": "3,0",
       "hilfslinien": false
      },
      {
@@ -2411,7 +2427,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -2655,7 +2671,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -2844,7 +2860,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -2858,7 +2874,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -2872,7 +2888,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -2886,7 +2902,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -3230,7 +3246,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -3421,7 +3437,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
@@ -3435,7 +3451,7 @@
        192
       ],
       "abstand": 0,
-      "text": "3",
+      "text": "3,0",
       "hilfslinien": false
      },
      {
@@ -3729,7 +3745,7 @@
        192
       ],
       "abstand": 0,
-      "text": "1",
+      "text": "1,0",
       "hilfslinien": false
      },
      {
@@ -3743,7 +3759,7 @@
        192
       ],
       "abstand": 0,
-      "text": "2",
+      "text": "2,0",
       "hilfslinien": false
      },
      {
