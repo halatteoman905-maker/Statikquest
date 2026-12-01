@@ -43,7 +43,7 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 
 - [x] **V1.0.1** Gerüst, Kap. 1, Kap. 2, Hilfsmittel-Verweise, live auf GitHub Pages
 - [ ] **Kap. 3 Allgemeine Kräftesysteme** (IV S. 28–34; Originale Ü04, Ü05, V03, V04, V05)
-  - [ ] Skript gelesen, Notizen in `privat/notizen/kap3.md`
+  - [x] Skript gelesen, Notizen in `privat/notizen/kap3.md` (im Tresor)
   - [ ] Lektionen L3.1–L3.4
   - [ ] eigene Aufgaben (15–25)
   - [ ] Generator G6
