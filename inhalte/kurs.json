@@ -204,23 +204,61 @@
       "nr": 5,
       "titel": "Ermittlung von Auflagerreaktionen",
       "seiten": "S. 41–51",
-      "datei": null,
+      "datei": "kapitel-05.json",
       "kompetenzen": [
         {
           "id": "K5.1",
-          "titel": "Lagerarten, Symbole, Wertigkeit und Reaktionen zuordnen"
+          "titel": "Lagerarten, Symbole, Wertigkeit und Reaktionen zuordnen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Rand- bzw. Lagerungsbedingungen: Loslager, Festlager, Einspannung, freies Ende"
+            }
+          ]
         },
         {
           "id": "K5.2",
-          "titel": "Freikörperbild mit Lagerreaktionen erstellen"
+          "titel": "Freikörperbild mit Lagerreaktionen erstellen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Rand- bzw. Lagerungsbedingungen: Loslager, Festlager, Einspannung, freies Ende"
+            }
+          ]
         },
         {
           "id": "K5.3",
-          "titel": "Statisch bestimmte und kinematische Systeme erkennen"
+          "titel": "Statisch bestimmte und kinematische Systeme erkennen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Rand- bzw. Lagerungsbedingungen: Loslager, Festlager, Einspannung, freies Ende"
+            }
+          ]
         },
         {
           "id": "K5.4",
-          "titel": "Auflagerreaktionen berechnen und kontrollieren"
+          "titel": "Auflagerreaktionen berechnen und kontrollieren",
+          "hilfsmittel": [
+            {
+              "anhang": "A8",
+              "seite": "3",
+              "inhalt": "Gleichgewicht: $\\sum F_{ix} = 0$, $\\sum F_{iz} = 0$, $\\sum M_{(A)} = 0$"
+            },
+            {
+              "anhang": "A5",
+              "seite": "1",
+              "inhalt": "Resultierende verteilter Lasten und ihre Lage"
+            },
+            {
+              "anhang": "A6",
+              "seite": "1",
+              "inhalt": "Auflagerkräfte einfacher Systeme (Vorzeichen selbst prüfen)"
+            }
+          ]
         }
       ]
     },

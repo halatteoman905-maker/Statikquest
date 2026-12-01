@@ -1,0 +1,3141 @@
+{
+ "kapitel": 5,
+ "lektionen": [
+  {
+   "id": "L5.1",
+   "titel": "Freiheitsgrade und Lagerarten",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "5, 5.1",
+    "seite": "41–44"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A3",
+     "seite": "1",
+     "inhalt": "Rand- bzw. Lagerungsbedingungen: Loslager, Festlager, feste Einspannung, freies Ende – mit Weggrößen und Auflagerreaktionen"
+    }
+   ],
+   "kernidee": {
+    "text": "Auflager halten ein Tragwerk in seiner Lage, z. B. Brückenlager auf den Widerlagern (Abb. 5-1). Ein Körper in der Ebene hat **drei Freiheitsgrade**: zwei Verschiebungen $u_x$, $u_z$ und eine Verdrehung $\\varphi$ (Abb. 5-2).\n\n**Sperrt ein Lager einen Freiheitsgrad, entsteht dort eine Auflagerreaktion** – und umgekehrt (Dualität von Kräften und Wegen, Tab. 5-1): $u_x$ gesperrt ↔ Kraft $A_x$, $u_z$ gesperrt ↔ Kraft $A_z$, $\\varphi$ gesperrt ↔ Moment $M_A$.\n\nDie drei wichtigsten Lagerarten (Abb. 5-3, Tab. 5-2):\n- **Loslager** (bewegliches Lager, z. B. Rollen- oder Gleitlager): frei drehbar und in einer Richtung verschieblich – **eine** Reaktionskraft.\n- **Festlager** (z. B. Zapfenkipplager): frei drehbar, unverschieblich – **zwei** Reaktionskräfte.\n- **Feste Einspannung** (einbetoniert, verschweißt): nicht drehbar, unverschieblich – **zwei Kräfte und ein Moment**.\n\nNach der Zahl ihrer Reaktionen heißen sie **einwertig (L1), zweiwertig (L2) und dreiwertig (L3)**.",
+    "skizze": {
+     "breite": 520,
+     "hoehe": 230,
+     "titel": "Loslager, Festlager, Einspannung mit Auflagerreaktionen",
+     "elemente": [
+      {
+       "t": "stab",
+       "von": [
+        40,
+        120
+       ],
+       "nach": [
+        120,
+        120
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        80,
+        120
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        80,
+        154
+       ],
+       "winkel": 270,
+       "laenge": 40,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "A_z",
+       "lan": "start",
+       "lseite": "andere"
+      },
+      {
+       "t": "text",
+       "bei": [
+        80,
+        40
+       ],
+       "text": "Loslager (L1)"
+      },
+      {
+       "t": "stab",
+       "von": [
+        200,
+        120
+       ],
+       "nach": [
+        290,
+        120
+       ]
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        240,
+        120
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        232,
+        120
+       ],
+       "winkel": 0,
+       "laenge": 40,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "A_x",
+       "lan": "start"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        240,
+        150
+       ],
+       "winkel": 270,
+       "laenge": 40,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "A_z",
+       "lan": "start",
+       "lseite": "andere"
+      },
+      {
+       "t": "text",
+       "bei": [
+        240,
+        40
+       ],
+       "text": "Festlager (L2)"
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        400,
+        120
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "stab",
+       "von": [
+        400,
+        120
+       ],
+       "nach": [
+        480,
+        120
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        360,
+        90
+       ],
+       "winkel": 0,
+       "laenge": 34,
+       "modus": "weg",
+       "art": "reakt",
+       "label": "A_x",
+       "lan": "start"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        420,
+        174
+       ],
+       "winkel": 270,
+       "laenge": 40,
+       "modus": "weg",
+       "art": "reakt",
+       "label": "A_z",
+       "lan": "start"
+      },
+      {
+       "t": "moment",
+       "bei": [
+        430,
+        120
+       ],
+       "r": 18,
+       "drehsinn": "uhr",
+       "art": "reakt",
+       "label": "M_A"
+      },
+      {
+       "t": "text",
+       "bei": [
+        430,
+        40
+       ],
+       "text": "Einspannung (L3)"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Lager | Reaktionen | Bewegungsfreiheit | Wertigkeit |\n|---|---|---|---|\n| Loslager | $A_z$ | Verschiebung in einer Richtung, Drehung | L1 |\n| Festlager | $A_x$, $A_z$ | Drehung | L2 |\n| feste Einspannung | $A_x$, $A_z$, $M_A$ | keine | L3 |\n| freies Ende | keine | alles | – |\n\nReaktionen + Bewegungsfreiheiten = **3** bei jedem Lager. Vorzeichen wie Tab. 5-2: $A_x$ →, $A_z$ ↑, $M_A$ ↷ positiv."
+   },
+   "beispiel": {
+    "titel": "Reaktionen der Grundsysteme zählen",
+    "text": "Welche Auflagerreaktionen haben die beiden statisch bestimmten Grundsysteme aus Abb. 5-5 – der Kragarm und der Balken auf zwei Stützen?",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 250,
+     "titel": "Kragarm: Einspannung links, rechts freies Ende",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        194
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        70,
+        130
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "text",
+       "bei": [
+        40,
+        174
+       ],
+       "text": "A"
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "4,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "**Kragarm:** Die Einspannung sperrt $u_x$, $u_z$ und $\\varphi$ → $A_x$, $A_z$, $M_A$ (3 Reaktionen). Das freie Ende hat keine.",
+     "**Balken auf zwei Stützen:** Festlager → $A_x$, $A_z$; Loslager → $B_z$ (3 Reaktionen).",
+     "Beide Systeme haben genau **drei** Auflagerreaktionen – so viele wie Gleichgewichtsbedingungen in der Ebene."
+    ],
+    "ergebnis": "Kragarm: $A_x, A_z, M_A$. Balken auf zwei Stützen: $A_x, A_z, B_z$. Jeweils 3 Unbekannte."
+   },
+   "fehler": [
+    {
+     "falsch": "Ein Loslager kann auch waagerechte Kräfte aufnehmen.",
+     "richtig": "In seiner Verschieberichtung ist das Loslager frei – dort kann es **keine** Kraft aufnehmen (Tab. 5-2: $A_x = 0$)."
+    },
+    {
+     "falsch": "Ein Festlager hält den Träger auch gegen Verdrehen fest.",
+     "richtig": "Das Festlager ist **frei drehbar** ($\\varphi \\neq 0$, $M_A = 0$). Nur die Einspannung nimmt ein Moment auf."
+    },
+    {
+     "falsch": "Im Skript S. 41 steht „horizontal $F_z$ und vertikal $F_x$“, also wirkt $F_z$ waagerecht.",
+     "richtig": "Dort sind die Indizes vertauscht. Richtig: $F_x$ wirkt **horizontal**, $F_z$ **vertikal** (wie in Tab. 5-1)."
+    }
+   ],
+   "aufgaben": [
+    "T5.1a",
+    "T5.1b",
+    "T5.1c",
+    "T5.1d",
+    "T5.1f"
+   ]
+  },
+  {
+   "id": "L5.2",
+   "titel": "Statisch bestimmt oder kinematisch?",
+   "dauer": 9,
+   "skript": {
+    "abschnitt": "5.2–5.4",
+    "seite": "44–48"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A3",
+     "seite": "1",
+     "inhalt": "Lagerungsbedingungen – Anzahl und Art der Auflagerreaktionen je Lager"
+    }
+   ],
+   "kernidee": {
+    "text": "In der Ebene gibt es **drei** unabhängige Gleichgewichtsbedingungen ($\\sum X = 0$, $\\sum Z = 0$, $\\sum M = 0$). Ein Tragwerk ist **statisch bestimmt** gelagert, wenn sich alle Auflagerreaktionen damit berechnen lassen – die Zahl der Auflagerbedingungen entspricht der Zahl der Gleichungen. Grundsysteme: Kragarm und Balken auf zwei Stützen (Abb. 5-5).\n\n**Zu wenige Auflager** (z. B. zwei Loslager, Abb. 5-7): Das Gleichungssystem ist singulär, das System ist **kinematisch** – es kann sich bewegen und ist unbrauchbar.\n\n**Ausnahmefälle:** Auch mit drei Reaktionen kann ein System kinematisch sein, wenn die Anordnung ungünstig ist:\n- alle Lagerwirkungslinien **parallel** (drei senkrechte Loslager): Verschiebung quer dazu möglich (Abb. 5-8),\n- alle Wirkungslinien schneiden sich in **einem Punkt**: Drehung um diesen Punkt möglich (Abb. 5-9).\n\nSystematisch untersucht man das mit dem Polplan – der ist nur als Literaturverweis im Skript.",
+    "skizze": {
+     "breite": 460,
+     "hoehe": 200,
+     "titel": "Drei parallele Loslager: Verschiebung möglich (Abb. 5-8)",
+     "elemente": [
+      {
+       "t": "stab",
+       "von": [
+        80,
+        110
+       ],
+       "nach": [
+        380,
+        110
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        100,
+        110
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        230,
+        110
+       ]
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        360,
+        110
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        190,
+        70
+       ],
+       "winkel": 0,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "Verschiebung",
+       "lan": "mitte"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        270,
+        70
+       ],
+       "winkel": 180,
+       "laenge": 80,
+       "modus": "weg",
+       "art": "neutral"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "Prüfen in zwei Schritten:\n1. **Zählen:** genau 3 Auflagerreaktionen?\n2. **Anordnung:** Sind die Wirkungslinien **nicht** alle parallel und schneiden sie sich **nicht** alle in einem Punkt?\n\nBeides ja → statisch bestimmt gelagert. Weniger als 3 oder ungünstige Anordnung → kinematisch (unbrauchbar)."
+   },
+   "beispiel": {
+    "titel": "Drei Systeme prüfen",
+    "text": "Ein waagerechter Balken wird a) von einem Festlager und einem (senkrecht wirkenden) Loslager, b) von zwei Loslagern und c) von drei senkrechten Loslagern gehalten. Welche Systeme sind statisch bestimmt?",
+    "schritte": [
+     "a) 2 + 1 = 3 Reaktionen; die waagerechte Festlagerkraft ist nicht parallel zu den senkrechten, und die Wirkungslinie von B geht nicht durch A → **statisch bestimmt**.",
+     "b) 1 + 1 = 2 Reaktionen < 3 → **kinematisch** (waagerechte Verschiebung frei, Abb. 5-7).",
+     "c) 3 Reaktionen, aber alle parallel → **kinematisch** (Ausnahmefall, Abb. 5-8)."
+    ],
+    "ergebnis": "Nur a) ist brauchbar. Die Anzahl allein reicht nicht – die Anordnung muss auch stimmen."
+   },
+   "fehler": [
+    {
+     "falsch": "Drei Lagerreaktionen bedeuten immer: statisch bestimmt.",
+     "richtig": "Nur wenn die Anordnung stimmt. Parallele Wirkungslinien oder ein gemeinsamer Schnittpunkt machen das System kinematisch (Abb. 5-8, 5-9)."
+    },
+    {
+     "falsch": "Ein kinematisches System ist nur schwer zu berechnen.",
+     "richtig": "Es ist **nicht** im Gleichgewicht zu halten – das Gleichungssystem ist singulär. Solche Systeme sind in der Statik unbrauchbar."
+    },
+    {
+     "falsch": "Mehr Lager machen die Berechnung immer einfacher.",
+     "richtig": "Mehr als drei Reaktionen lassen sich mit den drei Gleichgewichtsbedingungen allein nicht bestimmen."
+    }
+   ],
+   "aufgaben": [
+    "T5.2a",
+    "T5.2c",
+    "T5.2b",
+    "T5.2e",
+    "T5.2d"
+   ]
+  },
+  {
+   "id": "L5.3",
+   "titel": "Freischneiden und Auflagerkräfte berechnen",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "5.5",
+    "seite": "49–51"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A8",
+     "seite": "3",
+     "inhalt": "Gleichgewicht: $\\sum F_{ix} = 0$, $\\sum F_{iz} = 0$, $\\sum M_{(A)} = 0$"
+    },
+    {
+     "anhang": "A6",
+     "seite": "1",
+     "inhalt": "Auflagerkräfte einfacher Systeme (Einzellast, Streckenlast, Moment) als Kontrolle"
+    }
+   ],
+   "kernidee": {
+    "text": "Zuerst wird das Tragwerk **freigeschnitten**: Die Lager werden entfernt und durch ihre unbekannten Auflagerreaktionen ersetzt (Abb. 5-19). Auf das Tragwerk wirken die **Reaktionskräfte**, auf die Lager bzw. die Unterkonstruktion die gleich großen, entgegengesetzten **Aktionskräfte** (actio = reactio). In der Baustatik zeichnet man meist nur das Lagersymbol und die Reaktionskräfte auf das Tragwerk.\n\nDann folgen die drei Gleichgewichtsbedingungen. Das Skript zeigt zwei Wege:\n- **Variante 1:** $\\sum X$, $\\sum Z$, $\\sum M_{(A)}$ – eine Gleichung braucht das Ergebnis einer anderen.\n- **Variante 2:** $\\sum X$, $\\sum M_{(A)}$, $\\sum M_{(B)}$ – **jede Gleichung enthält nur eine Unbekannte**. Weniger Aufwand, und $\\sum Z = 0$ bleibt als **Kontrolle** übrig.",
+    "viz": {
+     "id": "auflager"
+    }
+   },
+   "merke": {
+    "text": "**Variante 2 (empfohlen):**\n1. $\\sum X = 0$ → $A_x$\n2. $\\sum M_{(A)} = 0$ (↷) → $B_z$\n3. $\\sum M_{(B)} = 0$ (↷) → $A_z$\n4. Kontrolle $\\sum Z = 0$\n\nEin **negatives** Ergebnis heißt: Die Reaktion wirkt entgegen der angenommenen Richtung."
+   },
+   "beispiel": {
+    "titel": "Einzellast außermittig",
+    "text": "Ein Balken ($l = 5{,}0\\,\\text{m}$, Festlager A links, Loslager B rechts) trägt $F = 40\\,\\text{kN}$ im Abstand $2{,}0\\,\\text{m}$ von A. Berechne die Auflagerreaktionen nach Variante 2.",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 290,
+     "titel": "Balken mit Einzellast",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        234
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        202,
+        130
+       ],
+       "winkel": 90,
+       "laenge": 46,
+       "modus": "zu",
+       "label": "F = 40 kN",
+       "lan": "start"
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        70,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        70,
+        180
+       ],
+       "text": "A"
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        400,
+        180
+       ],
+       "text": "B"
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        202,
+        214
+       ],
+       "abstand": 0,
+       "text": "2,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        202,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "3,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "$\\sum X = 0$: $A_x = 0$",
+     "$\\sum M_{(A)} = 0$ (↷): $40\\cdot 2{,}0 - B_z\\cdot 5{,}0 = 0$ → $B_z = 16\\,\\text{kN}$",
+     "$\\sum M_{(B)} = 0$ (↷): $A_z\\cdot 5{,}0 - 40\\cdot 3{,}0 = 0$ → $A_z = 24\\,\\text{kN}$",
+     "Kontrolle $\\sum Z = 0$: $24 - 40 + 16 = 0$ ✓"
+    ],
+    "ergebnis": "$A_x = 0$, $A_z = 24\\,\\text{kN}$, $B_z = 16\\,\\text{kN}$ – das nähere Auflager A trägt mehr."
+   },
+   "fehler": [
+    {
+     "falsch": "Auf das Lager wirkt dieselbe Kraft in derselben Richtung wie auf das Tragwerk.",
+     "richtig": "Reaktions- und Aktionskraft sind gleich groß, aber **entgegengesetzt** (Abb. 5-19)."
+    },
+    {
+     "falsch": "$A_x$ kann man weglassen, wenn keine waagerechte Last da ist.",
+     "richtig": "$A_x$ gehört ins Freikörperbild. Aus $\\sum X = 0$ folgt dann $A_x = 0$ – das ist ein Ergebnis, kein Weglassen."
+    },
+    {
+     "falsch": "Wenn beide Momentengleichungen aufgehen, ist alles richtig.",
+     "richtig": "Erst die nicht benutzte Gleichung $\\sum Z = 0$ prüft die Ergebnisse unabhängig (Skript S. 51)."
+    }
+   ],
+   "aufgaben": [
+    "T5.3a",
+    "T5.3c",
+    "T5.3b",
+    "G8@1",
+    "T5.3e"
+   ]
+  },
+  {
+   "id": "L5.4",
+   "titel": "Streckenlasten, Einzelmomente und Einspannungen",
+   "dauer": 12,
+   "skript": {
+    "abschnitt": "5.5; Übungsskript 3.1",
+    "seite": "43, 49–51"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A5",
+     "seite": "1",
+     "inhalt": "Reduktion verteilter Lasten: Rechteck $R = q_0\\cdot l$ in $l/2$; Dreieck $R = \\tfrac12 q_0\\cdot l$ bei $\\tfrac23 l$ vom Nullpunkt"
+    },
+    {
+     "anhang": "A6",
+     "seite": "1–4",
+     "inhalt": "Standardfälle mit Auflagerkräften (Achtung: alte Notation Q, teils Beträge statt Vorzeichen)"
+    }
+   ],
+   "kernidee": {
+    "text": "In den Übungsbeispielen (Übungsskript 3.1) kommen drei neue Bausteine hinzu:\n\n**Streckenlasten** ersetzt man für die Auflagerberechnung durch ihre **Resultierende**: Größe = Fläche der Lastfunktion, Angriffspunkt = deren **Schwerpunkt** (Kap. 4, Hilfsmittel A5). Rechtecklast: $Q = q\\cdot a$ in der Mitte; Dreieckslast: $Q = \\tfrac12 q_0\\, l$ bei $\\tfrac23 l$ vom Nullpunkt.\n\n**Einzelmomente** (Lastmomente) gehen nur in die **Momentengleichungen** ein – mit ihrem Drehsinn, aber ohne Hebelarm. Beim Balken auf zwei Stützen ist ihre Lage für die Auflagerkräfte daher egal.\n\n**Einspannungen** liefern zusätzlich das Einspannmoment $M_A$. **Schräge Kräfte** zerlegt man vorher in Komponenten (Kap. 1).",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 290,
+     "titel": "Streckenlast im Feld, schräge Last am Kragende",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        234
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "streckenlast",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        263.33333333333337,
+        130
+       ],
+       "hoehe": [
+        34,
+        34
+       ],
+       "label": "q",
+       "lpos": [
+        166.66666666666669,
+        78
+       ]
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        360,
+        130
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        360,
+        130
+       ],
+       "winkel": 135,
+       "laenge": 64,
+       "modus": "zu",
+       "label": "F",
+       "lpos": [
+        413.25483399593907,
+        72.74516600406096
+       ],
+       "lanker": "start"
+      },
+      {
+       "t": "linie",
+       "von": [
+        360,
+        130
+       ],
+       "nach": [
+        420,
+        130
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "winkel",
+       "bei": [
+        360,
+        130
+       ],
+       "von": -45,
+       "bis": 0,
+       "r": 34,
+       "text": "45°"
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        70,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        70,
+        180
+       ],
+       "text": "A"
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        263.33333333333337,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        263.33333333333337,
+        180
+       ],
+       "text": "B"
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        263.33333333333337,
+        214
+       ],
+       "abstand": 0,
+       "text": "4,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        263.33333333333337,
+        214
+       ],
+       "nach": [
+        360,
+        214
+       ],
+       "abstand": 0,
+       "text": "2,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        388,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Lastbild | Resultierende | Lage |\n|---|---|---|\n| Rechteck $q$ über $a$ | $Q = q\\cdot a$ | Mitte ($a/2$) |\n| Dreieck, max. $q_0$ | $Q = \\tfrac12 q_0\\cdot l$ | $\\tfrac23 l$ vom Nullpunkt ($\\tfrac13 l$ von $q_0$) |\n| Einzelmoment $M$ | – | geht nur in $\\sum M$ ein |\n\nEinspannung: $\\sum M_{(A)} = 0$ liefert direkt $M_A$ (↷ positiv, wie Tab. 5-2)."
+   },
+   "beispiel": {
+    "titel": "Kragarm mit Streckenlast und Einzellast",
+    "text": "Ein Kragarm ($l = 2{,}5\\,\\text{m}$) ist links bei A eingespannt. Er trägt $q = 6\\,\\text{kN/m}$ über die ganze Länge und $F = 10\\,\\text{kN}$ am freien Ende. Gesucht: $A_x$, $A_z$, $M_A$.",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 290,
+     "titel": "Kragarm",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        234
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "streckenlast",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ],
+       "hoehe": [
+        34,
+        34
+       ],
+       "label": "q = 6 kN/m",
+       "lpos": [
+        235,
+        78
+       ]
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        400,
+        130
+       ],
+       "winkel": 90,
+       "laenge": 70,
+       "modus": "zu",
+       "label": "F = 10 kN",
+       "lan": "start"
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        70,
+        130
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "text",
+       "bei": [
+        40,
+        174
+       ],
+       "text": "A"
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "2,5",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "Resultierende der Streckenlast: $Q = 6\\cdot 2{,}5 = 15\\,\\text{kN}$ in der Mitte ($1{,}25\\,\\text{m}$)",
+     "$\\sum X = 0$: $A_x = 0$; $\\sum Z = 0$: $A_z = 15 + 10 = 25\\,\\text{kN}$ (↑)",
+     "$\\sum M_{(A)} = 0$ (↷): $M_A + 15\\cdot 1{,}25 + 10\\cdot 2{,}5 = 0$ → $M_A = -43{,}75\\,\\text{kNm}$",
+     "Das Minus heißt: Die Einspannung hält mit $43{,}75\\,\\text{kNm}$ **gegen** den Uhrzeigersinn dagegen."
+    ],
+    "ergebnis": "$A_x = 0$, $A_z = 25\\,\\text{kN}$, $M_A = -43{,}75\\,\\text{kNm}$ (↷ positiv)"
+   },
+   "fehler": [
+    {
+     "falsch": "Die Streckenlast geht mit $q$ in die Gleichungen ein.",
+     "richtig": "Erst die **Resultierende** bilden: $Q = q\\cdot$ Länge, angreifend im Schwerpunkt der Lastfläche."
+    },
+    {
+     "falsch": "Ein Einzelmoment hat einen Hebelarm wie eine Kraft.",
+     "richtig": "Ein Moment ist ein Kräftepaar – es wirkt um jeden Punkt gleich und geht mit seinem Drehsinn direkt in $\\sum M$ ein."
+    },
+    {
+     "falsch": "Für den Träger mit Kragarm (Last am Kragende) gilt $B = P + A$ mit $A = -P\\,b/a$ – so steht es im Hilfsmittel A6, S. 1.",
+     "richtig": "Dort sind Vorzeichen und Beträge gemischt. Vorzeichenrichtig gilt $B = P - A = P\\,(a + b)/a$. Kontrolliere immer mit $\\sum Z = 0$."
+    }
+   ],
+   "aufgaben": [
+    "T5.4a",
+    "T5.4b",
+    "UE-3.1-U1",
+    "UE-3.1-U3",
+    "UE-3.1-U2"
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "kapitel": 5,
+   "id": "T5.1a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lager und ihre Unbekannten",
+   "text": "Ordne jedem Lager die Zahl und Art seiner Auflagerreaktionen zu (Abb. 5-3).",
+   "paare": [
+    {
+     "links": "Loslager (bewegliches Auflager)",
+     "rechts": "1 Reaktionskraft"
+    },
+    {
+     "links": "Festlager (festes Auflager)",
+     "rechts": "2 Reaktionskräfte"
+    },
+    {
+     "links": "Feste Einspannung",
+     "rechts": "2 Reaktionskräfte und 1 Reaktionsmoment"
+    },
+    {
+     "links": "Freies Ende",
+     "rechts": "keine Reaktion"
+    }
+   ],
+   "tipps": [
+    "Welche Bewegungen verhindert das jeweilige Lager? Jede verhinderte Bewegung braucht eine Reaktion."
+   ],
+   "loesung": {
+    "text": "Loslager: 1 Kraft (L1). Festlager: 2 Kräfte (L2). Einspannung: 2 Kräfte + 1 Moment (L3). Freies Ende: keine Reaktion."
+   },
+   "skript": {
+    "abschnitt": "5.1, Abb. 5-3, Tab. 5-2",
+    "seite": "42–43"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1b",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freiheitsgrad und Reaktion",
+   "text": "Welche Auflagerreaktion gehört zu welchem gesperrten Freiheitsgrad (Tab. 5-1)?",
+   "paare": [
+    {
+     "links": "Translation u_x",
+     "rechts": "Kraft A_x"
+    },
+    {
+     "links": "Translation u_z",
+     "rechts": "Kraft A_z"
+    },
+    {
+     "links": "Rotation φ (um die y-Achse)",
+     "rechts": "Moment M_A"
+    }
+   ],
+   "tipps": [
+    "Eine gesperrte Verschiebung braucht eine Kraft in dieser Richtung, eine gesperrte Verdrehung ein Moment."
+   ],
+   "loesung": {
+    "text": "u_x ↔ A_x, u_z ↔ A_z, φ ↔ M_A (Tab. 5-1). Entweder ist die Bewegung möglich und es gibt keine Reaktion – oder umgekehrt."
+   },
+   "skript": {
+    "abschnitt": "5, Tab. 5-1",
+    "seite": "41"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wertigkeit",
+   "text": "Wie wird ein **Festlager** nach der Zahl seiner Auflagerreaktionen bezeichnet?",
+   "optionen": [
+    {
+     "text": "zweiwertiges Lager (L2)",
+     "richtig": true
+    },
+    {
+     "text": "einwertiges Lager (L1)",
+     "feedback": "L1 ist das Loslager mit einer Reaktion."
+    },
+    {
+     "text": "dreiwertiges Lager (L3)",
+     "feedback": "L3 ist die feste Einspannung."
+    },
+    {
+     "text": "nullwertiges Lager",
+     "feedback": "Das wäre ein freies Ende – kein Lager."
+    }
+   ],
+   "tipps": [
+    "Wie viele Kräfte überträgt ein Festlager?"
+   ],
+   "loesung": {
+    "text": "Das Festlager überträgt zwei Kräfte (A_x, A_z) – zweiwertiges Lager L2 (Skript S. 44)."
+   },
+   "skript": {
+    "abschnitt": "5.1",
+    "seite": "44"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1d",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Eigenschaften des Festlagers",
+   "text": "Welche Aussagen treffen auf ein Festlager zu (Tab. 5-2)?",
+   "optionen": [
+    {
+     "text": "u_x = 0",
+     "richtig": true
+    },
+    {
+     "text": "u_z = 0",
+     "richtig": true
+    },
+    {
+     "text": "φ ≠ 0 (frei drehbar)",
+     "richtig": true
+    },
+    {
+     "text": "Es kann A_x und A_z übertragen.",
+     "richtig": true
+    },
+    {
+     "text": "Es überträgt ein Moment M_A.",
+     "richtig": false,
+     "feedback": "Das Festlager ist frei drehbar: M_A = 0."
+    },
+    {
+     "text": "Es ist in einer Richtung verschieblich.",
+     "richtig": false,
+     "feedback": "Das beschreibt das Loslager."
+    }
+   ],
+   "tipps": [
+    "„Fest“ bezieht sich auf die Verschiebungen – nicht auf die Drehung."
+   ],
+   "loesung": {
+    "text": "Festlager: u_x = u_z = 0, φ ≠ 0; Reaktionen A_x und A_z, kein Moment."
+   },
+   "skript": {
+    "abschnitt": "Tab. 5-2",
+    "seite": "43"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1e",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Immer drei",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Bei jedem Lager ergeben Auflagerreaktionen und Bewegungsfreiheiten zusammen genau 3.",
+   "richtig": true,
+   "begruendungen": [
+    {
+     "text": "In der Ebene gibt es 3 Freiheitsgrade; jeder ist entweder gesperrt (Reaktion) oder frei (Bewegung).",
+     "richtig": true
+    },
+    {
+     "text": "Weil jedes Lager drei Stäbe hat.",
+     "feedback": "Stabersatz: Loslager 1 Stab, Festlager 2, Einspannung 3 – nicht immer drei."
+    },
+    {
+     "text": "Das gilt nur für das Festlager.",
+     "feedback": "Es gilt für jede Lagerart (Skript S. 42)."
+    }
+   ],
+   "tipps": [
+    "Loslager: 1 Reaktion + 2 Freiheiten; Festlager: 2 + 1; Einspannung: 3 + 0."
+   ],
+   "loesung": {
+    "text": "Wahr (Skript S. 42). Loslager 1 + 2, Festlager 2 + 1, Einspannung 3 + 0, freies Ende 0 + 3."
+   },
+   "skript": {
+    "abschnitt": "5.1",
+    "seite": "42"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1f",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Der Telefonmast",
+   "text": "Ein Holzmast ist unten fest an einen einbetonierten Betonpfosten geschraubt (vgl. Abb. 5-12). Welches Lagersymbol beschreibt den Fußpunkt am besten?",
+   "optionen": [
+    {
+     "text": "Feste Einspannung – verhindert Verschiebungen und Verdrehung",
+     "richtig": true
+    },
+    {
+     "text": "Festlager – der Mast kann sich am Fuß drehen",
+     "feedback": "Die feste Verbindung mit dem einbetonierten Pfosten verhindert auch das Verdrehen."
+    },
+    {
+     "text": "Loslager",
+     "feedback": "Der Fußpunkt ist nicht verschieblich."
+    },
+    {
+     "text": "Freies Ende",
+     "feedback": "Dann würde der Mast umfallen."
+    }
+   ],
+   "tipps": [
+    "Abb. 5-3: Wodurch entsteht eine feste Einspannung? („einbetoniert, verschweißt“)"
+   ],
+   "loesung": {
+    "text": "Fest verschraubt an einem einbetonierten Pfosten: Verschiebung in beiden Richtungen und Verdrehung sind verhindert → feste Einspannung (A_x, A_z, M_A). Nur so kann ein einzelner Mast stehen."
+   },
+   "skript": {
+    "abschnitt": "5.1, 5.4",
+    "seite": "42, 47"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.1g",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K5.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Reaktionen zählen",
+   "text": "Welche Lagerkombinationen eines Balkens ergeben **insgesamt genau drei** Auflagerreaktionen? (Nur zählen – ob das System brauchbar ist, ist hier nicht gefragt.)",
+   "optionen": [
+    {
+     "text": "eine feste Einspannung allein",
+     "richtig": true
+    },
+    {
+     "text": "ein Festlager und ein Loslager",
+     "richtig": true
+    },
+    {
+     "text": "drei Loslager",
+     "richtig": true
+    },
+    {
+     "text": "zwei Festlager",
+     "richtig": false,
+     "feedback": "2 + 2 = 4 Reaktionen."
+    },
+    {
+     "text": "eine Einspannung und ein Loslager",
+     "richtig": false,
+     "feedback": "3 + 1 = 4 Reaktionen."
+    },
+    {
+     "text": "zwei Loslager",
+     "richtig": false,
+     "feedback": "1 + 1 = 2 Reaktionen."
+    }
+   ],
+   "tipps": [
+    "Wertigkeiten addieren: Loslager 1, Festlager 2, Einspannung 3."
+   ],
+   "loesung": {
+    "text": "Genau 3: Einspannung (3), Festlager + Loslager (2 + 1), drei Loslager (1 + 1 + 1). Ob drei Loslager brauchbar sind, hängt von ihrer Anordnung ab (Abb. 5-8/5-9)."
+   },
+   "skript": {
+    "abschnitt": "5.1–5.2",
+    "seite": "42–44"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.2a",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.3"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Zwei Loslager",
+   "text": "Ein Balken liegt auf zwei senkrechten Loslagern (Abb. 5-7). Was gilt?",
+   "optionen": [
+    {
+     "text": "Kinematisch: nur 2 Reaktionen, der Balken kann waagerecht wegrollen.",
+     "richtig": true
+    },
+    {
+     "text": "Statisch bestimmt, weil zwei Auflager vorhanden sind.",
+     "feedback": "Es zählt die Zahl der Reaktionen: 1 + 1 = 2 < 3."
+    },
+    {
+     "text": "Statisch bestimmt, solange nur senkrechte Lasten wirken.",
+     "feedback": "Das System bleibt beweglich – schon eine kleine waagerechte Kraft verschiebt es."
+    },
+    {
+     "text": "Nicht brauchbar, weil zu viele Reaktionen.",
+     "feedback": "Es sind zu **wenige**."
+    }
+   ],
+   "tipps": [
+    "Zähle die Auflagerreaktionen und vergleiche mit 3."
+   ],
+   "loesung": {
+    "text": "Kinematisch (Skript S. 44, Abb. 5-7): Es fehlt eine waagerechte Reaktion; das Gleichungssystem ist singulär."
+   },
+   "skript": {
+    "abschnitt": "5.3, Abb. 5-7",
+    "seite": "44"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.2b",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K5.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Welche Systeme sind statisch bestimmt?",
+   "text": "Welche Lagerungen eines Balkens sind statisch bestimmt?",
+   "optionen": [
+    {
+     "text": "Feste Einspannung an einem Ende (Kragarm)",
+     "richtig": true
+    },
+    {
+     "text": "Festlager links, senkrechtes Loslager rechts",
+     "richtig": true
+    },
+    {
+     "text": "Zwei senkrechte Loslager",
+     "richtig": false,
+     "feedback": "Nur 2 Reaktionen – kinematisch."
+    },
+    {
+     "text": "Drei senkrechte Loslager",
+     "richtig": false,
+     "feedback": "Drei Reaktionen, aber alle parallel – Ausnahmefall, kinematisch."
+    },
+    {
+     "text": "Festlager A und ein Loslager, dessen Wirkungslinie genau durch A geht",
+     "richtig": false,
+     "feedback": "Alle drei Reaktionen schneiden sich in A – Drehung um A möglich (wie Abb. 5-9)."
+    }
+   ],
+   "tipps": [
+    "Erst zählen, dann die Anordnung prüfen (parallel? gemeinsamer Schnittpunkt?)."
+   ],
+   "loesung": {
+    "text": "Statisch bestimmt: Kragarm und Festlager + senkrechtes Loslager (Abb. 5-5). Kinematisch: zwei Loslager (zu wenige), drei parallele Loslager, und alle Wirkungslinien durch einen Punkt."
+   },
+   "skript": {
+    "abschnitt": "5.2–5.3",
+    "seite": "44–45"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.2c",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K5.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Drei Loslager",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Drei Loslager ergeben immer eine statisch bestimmte Lagerung, weil drei Reaktionen drei Gleichungen gegenüberstehen.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Die Anzahl reicht nicht: Sind die Wirkungslinien parallel oder schneiden sie sich in einem Punkt, ist das System kinematisch.",
+     "richtig": true
+    },
+    {
+     "text": "Richtig – drei ist drei.",
+     "feedback": "Abb. 5-8 und 5-9 zeigen Gegenbeispiele."
+    },
+    {
+     "text": "Falsch, weil Loslager gar keine Kräfte übertragen.",
+     "feedback": "Jedes Loslager überträgt eine Kraft senkrecht zu seiner Verschieberichtung."
+    }
+   ],
+   "tipps": [
+    "Skript S. 44–45: Ausnahmefälle der Statik."
+   ],
+   "loesung": {
+    "text": "Falsch. Drei parallele Loslager erlauben eine Verschiebung (Abb. 5-8), drei Loslager mit gemeinsamem Schnittpunkt eine Drehung (Abb. 5-9)."
+   },
+   "skript": {
+    "abschnitt": "5.3",
+    "seite": "44–45"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.2d",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.3"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Einspannung plus Loslager",
+   "text": "Ein Träger ist links fest eingespannt und rechts zusätzlich auf ein senkrechtes Loslager gelegt. Was gilt für die Berechnung der Auflagerreaktionen?",
+   "optionen": [
+    {
+     "text": "4 Auflagerreaktionen, aber nur 3 Gleichgewichtsbedingungen – mit dem Gleichgewicht allein nicht bestimmbar, also nicht statisch bestimmt gelagert.",
+     "richtig": true
+    },
+    {
+     "text": "Statisch bestimmt, weil die Einspannung dreiwertig ist.",
+     "feedback": "3 + 1 = 4 Unbekannte – eine zu viel für drei Gleichungen."
+    },
+    {
+     "text": "Kinematisch, weil zu viele Lager vorhanden sind.",
+     "feedback": "Kinematisch heißt: zu wenige oder ungünstig angeordnete Lager."
+    },
+    {
+     "text": "Das Loslager trägt nichts und kann weggelassen werden.",
+     "feedback": "Das Loslager trägt sehr wohl – man kann es nur nicht allein mit dem Gleichgewicht berechnen."
+    }
+   ],
+   "tipps": [
+    "Zähle die Reaktionen: Einspannung (3) + Loslager (1)."
+   ],
+   "loesung": {
+    "text": "Statisch bestimmt heißt: Die Auflagerreaktionen lassen sich mit den Gleichgewichtsbedingungen ermitteln (Skript S. 44). Hier stehen 4 Unbekannte nur 3 Gleichungen gegenüber – das reicht nicht."
+   },
+   "skript": {
+    "abschnitt": "5.2",
+    "seite": "44"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.2e",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.3"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Gemeinsamer Schnittpunkt",
+   "text": "Ein Winkeltragwerk wird von drei Loslagern gehalten, deren Wirkungslinien sich alle in einem Punkt P schneiden (vgl. Abb. 5-9). Was passiert?",
+   "optionen": [
+    {
+     "text": "Das Tragwerk kann sich um P drehen – kinematisch, unbrauchbar.",
+     "richtig": true
+    },
+    {
+     "text": "Statisch bestimmt, weil drei Reaktionen vorhanden sind.",
+     "feedback": "Um P liefern alle drei Reaktionen kein Moment – eine Drehung um P kann nicht verhindert werden."
+    },
+    {
+     "text": "Es kann sich nur waagerecht verschieben.",
+     "feedback": "Das wäre der Fall paralleler Wirkungslinien (Abb. 5-8)."
+    },
+    {
+     "text": "Es ist überbestimmt.",
+     "feedback": "Drei Reaktionen sind nicht zu viele – nur ungünstig angeordnet."
+    }
+   ],
+   "tipps": [
+    "Welches Moment liefern die drei Lagerkräfte um ihren gemeinsamen Schnittpunkt?"
+   ],
+   "loesung": {
+    "text": "Um P haben alle drei Lagerkräfte den Hebelarm null. ΣM(P) = 0 kann bei beliebiger Last nicht erfüllt werden → Drehung um P (Skript S. 45, Abb. 5-9)."
+   },
+   "skript": {
+    "abschnitt": "5.3, Abb. 5-9",
+    "seite": "45"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3a",
+   "typ": "fkb",
+   "kompetenzen": [
+    "K5.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freikörperbild mit Lagerreaktionen",
+   "text": "Schneide den Balken frei: Trage an A und B **alle Auflagerreaktionen** an, die die Lager auf den Balken ausüben. Die Richtung (Pfeilsinn) darfst du annehmen.",
+   "koordinaten": "A ist ein Festlager, B ein Loslager mit senkrechter Wirkungslinie.",
+   "szene": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Balken auf Festlager A und Loslager B",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       235,
+       130
+      ],
+      "winkel": 90,
+      "laenge": 46,
+      "modus": "zu",
+      "label": "F = 40 kN",
+      "lan": "start"
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       235,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       235,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "punkte": [
+    {
+     "id": "A",
+     "bei": [
+      70,
+      130
+     ],
+     "name": "Festlager A"
+    },
+    {
+     "id": "B",
+     "bei": [
+      400,
+      130
+     ],
+     "name": "Loslager B"
+    }
+   ],
+   "palette": [
+    {
+     "id": "Ax",
+     "label": "A_x",
+     "art": "reakt",
+     "modus": "zu"
+    },
+    {
+     "id": "Az",
+     "label": "A_z",
+     "art": "reakt",
+     "modus": "zu"
+    },
+    {
+     "id": "Bx",
+     "label": "B_x",
+     "art": "reakt",
+     "modus": "zu"
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "art": "reakt",
+     "modus": "zu"
+    }
+   ],
+   "erwartet": [
+    {
+     "punkt": "A",
+     "labels": [
+      "Ax"
+     ],
+     "winkel": 0,
+     "achse": true,
+     "hinweis": "Am Festlager fehlt die waagerechte Reaktion $A_x$.",
+     "richtungText": "$A_x$ wirkt waagerecht."
+    },
+    {
+     "punkt": "A",
+     "labels": [
+      "Az"
+     ],
+     "winkel": 270,
+     "achse": true,
+     "hinweis": "Am Festlager fehlt die senkrechte Reaktion $A_z$.",
+     "richtungText": "$A_z$ wirkt senkrecht."
+    },
+    {
+     "punkt": "B",
+     "labels": [
+      "Bz"
+     ],
+     "winkel": 270,
+     "achse": true,
+     "hinweis": "Am Loslager fehlt die senkrechte Reaktion $B_z$.",
+     "richtungText": "$B_z$ wirkt senkrecht (Wirkungsrichtung des Loslagers)."
+    }
+   ],
+   "extraText": "Ein Loslager überträgt keine Kraft in seiner Verschieberichtung (kein $B_x$), und ein Festlager ist frei drehbar (kein Moment).",
+   "tipps": [
+    "Welche Bewegungen verhindert das Festlager, welche das Loslager?",
+    "Festlager: zwei Kräfte. Loslager: eine Kraft senkrecht zur Verschieberichtung.",
+    "$A_x$ waagerecht und $A_z$ senkrecht an A, $B_z$ senkrecht an B."
+   ],
+   "loesung": {
+    "text": "An A: $A_x$ (waagerecht) und $A_z$ (senkrecht); an B: $B_z$ (senkrecht). Insgesamt drei Unbekannte – statisch bestimmt.",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 290,
+     "titel": "Freikörperbild",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        234
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        235,
+        130
+       ],
+       "winkel": 90,
+       "laenge": 46,
+       "modus": "zu",
+       "label": "F = 40 kN",
+       "lan": "start"
+      },
+      {
+       "t": "festlager",
+       "bei": [
+        70,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        70,
+        180
+       ],
+       "text": "A"
+      },
+      {
+       "t": "loslager",
+       "bei": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        400,
+        180
+       ],
+       "text": "B"
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        235,
+        214
+       ],
+       "abstand": 0,
+       "text": "3,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        235,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "3,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        62,
+        130
+       ],
+       "winkel": 0,
+       "laenge": 44,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "A_x",
+       "lan": "start"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        70,
+        160
+       ],
+       "winkel": 270,
+       "laenge": 42,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "A_z",
+       "lan": "start",
+       "lseite": "andere"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        400,
+        164
+       ],
+       "winkel": 270,
+       "laenge": 42,
+       "modus": "zu",
+       "art": "reakt",
+       "label": "B_z",
+       "lan": "start",
+       "lseite": "andere"
+      }
+     ]
+    }
+   },
+   "skript": {
+    "abschnitt": "5.5, Abb. 5-19",
+    "seite": "49–50"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Einzellast am Einfeldträger",
+   "daten": {
+    "L": 6,
+    "F": 30,
+    "a": 4
+   },
+   "text": "Ein Balken ($l = 6{,}0\\,\\text{m}$, Festlager A, Loslager B) trägt $F = 30\\,\\text{kN}$ im Abstand $4{,}0\\,\\text{m}$ von A. Berechne $A_z$ und $B_z$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Einfeldträger",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       290,
+       130
+      ],
+      "winkel": 90,
+      "laenge": 46,
+      "modus": "zu",
+      "label": "F = 30 kN",
+      "lan": "start"
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       290,
+       214
+      ],
+      "abstand": 0,
+      "text": "4,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       290,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "2,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 10,
+     "rechnung": "F*(L - a)/L",
+     "fehler": [
+      {
+       "wert": 20,
+       "typ": "vertauscht",
+       "text": "Das ist $B_z$. Das **entferntere** Auflager trägt weniger."
+      }
+     ]
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 20,
+     "rechnung": "F*a/L",
+     "fehler": [
+      {
+       "wert": 10,
+       "typ": "vertauscht",
+       "text": "Das ist $A_z$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Az + Bz - F"
+   ],
+   "tipps": [
+    "Variante 2: $\\sum M_{(A)}$ liefert $B_z$, $\\sum M_{(B)}$ liefert $A_z$.",
+    "$\\sum M_{(A)}$ (↷): $30\\cdot 4{,}0 - B_z\\cdot 6{,}0 = 0$",
+    "$B_z = 20\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\sum M_{(A)} = 0$: $30\\cdot 4{,}0 - B_z\\cdot 6{,}0 = 0$ → $B_z = 20\\,\\text{kN}$",
+     "$\\sum M_{(B)} = 0$: $A_z\\cdot 6{,}0 - 30\\cdot 2{,}0 = 0$ → $A_z = 10\\,\\text{kN}$",
+     "Kontrolle: $10 - 30 + 20 = 0$ ✓"
+    ],
+    "ergebnis": "$A_z = 10\\,\\text{kN}$, $B_z = 20\\,\\text{kN}$ ($A_x = 0$)"
+   },
+   "skript": {
+    "abschnitt": "5.5",
+    "seite": "50–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3c",
+   "typ": "sortieren",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Variante 2 Schritt für Schritt",
+   "text": "Bringe die Schritte von Variante 2 (Skript S. 51) in die richtige Reihenfolge.",
+   "elemente": [
+    "Tragwerk freischneiden, Lager durch Reaktionen ersetzen",
+    "ΣX = 0 → A_x",
+    "ΣM(A) = 0 → B_z",
+    "ΣM(B) = 0 → A_z",
+    "Kontrolle mit ΣZ = 0"
+   ],
+   "tipps": [
+    "Bei Variante 2 enthält jede Gleichung nur eine Unbekannte; die übrige Gleichung kontrolliert."
+   ],
+   "loesung": {
+    "text": "Freischneiden → ΣX → ΣM(A) → ΣM(B) → Kontrolle ΣZ."
+   },
+   "skript": {
+    "abschnitt": "5.5",
+    "seite": "51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K5.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Reaktion und Aktion",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Im Freischnitt wirkt die Auflagerkraft auf das Tragwerk in dieselbe Richtung wie die Kraft auf das Lager.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Reaktionskraft (auf das Tragwerk) und Aktionskraft (auf das Lager) sind gleich groß, aber entgegengesetzt – actio = reactio.",
+     "richtig": true
+    },
+    {
+     "text": "Richtig, es ist ja dieselbe Kraft.",
+     "feedback": "Es sind zwei Kräfte auf zwei verschiedene Körper – entgegengesetzt gerichtet (Abb. 5-19)."
+    },
+    {
+     "text": "Auf das Lager wirkt gar keine Kraft.",
+     "feedback": "Das Tragwerk drückt auf das Lager – das ist die Aktionskraft."
+    }
+   ],
+   "tipps": [
+    "Abb. 5-19: schwarze und blaue Pfeile."
+   ],
+   "loesung": {
+    "text": "Falsch. Das Tragwerk drückt z. B. mit A_Z nach unten auf das Lager, das Lager mit A_Z nach oben auf das Tragwerk (Abb. 5-19, Axiom actio = reactio)."
+   },
+   "skript": {
+    "abschnitt": "5.5, Abb. 5-19",
+    "seite": "50"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Senkrechte und waagerechte Last",
+   "daten": {
+    "L": 6,
+    "F1": 20,
+    "x1": 2,
+    "F2": 10,
+    "x2": 5
+   },
+   "text": "Ein Balken ($l = 6{,}0\\,\\text{m}$, Festlager A, Loslager B) trägt $F_1 = 20\\,\\text{kN}$ senkrecht nach unten bei $2{,}0\\,\\text{m}$ und $F_2 = 10\\,\\text{kN}$ waagerecht **nach rechts** (in der Stabachse) bei $5{,}0\\,\\text{m}$. Berechne $A_x$, $A_z$ und $B_z$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Balken mit zwei Lasten",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       180,
+       130
+      ],
+      "winkel": 90,
+      "laenge": 46,
+      "modus": "zu",
+      "label": "F_1 = 20 kN",
+      "lan": "start"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       345,
+       130
+      ],
+      "winkel": 0,
+      "laenge": 56,
+      "modus": "zu",
+      "label": "F_2 = 10 kN",
+      "lpos": [
+       281,
+       118
+      ],
+      "lanker": "end"
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       180,
+       214
+      ],
+      "abstand": 0,
+      "text": "2,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       180,
+       214
+      ],
+      "nach": [
+       345,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       345,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "1,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Ax",
+     "label": "A_x",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": -10,
+     "rechnung": "-F2",
+     "fehler": [
+      {
+       "wert": 0,
+       "typ": "typisch",
+       "text": "$F_2$ wirkt waagerecht – das Loslager kann sie nicht aufnehmen, also muss $A_x$ sie halten."
+      }
+     ]
+    },
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 13.333333333333334,
+     "rechnung": "F1*(L - x1)/L"
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 6.666666666666667,
+     "rechnung": "F1*x1/L",
+     "fehler": [
+      {
+       "wert": 15,
+       "typ": "typisch",
+       "text": "$F_2$ liegt in der Stabachse und hat um A keinen Hebelarm."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Ax + F2",
+    "Az + Bz - F1"
+   ],
+   "tipps": [
+    "$F_2$ liegt auf der Stabachse: Sie erzeugt um A und B kein Moment.",
+    "$\\sum X$: $A_x + 10 = 0$; $\\sum M_{(A)}$: $20\\cdot 2 - B_z\\cdot 6 = 0$",
+    "$A_x = -10\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\sum X = 0$: $A_x + 10 = 0$ → $A_x = -10\\,\\text{kN}$ (wirkt nach **links**)",
+     "$\\sum M_{(A)} = 0$ (↷): $20\\cdot 2{,}0 - B_z\\cdot 6{,}0 = 0$ → $B_z = 6{,}67\\,\\text{kN}$",
+     "$\\sum M_{(B)} = 0$ (↷): $A_z\\cdot 6{,}0 - 20\\cdot 4{,}0 = 0$ → $A_z = 13{,}33\\,\\text{kN}$",
+     "Kontrolle $\\sum Z$: $13{,}33 - 20 + 6{,}67 = 0$ ✓"
+    ],
+    "ergebnis": "$A_x = -10\\,\\text{kN}$, $A_z = 13{,}33\\,\\text{kN}$, $B_z = 6{,}67\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "5.5",
+    "seite": "49–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.3f",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K5.2"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Freikörperbild des Kragarms",
+   "text": "Ein Kragarm ist links eingespannt; am freien Ende greift eine **schräge** Kraft F an. Was gehört in das Freikörperbild **des Kragarms**?",
+   "optionen": [
+    {
+     "text": "die Last F (oder ihre Komponenten F_x und F_z)",
+     "richtig": true
+    },
+    {
+     "text": "die waagerechte Auflagerkraft A_x",
+     "richtig": true
+    },
+    {
+     "text": "die senkrechte Auflagerkraft A_z",
+     "richtig": true
+    },
+    {
+     "text": "das Einspannmoment M_A",
+     "richtig": true
+    },
+    {
+     "text": "eine Auflagerkraft B_z am freien Ende",
+     "richtig": false,
+     "feedback": "Am freien Ende gibt es kein Lager und keine Reaktion."
+    },
+    {
+     "text": "die Kraft, mit der der Kragarm auf die Wand drückt",
+     "richtig": false,
+     "feedback": "Das ist die Aktionskraft auf die Wand – sie gehört ins Freikörperbild der Wand (Abb. 5-19)."
+    }
+   ],
+   "tipps": [
+    "Einspannung: welche Bewegungen sind gesperrt? Und welche Kräfte wirken **auf den Kragarm**?"
+   ],
+   "loesung": {
+    "text": "Auf den Kragarm wirken die Last F und die drei Reaktionen der Einspannung: A_x, A_z, M_A. Das freie Ende hat keine Reaktion; die Aktionskräfte auf die Wand gehören nicht dazu."
+   },
+   "skript": {
+    "abschnitt": "5.1, 5.5, Tab. 5-2",
+    "seite": "43, 49–50"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Teilweise Streckenlast",
+   "daten": {
+    "L": 6,
+    "q": 6,
+    "a": 3
+   },
+   "text": "Ein Einfeldträger ($l = 6{,}0\\,\\text{m}$, Festlager A, Loslager B) trägt $q = 6\\,\\text{kN/m}$ auf den ersten $3{,}0\\,\\text{m}$ ab A. Berechne $A_z$ und $B_z$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Teilweise Streckenlast",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "streckenlast",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       235,
+       130
+      ],
+      "hoehe": [
+       34,
+       34
+      ],
+      "label": "q = 6 kN/m",
+      "lpos": [
+       152.5,
+       78
+      ]
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       235,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       235,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 13.5,
+     "rechnung": "q*a*(L - a/2)/L",
+     "fehler": [
+      {
+       "wert": 9,
+       "typ": "typisch",
+       "text": "Die Last ist **nicht** symmetrisch – sie liegt nur auf der linken Hälfte."
+      }
+     ]
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 4.5,
+     "rechnung": "q*a*(a/2)/L",
+     "fehler": [
+      {
+       "wert": 1.5,
+       "typ": "typisch",
+       "text": "Erst die Resultierende $Q = q\\cdot a = 18\\,\\text{kN}$ bilden."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Az + Bz - q*a"
+   ],
+   "tipps": [
+    "Resultierende der Streckenlast im Schwerpunkt der Lastfläche.",
+    "$Q = 6\\cdot 3{,}0 = 18\\,\\text{kN}$ bei $1{,}5\\,\\text{m}$ von A",
+    "$B_z = 18\\cdot 1{,}5/6{,}0$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$Q = 18\\,\\text{kN}$ bei $x = 1{,}5\\,\\text{m}$",
+     "$\\sum M_{(A)}$: $18\\cdot 1{,}5 - B_z\\cdot 6 = 0$ → $B_z = 4{,}5\\,\\text{kN}$",
+     "$\\sum M_{(B)}$: $A_z\\cdot 6 - 18\\cdot 4{,}5 = 0$ → $A_z = 13{,}5\\,\\text{kN}$",
+     "Kontrolle: $13{,}5 + 4{,}5 - 18 = 0$ ✓"
+    ],
+    "ergebnis": "$A_z = 13{,}5\\,\\text{kN}$, $B_z = 4{,}5\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "5.5; Hilfsmittel A5",
+    "seite": "49–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Eingespannter Kragarm",
+   "daten": {
+    "L": 3,
+    "F": 12,
+    "q": 4
+   },
+   "text": "Ein Kragarm ($l = 3{,}0\\,\\text{m}$) ist links bei A eingespannt. Er trägt $q = 4\\,\\text{kN/m}$ über die ganze Länge und $F = 12\\,\\text{kN}$ am freien Ende. Berechne $A_z$ und $M_A$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv. Ein negatives $M_A$ wirkt gegen den Uhrzeigersinn.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Kragarm",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "streckenlast",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ],
+      "hoehe": [
+       34,
+       34
+      ],
+      "label": "q = 4 kN/m",
+      "lpos": [
+       235,
+       78
+      ]
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       400,
+       130
+      ],
+      "winkel": 90,
+      "laenge": 70,
+      "modus": "zu",
+      "label": "F = 12 kN",
+      "lan": "start"
+     },
+     {
+      "t": "einspannung",
+      "bei": [
+       70,
+       130
+      ],
+      "richtung": 180,
+      "laenge": 56
+     },
+     {
+      "t": "text",
+      "bei": [
+       40,
+       174
+      ],
+      "text": "A"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 24,
+     "rechnung": "q*L + F"
+    },
+    {
+     "id": "MA",
+     "label": "M_A",
+     "dim": "moment",
+     "einheit": "kNm",
+     "wert": -54,
+     "rechnung": "-(q*L*L/2 + F*L)",
+     "fehler": [
+      {
+       "wert": -72,
+       "typ": "typisch",
+       "text": "Die Resultierende $q l$ greift in der **Mitte** an – Hebelarm $l/2$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Az - q*L - F",
+    "MA + q*L*L/2 + F*L"
+   ],
+   "tipps": [
+    "Die Einspannung liefert $A_z$ und $M_A$ direkt aus $\\sum Z$ und $\\sum M_{(A)}$.",
+    "$Q = 12\\,\\text{kN}$ bei $1{,}5\\,\\text{m}$; $\\sum M_{(A)}$ (↷): $M_A + 12\\cdot 1{,}5 + 12\\cdot 3{,}0 = 0$",
+    "$A_z = 24\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$Q = 4\\cdot 3{,}0 = 12\\,\\text{kN}$ bei $1{,}5\\,\\text{m}$",
+     "$\\sum Z$: $A_z = 12 + 12 = 24\\,\\text{kN}$ (↑)",
+     "$\\sum M_{(A)}$ (↷): $M_A + 18 + 36 = 0$ → $M_A = -54\\,\\text{kNm}$, also $54\\,\\text{kNm}$ ↶"
+    ],
+    "ergebnis": "$A_z = 24\\,\\text{kN}$, $M_A = -54\\,\\text{kNm}$"
+   },
+   "skript": {
+    "abschnitt": "5.2, 5.5, Tab. 5-2",
+    "seite": "43–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Einzellast und Einzelmoment",
+   "daten": {
+    "L": 6,
+    "F": 18,
+    "xF": 3,
+    "M": 24
+   },
+   "text": "Ein Einfeldträger ($l = 6{,}0\\,\\text{m}$, Festlager A, Loslager B) trägt $F = 18\\,\\text{kN}$ in Feldmitte und ein Einzelmoment $M = 24\\,\\text{kNm}$ **gegen den Uhrzeigersinn** bei $x = 2{,}0\\,\\text{m}$. Berechne $A_z$ und $B_z$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Einzellast und Moment",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       235,
+       130
+      ],
+      "winkel": 90,
+      "laenge": 46,
+      "modus": "zu",
+      "label": "F = 18 kN",
+      "lan": "start"
+     },
+     {
+      "t": "moment",
+      "bei": [
+       180,
+       130
+      ],
+      "r": 20,
+      "drehsinn": "gegen",
+      "label": "M = 24 kNm"
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       180,
+       214
+      ],
+      "abstand": 0,
+      "text": "2,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       180,
+       214
+      ],
+      "nach": [
+       235,
+       214
+      ],
+      "abstand": 0,
+      "text": "1,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       235,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "3,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 13,
+     "rechnung": "(F*(L - xF) + M)/L",
+     "fehler": [
+      {
+       "wert": 5,
+       "typ": "richtungssinn",
+       "text": "Das Moment dreht ↶ – in $\\sum M_{(B)}$ (↷ positiv) mit Minus: $A_z\\cdot 6 - 18\\cdot 3 - 24 = 0$."
+      }
+     ]
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 5,
+     "rechnung": "(F*xF - M)/L",
+     "fehler": [
+      {
+       "wert": 13,
+       "typ": "richtungssinn",
+       "text": "Das Moment dreht ↶ und zählt in $\\sum M_{(A)}$ (↷ positiv) negativ."
+      },
+      {
+       "wert": 1,
+       "typ": "typisch",
+       "text": "Ein Moment hat **keinen Hebelarm** – es geht direkt mit $24\\,\\text{kNm}$ ein."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Az + Bz - F",
+    "Az*L - F*(L - xF) - M"
+   ],
+   "tipps": [
+    "Das Moment geht ohne Hebelarm in beide Momentengleichungen ein; seine Lage ist egal.",
+    "$\\sum M_{(A)}$ (↷): $18\\cdot 3 - 24 - B_z\\cdot 6 = 0$",
+    "$B_z = 5\\,\\text{kN}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\sum M_{(A)} = 0$ (↷): $18\\cdot 3{,}0 - 24 - B_z\\cdot 6{,}0 = 0$ → $B_z = 5{,}0\\,\\text{kN}$",
+     "$\\sum M_{(B)} = 0$ (↷): $A_z\\cdot 6{,}0 - 18\\cdot 3{,}0 - 24 = 0$ → $A_z = 13{,}0\\,\\text{kN}$",
+     "Kontrolle $\\sum Z$: $13 + 5 - 18 = 0$ ✓ (das Moment geht in $\\sum Z$ nicht ein)"
+    ],
+    "ergebnis": "$A_z = 13{,}0\\,\\text{kN}$, $B_z = 5{,}0\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "5.5; Übungsskript 3.1.1",
+    "seite": "49–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wo sitzt das Moment?",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Verschiebt man ein Einzelmoment auf einem Einfeldträger an eine andere Stelle, ändern sich die Auflagerkräfte.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Ein Moment (Kräftepaar) wirkt um jeden Punkt gleich – in ΣM(A) und ΣM(B) geht nur sein Betrag und Drehsinn ein.",
+     "richtig": true
+    },
+    {
+     "text": "Doch, sein Hebelarm zum Auflager ändert sich.",
+     "feedback": "Ein Moment hat keinen Hebelarm (Kap. 3: Kräftepaar)."
+    },
+    {
+     "text": "Es ändert sich nur A_x.",
+     "feedback": "Ein Moment erzeugt keine waagerechte Reaktion."
+    }
+   ],
+   "tipps": [
+    "Wie geht ein Einzelmoment in die Momentengleichung ein?"
+   ],
+   "loesung": {
+    "text": "Falsch. Die Auflagerkräfte bilden ein Gegen-Kräftepaar M/l – unabhängig davon, wo das Moment angreift. (Die Schnittgrößen in Kap. 6 hängen dagegen sehr wohl von der Lage ab.)"
+   },
+   "skript": {
+    "abschnitt": "3.2.2, 5.5",
+    "seite": "31, 49–51"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4e",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K5.4",
+    "K4.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Resultierende einer Dreieckslast",
+   "text": "Eine Dreieckslast steigt über die Länge $l$ von 0 auf $q_0$ an. Wie groß ist ihre Resultierende und wo greift sie an (Hilfsmittel A5)?",
+   "optionen": [
+    {
+     "text": "R = ½ q₀ · l, bei 2/3 l vom Nullpunkt (1/3 l von q₀)",
+     "richtig": true
+    },
+    {
+     "text": "R = q₀ · l, in der Mitte",
+     "feedback": "Das gilt für die Rechtecklast."
+    },
+    {
+     "text": "R = ½ q₀ · l, in der Mitte",
+     "feedback": "Die Last ist zum Ende hin größer – die Resultierende liegt näher an q₀."
+    },
+    {
+     "text": "R = ½ q₀ · l, bei 1/3 l vom Nullpunkt",
+     "feedback": "Vom Nullpunkt aus sind es 2/3 l – der Schwerpunkt liegt auf der „schweren“ Seite."
+    }
+   ],
+   "tipps": [
+    "Fläche des Dreiecks und Lage seines Schwerpunkts (Kap. 4, Abb. 4-4)."
+   ],
+   "loesung": {
+    "text": "R = Fläche = ½ q₀ l; Angriff im Schwerpunkt des Lastdreiecks: 2/3 l vom Nullpunkt bzw. 1/3 l vom Maximum (Hilfsmittel A5)."
+   },
+   "skript": {
+    "abschnitt": "4.5; Hilfsmittel A5",
+    "seite": "39"
+   }
+  },
+  {
+   "kapitel": 5,
+   "id": "T5.4f",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K5.4"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Dreieckslast am Einfeldträger",
+   "daten": {
+    "L": 6,
+    "q0": 12
+   },
+   "text": "Ein Einfeldträger ($l = 6{,}0\\,\\text{m}$, Festlager A, Loslager B) trägt eine Dreieckslast, die von 0 bei A auf $q_0 = 12\\,\\text{kN/m}$ bei B ansteigt. Berechne $A_z$ und $B_z$.",
+   "koordinaten": "x nach rechts, z nach unten. Auflagerkräfte wie Tab. 5-2: $A_x$ **→** positiv, $A_z$ und $B_z$ **↑** positiv, Einspannmoment $M_A$ **↷** positiv. Momentengleichungen ↷ positiv.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Dreieckslast",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "streckenlast",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ],
+      "hoehe": [
+       0,
+       34
+      ],
+      "label": "q₀ = 12 kN/m",
+      "lpos": [
+       235,
+       78
+      ]
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "6,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Az",
+     "label": "A_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 12,
+     "rechnung": "q0*L/2*(L/3)/L",
+     "fehler": [
+      {
+       "wert": 18,
+       "typ": "typisch",
+       "text": "Die Dreieckslast ist nicht symmetrisch – ihre Resultierende liegt bei $\\tfrac23 l$ von A."
+      }
+     ]
+    },
+    {
+     "id": "Bz",
+     "label": "B_z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 24,
+     "rechnung": "q0*L/2*(2*L/3)/L",
+     "fehler": [
+      {
+       "wert": 36,
+       "typ": "typisch",
+       "text": "Resultierende der Dreieckslast: $\\tfrac12 q_0 l$, nicht $q_0 l$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "Az + Bz - q0*L/2"
+   ],
+   "tipps": [
+    "Resultierende = Dreiecksfläche, Lage = Dreiecksschwerpunkt.",
+    "$R = \\tfrac12\\cdot 12\\cdot 6 = 36\\,\\text{kN}$ bei $4{,}0\\,\\text{m}$ von A",
+    "$B_z = 36\\cdot 4/6$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$R = \\tfrac12\\cdot 12\\cdot 6{,}0 = 36\\,\\text{kN}$ bei $\\tfrac23\\cdot 6 = 4{,}0\\,\\text{m}$ von A",
+     "$\\sum M_{(A)}$: $36\\cdot 4{,}0 - B_z\\cdot 6{,}0 = 0$ → $B_z = 24\\,\\text{kN}$",
+     "$\\sum M_{(B)}$: $A_z\\cdot 6{,}0 - 36\\cdot 2{,}0 = 0$ → $A_z = 12\\,\\text{kN}$",
+     "Kontrolle: $12 + 24 - 36 = 0$ ✓"
+    ],
+    "ergebnis": "$A_z = 12\\,\\text{kN}$, $B_z = 24\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "5.5; Hilfsmittel A5",
+    "seite": "49–51"
+   }
+  }
+ ],
+ "boss": {
+  "anzahl": 8,
+  "pool": [
+   "T5.1d",
+   "T5.1e",
+   "T5.1f",
+   "T5.1g",
+   "T5.3f",
+   "T5.2b",
+   "T5.2c",
+   "T5.2d",
+   "T5.2e",
+   "T5.3a",
+   "T5.3b",
+   "T5.3e",
+   "T5.4a",
+   "T5.4b",
+   "T5.4c",
+   "T5.4f",
+   "UE-3.1-U1",
+   "UE-3.1-U2",
+   "UE-3.1-U3"
+  ]
+ }
+}

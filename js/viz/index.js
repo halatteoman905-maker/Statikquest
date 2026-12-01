@@ -237,7 +237,39 @@ function balance() {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance };
+/* ---------- Auflagerkräfte bei wandernder Einzellast (Skript 5.5) ---------- */
+function auflager() {
+  const v = vizShell('Ausprobieren: Wie verteilt sich die Last auf die Auflager?');
+  const L = 6;
+  const st = { F: 50, x: 3 };
+  const x0 = 80, W = 360, y = 130;
+  const X = (x) => x0 + (x * W) / L;
+  function draw() {
+    const B = (st.F * st.x) / L, A = st.F - B;
+    const sc = 1.3;
+    const el = [
+      { t: 'stab', von: [X(0), y], nach: [X(L), y] },
+      { t: 'festlager', bei: [X(0), y] }, { t: 'loslager', bei: [X(L), y] },
+      { t: 'text', bei: [X(0) - 26, y + 14], text: '(A)' }, { t: 'text', bei: [X(L) + 26, y + 14], text: '(B)' },
+      { t: 'kraft', an: [X(st.x), y], winkel: 90, laenge: 40 + st.F * 0.6, modus: 'zu', label: `F = ${fmt(st.F, 0)} kN`, lan: 'start' },
+    ];
+    if (A > 0.5) el.push({ t: 'kraft', an: [X(0) - 2, y + 30], winkel: 270, laenge: A * sc, modus: 'weg', art: 'reakt', label: `A_z = ${fmt(A, 1)} kN`, lan: 'spitze', lpos: [X(0) - 46, y + 30 - A * sc / 2] });
+    if (B > 0.5) el.push({ t: 'kraft', an: [X(L) + 2, y + 30], winkel: 270, laenge: B * sc, modus: 'weg', art: 'reakt', label: `B_z = ${fmt(B, 1)} kN`, lan: 'spitze', lpos: [X(L) + 48, y + 30 - B * sc / 2] });
+    el.push({ t: 'mass', von: [X(0), y + 92], nach: [X(st.x), y + 92], abstand: 0, text: `x = ${fmt(st.x, 1)} m`, hilfslinien: false });
+    v.fig.replaceChildren(renderSketch({ breite: 520, hoehe: 250, titel: 'Einfeldträger mit wandernder Last', elemente: el }));
+    const tx = (x) => fmt(x, 2).replace(',', '{,}');
+    v.read.innerHTML = `${texHtml(`\\sum M_{(A)} = 0\\ (\\curvearrowright):\\ ${tx(st.F)}\\cdot ${tx(st.x)} - B_z\\cdot 6 = 0 \\Rightarrow B_z = ${tx(B)}\\,\\text{kN}`)}<br>`
+      + `${texHtml(`\\sum M_{(B)} = 0\\ (\\curvearrowright):\\ A_z\\cdot 6 - ${tx(st.F)}\\cdot ${tx(L - st.x)} = 0 \\Rightarrow A_z = ${tx(A)}\\,\\text{kN}`)}<br>`
+      + `Kontrolle ${texHtml(`\\sum Z:\\ ${tx(A)} + ${tx(B)} - ${tx(st.F)} = 0`)} ✓ – je näher die Last an einem Auflager steht, desto mehr trägt dieses Auflager.`;
+  }
+  const s1 = slider('x\\;[\\text{m}]', 0, 6, 0.1, st.x, 'm', (x) => { st.x = x; draw(); });
+  const s2 = slider('F\\;[\\text{kN}]', 10, 80, 5, st.F, 'kN', (x) => { st.F = x; draw(); });
+  v.ctrls.append(s1.row, s2.row);
+  s1.init(); s2.init();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

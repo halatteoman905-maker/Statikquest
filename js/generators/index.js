@@ -11,8 +11,9 @@ import { G1, G2, G3, G5 } from './kraefte.js';
 import { G4 } from './einheiten.js';
 import { G6 } from './momente.js';
 import { G7 } from './schwerpunkt.js';
+import { G8 } from './auflager.js';
 
-export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7 };
+export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7, G8 };
 
 const PROBE_TOL = 1e-6;
 
