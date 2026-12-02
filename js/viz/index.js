@@ -5,11 +5,15 @@
  *   zerlegung      – Kraft F in zwei vorgegebene Richtungen zerlegen (Parallelogramm)
  *   kippen         – lose aufgelegtes Brett: Last P und Hebelarm ändern → A, B, Lage von R, Kippen
  *   balance        – Stab aus vier Teilen auf dem Finger: Schwerpunkt, Moment um den Finger (Abb. 4-1/4-2)
+ *   auflager       – wandernde Einzellast auf dem Einfeldträger → A_z, B_z
+ *   zustandslinien – Einzellast, Streckenlast mit Kragarm oder Einzelmoment → V- und M-Linie live (Kap. 6)
  */
 import { h } from '../ui/dom.js';
 import { renderSketch } from '../ui/sketch.js';
 import { fmt } from '../ui/format.js';
 import { texHtml } from '../ui/rich.js';
+import { analysiere } from '../statik/balken.js';
+import { zustandslinienSkizze } from '../statik/zeichnen.js';
 
 const RAD = Math.PI / 180;
 
@@ -270,7 +274,56 @@ function auflager() {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager };
+/* ---------- Zustandslinien (Kap. 6) ---------- */
+function zustandslinien(opts = {}) {
+  const v = vizShell('Ausprobieren: Wie ändern sich V- und M-Linie mit der Belastung?');
+  const L = 6;
+  const st = { modus: opts.modus || 'F', F: 30, a: 2, q: 10, b: 4.5, M: 30 };
+  const tx = (x) => fmt(x, 2).replace(',', '{,}').replace('-', '−');
+  const sysVon = () => {
+    if (st.modus === 'q') return { L, lager: [{ x: 0, art: 'fest' }, { x: st.b, art: 'los' }], lasten: [{ typ: 'q', a: 0, b: L, q0: st.q }] };
+    if (st.modus === 'M') return { L, lager: [{ x: 0, art: 'fest' }, { x: L, art: 'los' }], lasten: [{ typ: 'M', x: st.a, M: st.M }] };
+    return { L, lager: [{ x: 0, art: 'fest' }, { x: L, art: 'los' }], lasten: [{ typ: 'F', x: st.a, Fz: st.F }] };
+  };
+  function draw() {
+    const sys = sysVon();
+    const res = analysiere(sys);
+    v.fig.replaceChildren(renderSketch(zustandslinienSkizze(sys, { res, titel: 'System, V- und M-Linie', groessen: ['V', 'M'] })));
+    const { Az, Bz } = res.R;
+    let txt = `${texHtml(`A_z = ${tx(Az)}\\,\\text{kN},\\quad B_z = ${tx(Bz)}\\,\\text{kN}`)}<br>`;
+    if (st.modus === 'F') {
+      txt += `Unter der Last springt V um ${texHtml(`F = ${tx(st.F)}\\,\\text{kN}`)}, die M-Linie hat dort einen **Knick**: ${texHtml(`\\max M = A_z\\cdot a = ${tx(res.maxM.M)}\\,\\text{kNm}`)}. Steht die Last in der Mitte, ist ${texHtml('\\max M = F l/4')} am größten.`;
+    } else if (st.modus === 'M') {
+      txt += `V ist überall gleich ${texHtml(`-M/l = ${tx(-st.M / L)}\\,\\text{kN}`)} – unabhängig von der Lage. Die M-Linie **springt** an der Stelle des Moments um ${texHtml(`M = ${tx(st.M)}\\,\\text{kNm}`)}; links ${texHtml(`-M a/l = ${tx(res.werte(st.a, -1).M)}`)}, rechts ${texHtml(`M b/l = ${tx(res.werte(st.a, 1).M)}`)}.`;
+    } else {
+      const x0 = res.nullstellen[0];
+      const kr = L - st.b;
+      txt += `Querkraftnullstelle ${texHtml(`x_0 = A_z/q = ${tx(x0)}\\,\\text{m}`)}, dort ${texHtml(`\\max M = ${tx(res.werte(x0).M)}\\,\\text{kNm}`)}.`;
+      txt += kr > 0.01 ? ` Stützmoment über B: ${texHtml(`M_B = -q\\,${tx(kr)}^2/2 = ${tx(res.werte(st.b).M)}\\,\\text{kNm}`)} – je länger der Kragarm, desto kleiner das Feldmoment.` : ' Ohne Kragarm: ' + texHtml(`q l^2/8 = ${tx(st.q * L * L / 8)}\\,\\text{kNm}`) + '.';
+    }
+    v.read.innerHTML = txt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+  const sa = slider('a\\;[\\text{m}]', 0.5, 5.5, 0.1, st.a, 'm', (x) => { st.a = x; draw(); });
+  const sF = slider('F\\;[\\text{kN}]', 10, 60, 5, st.F, 'kN', (x) => { st.F = x; draw(); });
+  const sM = slider('M\\;[\\text{kNm}]', -60, 60, 5, st.M, 'kNm', (x) => { st.M = x; draw(); });
+  const sb = slider('\\text{Lager B bei}\\;[\\text{m}]', 3, 6, 0.1, st.b, 'm', (x) => { st.b = x; draw(); });
+  const sq = slider('q\\;[\\text{kN/m}]', 2, 20, 1, st.q, 'kN/m', (x) => { st.q = x; draw(); });
+  const sichtbar = () => {
+    const m = st.modus;
+    const zeig = (r, an) => { r.row.style.display = an ? '' : 'none'; };
+    zeig(sa, m !== 'q'); zeig(sF, m === 'F'); zeig(sM, m === 'M'); zeig(sb, m === 'q'); zeig(sq, m === 'q');
+  };
+  const modi = [['F', 'Einzellast'], ['q', 'Streckenlast'], ['M', 'Einzelmoment']];
+  const seg = h('div', { class: 'seg' }, modi.map(([id, name]) => h('button', { type: 'button', class: id === st.modus ? 'on' : '', onclick: (e) => {
+    st.modus = id; seg.querySelectorAll('button').forEach((b) => b.classList.remove('on')); e.currentTarget.classList.add('on'); sichtbar(); draw();
+  } }, name)));
+  v.ctrls.append(seg, sa.row, sF.row, sM.row, sb.row, sq.row);
+  sa.init(); sF.init(); sM.init(); sb.init(); sq.init();
+  sichtbar(); draw();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager, zustandslinien };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

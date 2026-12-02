@@ -93,7 +93,7 @@ export function analysiere(sys) {
     for (let k = 1; k <= n; k++) {
       const xk = a + ((b - a) * k) / n;
       const vk = k === n ? werte(b, -1).V : werte(xk, 1).V;
-      if (Math.abs(vk) < 1e-9 && k < n) { nullstellen.push(xk); }
+      if (Math.abs(vk) < 1e-9) { if (Math.abs(vp) > 1e-9 && k < n) nullstellen.push(xk); }
       else if (vp * vk < 0) {
         let lo = xp, hi = xk;
         for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; if (werte(m).V * vp > 0) lo = m; else hi = m; }

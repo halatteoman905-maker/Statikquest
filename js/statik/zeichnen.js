@@ -7,6 +7,7 @@ import { analysiere, verlaufPunkte } from './balken.js';
 import { fmt } from '../ui/format.js';
 
 const RAD = Math.PI / 180;
+const zahl = (v) => fmt(v, 2).replace('-', '−');
 
 /** sys → Parameter der Trägerskizze */
 export function systemParameter(sys, beschriftung = {}) {
@@ -43,7 +44,7 @@ export function zustandslinienSkizze(sys, opts = {}) {
     const maxAbs = Math.max(1e-9, ...pts.map(([, v]) => Math.abs(v)));
     const k = 48 / maxAbs;
     const base = y + 62;
-    el.push({ t: 'text', bei: [18, base - 54], text: `${g} [${einheit[g]}]`, anker: 'start' });
+    el.push({ t: 'text', bei: [6, base], text: `${g} [${einheit[g]}]`, anker: 'start', klasse: 'klein' });
     if (maxAbs < 1e-6) {
       el.push({ t: 'linie', von: [X(0), base], nach: [X(L), base], stil: 'stab' });
       el.push({ t: 'text', bei: [X(L / 2), base - 10], text: '0', klasse: 'klein' });
@@ -53,26 +54,47 @@ export function zustandslinienSkizze(sys, opts = {}) {
       const gesetzt = [];
       const setze = (x, v, dx = 0) => {
         if (Math.abs(v) < 1e-6) return;
-        const px = X(x) + dx, py = base + v * k + (v >= 0 ? 15 : -8);
-        if (gesetzt.some(([a, b]) => Math.abs(a - px) < 34 && Math.abs(b - py) < 12)) return;
+        const px = X(x) + dx;
+        let py = base + v * k + (v >= 0 ? 15 : -8);
+        const frei = (yy) => !gesetzt.some(([a, b]) => Math.abs(a - px) < 32 && Math.abs(b - yy) < 12);
+        if (!frei(py)) { py += v >= 0 ? 13 : -13; if (!frei(py)) return; }
         gesetzt.push([px, py]);
-        el.push({ t: 'text', bei: [px, py], text: fmt(v, 2), klasse: 'klein' });
+        el.push({ t: 'text', bei: [px, py], text: zahl(v), klasse: 'klein' });
       };
+      const d = L * 1e-4;
       for (const s of res.stellen) {
         const l = res.werte(s, -1)[g], r = res.werte(s, 1)[g];
-        if (Math.abs(l - r) > 1e-6) { if (s > 0) setze(s, l, -16); if (s < L) setze(s, r, 16); } else setze(s, r);
+        if (Math.abs(l - r) > 1e-6) { if (s > 0) setze(s, l, -16); if (s < L) setze(s, r, 16); continue; }
+        // stetig: nur beschriften, wenn der Verlauf hier nicht auf beiden Seiten konstant ist (sonst doppelt)
+        const links = s > 0 ? res.werte(s - d)[g] : NaN, rechts = s < L ? res.werte(s + d)[g] : NaN;
+        const konstant = Math.abs(links - r) < 1e-9 && Math.abs(rechts - r) < 1e-9;
+        if (!konstant) setze(s, r);
       }
       if (g === 'M') for (const x0n of res.nullstellen) setze(x0n, res.werte(x0n).M);
-      // Vorzeichen je Bereich (in der Mitte des größten Ausschlags)
+      // Vorzeichen je Vorzeichenbereich: im Flächenschwerpunkt (x) auf halber Höhe des Werts
       for (let i = 0; i + 1 < res.stellen.length; i++) {
-        const a = res.stellen[i], b = res.stellen[i + 1], m = (a + b) / 2;
-        const v = res.werte(m)[g];
-        if (Math.abs(v) * k > 14 && (b - a) * W / L > 30) el.push({ t: 'text', bei: [X(m), base + (v * k) / 2 + 5], text: v > 0 ? '⊕' : '⊖', klasse: 'klein' });
+        const a = res.stellen[i], b = res.stellen[i + 1];
+        const n = 40, sm = [];
+        for (let j = 0; j <= n; j++) { const x = a + ((b - a) * j) / n; sm.push([x, res.werte(x, j === n ? -1 : 1)[g]]); }
+        let teil = [];
+        const flush = () => {
+          if (teil.length < 2) { teil = []; return; }
+          const A = teil.reduce((s2, [, v]) => s2 + Math.abs(v), 0);
+          const xs = teil.reduce((s2, [x, v]) => s2 + x * Math.abs(v), 0) / A;
+          const v = res.werte(xs)[g];
+          if (Math.abs(v) * k > 22 && (teil[teil.length - 1][0] - teil[0][0]) * W / L > 26) el.push({ t: 'text', bei: [X(xs), base + (v * k) / 2], text: v > 0 ? '⊕' : '⊖', klasse: 'klein' });
+          teil = [];
+        };
+        for (const [x, v] of sm) {
+          if (teil.length && Math.sign(v) !== Math.sign(teil[teil.length - 1][1])) flush();
+          if (Math.abs(v) > 1e-9) teil.push([x, v]); else flush();
+        }
+        flush();
       }
     }
     // gestrichelte Hilfslinien an den Unstetigkeitsstellen
     for (const s of res.stellen) el.push({ t: 'linie', von: [X(s), base - 52], nach: [X(s), base + 52], stil: 'hilf' });
-    y += 130;
+    y += 146;
   }
   return { breite: top.breite, hoehe: y + 10, titel: top.titel, elemente: el };
 }

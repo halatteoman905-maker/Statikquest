@@ -354,9 +354,27 @@ const EL = {
     const k = e.skala ?? 1; // px je Einheit
     const sign = e.positivOben ? -1 : 1;
     const P = e.werte.map(([f, v]) => [x0 + f * L, y0 + sign * v * k]);
-    // Füllung je Abschnitt, Vorzeichen getrennt
-    const poly = [[x0, y0], ...P, [x0 + L, y0]];
-    g.appendChild(s('polygon', { points: poly.map(pt).join(' '), class: 'verlauf-pos', fill: 'rgba(21,128,61,.16)', stroke: 'none' }));
+    // Füllung je Vorzeichenbereich (Nulldurchgänge interpoliert): ⊕ und ⊖ getrennt eingefärbt
+    let teil = [], vz = 0;
+    const schliessen = () => {
+      if (teil.length > 1 && vz) {
+        const poly = [[teil[0][0], y0], ...teil, [teil[teil.length - 1][0], y0]];
+        g.appendChild(s('polygon', { points: poly.map(pt).join(' '), class: vz > 0 ? 'verlauf-pos' : 'verlauf-neg', stroke: 'none' }));
+      }
+    };
+    e.werte.forEach(([, v], i) => {
+      const p = P[i];
+      const sg = Math.abs(v) < 1e-9 ? 0 : Math.sign(v);
+      if (i > 0 && sg && vz && sg !== vz) {
+        const [pa, va] = [P[i - 1], e.werte[i - 1][1]];
+        const t = va / (va - v);
+        const z = [pa[0] + (p[0] - pa[0]) * t, y0];
+        teil.push(z); schliessen(); teil = [z]; vz = sg;
+      } else if (sg && !vz) vz = sg;
+      teil.push(p);
+      if (!sg && vz && i > 0) { schliessen(); teil = [p]; vz = 0; }
+    });
+    schliessen();
     g.appendChild(s('polyline', { points: P.map(pt).join(' '), class: 'verlauf-linie' }));
     g.appendChild(s('line', { x1: x0, y1: y0, x2: x0 + L, y2: y0, class: 'geo', 'stroke-width': 1.6 }));
     for (const m of e.marken || []) {

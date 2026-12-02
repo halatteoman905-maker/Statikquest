@@ -38,6 +38,10 @@ export function traeger({ L, lager = [], kraefte = [], lasten = [], momente = []
     const tip = [X(f.x), y];
     const tail = [tip[0] - Math.cos(w * RAD) * len, tip[1] - Math.sin(w * RAD) * len];
     const rechts = Math.cos(w * RAD) < 0; // Pfeil kommt von rechts oben
+    if (w === 0 || w === 180) { // waagerechte Kraft: Beschriftung über dem Schaft
+      el.push({ t: 'kraft', an: tip, winkel: w, laenge: len, modus: 'zu', label: f.label, lpos: [(tip[0] + tail[0]) / 2, y - 16], lanker: 'middle' });
+      return;
+    }
     el.push({ t: 'kraft', an: tip, winkel: w, laenge: len, modus: 'zu', label: f.label, lpos: [tail[0] + (rechts ? 8 : -8), tail[1] - 12], lanker: rechts ? 'start' : 'end' });
     if (f.alpha) {
       const back = (w + 180) % 360; // Richtung vom Angriffspunkt zum Pfeilende
