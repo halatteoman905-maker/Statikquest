@@ -455,30 +455,30 @@
     "text": "Auflagerkräfte und Schnitte **in einem Stab** werden wie bisher berechnet. Jeder Stab hat seine eigene gestrichelte **Bezugsfaser**; eine Stabdrehung ändert nichts an der Positivdefinition (S. 83). Bei Rahmen liegt die Faser meist **innen**.\n\n**Neu ist der Knotenschnitt um die Ecke** (7.2): Man schneidet die Ecke (2) frei. An den Schnittufern wirken die Schnittgrößen der beiden Stäbe $SG_{21}$ (Stiel) und $SG_{23}$ (Riegel), dazu die äußeren Knotenlasten $F$, $H$, $M_L$. Drei Gleichungen: $\\sum M_{(2)} = 0$, $\\sum F_H = 0$, $\\sum F_V = 0$. Da nur drei neue Unbekannte auftreten dürfen, müssen die Schnittgrößen **eines** Stabendes bekannt sein.\n\nFür eine **90°-Ecke ohne äußere Last** gilt (S. 84):\n$$M_{23} = M_{21}, \\qquad N_{23} = V_{21}, \\qquad V_{23} = -N_{21}.$$\nDas Moment „geht um die Ecke“, Normal- und Querkraft tauschen die Rollen.",
     "skizze": {
      "breite": 520,
-     "hoehe": 290,
+     "hoehe": 300,
      "titel": "Knotenschnitt um die Ecke (2)",
      "elemente": [
       {
        "t": "linie",
        "von": [
-        210,
-        110
+        200,
+        100
        ],
        "nach": [
-        240,
-        110
+        264,
+        100
        ],
        "stil": "stab"
       },
       {
        "t": "linie",
        "von": [
-        210,
-        110
+        200,
+        100
        ],
        "nach": [
-        210,
-        140
+        200,
+        164
        ],
        "stil": "stab"
       },
@@ -486,48 +486,48 @@
        "t": "koerper",
        "punkte": [
         [
-         210,
-         110
-        ],
-        [
-         220,
-         110
+         200,
+         100
         ],
         [
          210,
-         120
+         100
+        ],
+        [
+         200,
+         110
         ]
        ]
       },
       {
        "t": "faser",
        "von": [
-        210,
-        110
+        200,
+        100
        ],
        "nach": [
-        240,
-        110
+        264,
+        100
        ],
        "abstand": 7
       },
       {
        "t": "faser",
        "von": [
-        210,
-        140
+        200,
+        164
        ],
        "nach": [
-        210,
-        110
+        200,
+        100
        ],
        "abstand": 7
       },
       {
        "t": "kraft",
        "an": [
-        254,
-        110
+        264,
+        100
        ],
        "winkel": 0,
        "laenge": 46,
@@ -535,16 +535,16 @@
        "art": "schnitt",
        "label": "N_{23}",
        "lpos": [
-        314,
-        128
+        320,
+        116
        ],
-       "lanker": "middle"
+       "lanker": "start"
       },
       {
        "t": "kraft",
        "an": [
-        246,
-        114
+        272,
+        104
        ],
        "winkel": 90,
        "laenge": 44,
@@ -552,39 +552,39 @@
        "art": "schnitt",
        "label": "V_{23}",
        "lpos": [
-        254,
-        174
+        280,
+        152
        ],
        "lanker": "start"
       },
       {
        "t": "moment",
        "bei": [
-        246,
-        110
+        264,
+        100
        ],
-       "r": 18,
+       "r": 16,
        "drehsinn": "gegen",
        "art": "schnitt",
        "label": "M_{23}",
        "lpos": [
-        60,
-        -26
+        30,
+        -28
        ]
       },
       {
        "t": "kraft",
        "an": [
-        210,
-        154
+        200,
+        164
        ],
        "winkel": 90,
-       "laenge": 46,
+       "laenge": 44,
        "modus": "weg",
        "art": "schnitt",
        "label": "N_{21}",
        "lpos": [
-        222,
+        212,
         214
        ],
        "lanker": "start"
@@ -592,8 +592,8 @@
       {
        "t": "kraft",
        "an": [
-        206,
-        146
+        194,
+        172
        ],
        "winkel": 180,
        "laenge": 44,
@@ -601,76 +601,76 @@
        "art": "schnitt",
        "label": "V_{21}",
        "lpos": [
-        154,
-        132
+        142,
+        190
        ],
        "lanker": "end"
       },
       {
        "t": "moment",
        "bei": [
-        210,
-        146
+        200,
+        164
        ],
-       "r": 18,
+       "r": 16,
        "drehsinn": "uhr",
        "art": "schnitt",
        "label": "M_{21}",
        "lpos": [
-        -56,
-        30
+        34,
+        22
        ]
       },
       {
        "t": "kraft",
        "an": [
-        210,
-        104
+        200,
+        94
        ],
        "winkel": 90,
        "laenge": 44,
        "modus": "zu",
        "label": "F",
        "lpos": [
-        222,
-        66
+        210,
+        56
        ],
        "lanker": "start"
       },
       {
        "t": "kraft",
        "an": [
-        204,
-        110
+        194,
+        100
        ],
        "winkel": 0,
        "laenge": 50,
        "modus": "zu",
        "label": "H",
        "lpos": [
-        146,
-        98
+        136,
+        88
        ]
       },
       {
        "t": "moment",
        "bei": [
-        180,
-        80
+        166,
+        66
        ],
-       "r": 14,
+       "r": 13,
        "drehsinn": "uhr",
        "label": "M_L",
        "lpos": [
-        -26,
+        -24,
         -18
        ]
       },
       {
        "t": "text",
        "bei": [
-        196,
-        126
+        218,
+        122
        ],
        "text": "(2)",
        "klasse": "klein"
@@ -678,8 +678,8 @@
       {
        "t": "ks",
        "bei": [
-        26,
-        230
+        30,
+        240
        ],
        "laenge": 28
       }
@@ -2725,7 +2725,7 @@
         30,
         30
        ],
-       "label": "q = 4 kN/m"
+       "label": "q"
       },
       {
        "t": "stab",
@@ -2799,8 +2799,8 @@
       {
        "t": "text",
        "bei": [
-        121.33333333333331,
-        214
+        157.33333333333331,
+        218
        ],
        "text": "(1)",
        "klasse": "klein"
@@ -2817,8 +2817,8 @@
       {
        "t": "text",
        "bei": [
-        121.33333333333331,
-        64
+        159.33333333333331,
+        58
        ],
        "text": "(3)",
        "klasse": "klein"
@@ -6788,30 +6788,30 @@
    "koordinaten": "x nach rechts, z nach unten. Jeder Stab hat seine eigene Bezugsfaser (gestrichelt, innen); $N$ Zug positiv, $V$ und $M$ wie in Kap. 6 bezogen auf die Faser – positive Werte auf der Faserseite. Auflagerkräfte $A_x$, $B_x$ **→** positiv, $A_z$, $B_z$ **↑** positiv; Momentengleichungen ↷ positiv.",
    "skizze": {
     "breite": 520,
-    "hoehe": 290,
+    "hoehe": 300,
     "titel": "Knotenschnitt um die Ecke (2)",
     "elemente": [
      {
       "t": "linie",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       240,
-       110
+       264,
+       100
       ],
       "stil": "stab"
      },
      {
       "t": "linie",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       210,
-       140
+       200,
+       164
       ],
       "stil": "stab"
      },
@@ -6819,48 +6819,48 @@
       "t": "koerper",
       "punkte": [
        [
-        210,
-        110
-       ],
-       [
-        220,
-        110
+        200,
+        100
        ],
        [
         210,
-        120
+        100
+       ],
+       [
+        200,
+        110
        ]
       ]
      },
      {
       "t": "faser",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       240,
-       110
+       264,
+       100
       ],
       "abstand": 7
      },
      {
       "t": "faser",
       "von": [
-       210,
-       140
+       200,
+       164
       ],
       "nach": [
-       210,
-       110
+       200,
+       100
       ],
       "abstand": 7
      },
      {
       "t": "kraft",
       "an": [
-       254,
-       110
+       264,
+       100
       ],
       "winkel": 0,
       "laenge": 46,
@@ -6868,16 +6868,16 @@
       "art": "schnitt",
       "label": "N_{23}",
       "lpos": [
-       314,
-       128
+       320,
+       116
       ],
-      "lanker": "middle"
+      "lanker": "start"
      },
      {
       "t": "kraft",
       "an": [
-       246,
-       114
+       272,
+       104
       ],
       "winkel": 90,
       "laenge": 44,
@@ -6885,39 +6885,39 @@
       "art": "schnitt",
       "label": "V_{23}",
       "lpos": [
-       254,
-       174
+       280,
+       152
       ],
       "lanker": "start"
      },
      {
       "t": "moment",
       "bei": [
-       246,
-       110
+       264,
+       100
       ],
-      "r": 18,
+      "r": 16,
       "drehsinn": "gegen",
       "art": "schnitt",
       "label": "M_{23}",
       "lpos": [
-       60,
-       -26
+       30,
+       -28
       ]
      },
      {
       "t": "kraft",
       "an": [
-       210,
-       154
+       200,
+       164
       ],
       "winkel": 90,
-      "laenge": 46,
+      "laenge": 44,
       "modus": "weg",
       "art": "schnitt",
       "label": "N_{21}",
       "lpos": [
-       222,
+       212,
        214
       ],
       "lanker": "start"
@@ -6925,8 +6925,8 @@
      {
       "t": "kraft",
       "an": [
-       206,
-       146
+       194,
+       172
       ],
       "winkel": 180,
       "laenge": 44,
@@ -6934,76 +6934,76 @@
       "art": "schnitt",
       "label": "V_{21}",
       "lpos": [
-       154,
-       132
+       142,
+       190
       ],
       "lanker": "end"
      },
      {
       "t": "moment",
       "bei": [
-       210,
-       146
+       200,
+       164
       ],
-      "r": 18,
+      "r": 16,
       "drehsinn": "uhr",
       "art": "schnitt",
       "label": "M_{21}",
       "lpos": [
-       -56,
-       30
+       34,
+       22
       ]
      },
      {
       "t": "kraft",
       "an": [
-       210,
-       104
+       200,
+       94
       ],
       "winkel": 90,
       "laenge": 44,
       "modus": "zu",
       "label": "F",
       "lpos": [
-       222,
-       66
+       210,
+       56
       ],
       "lanker": "start"
      },
      {
       "t": "kraft",
       "an": [
-       204,
-       110
+       194,
+       100
       ],
       "winkel": 0,
       "laenge": 50,
       "modus": "zu",
       "label": "H",
       "lpos": [
-       146,
-       98
+       136,
+       88
       ]
      },
      {
       "t": "moment",
       "bei": [
-       180,
-       80
+       166,
+       66
       ],
-      "r": 14,
+      "r": 13,
       "drehsinn": "uhr",
       "label": "M_L",
       "lpos": [
-       -26,
+       -24,
        -18
       ]
      },
      {
       "t": "text",
       "bei": [
-       196,
-       126
+       218,
+       122
       ],
       "text": "(2)",
       "klasse": "klein"
@@ -7011,8 +7011,8 @@
      {
       "t": "ks",
       "bei": [
-       26,
-       230
+       30,
+       240
       ],
       "laenge": 28
      }
@@ -7099,30 +7099,30 @@
    "koordinaten": "x nach rechts, z nach unten. Jeder Stab hat seine eigene Bezugsfaser (gestrichelt, innen); $N$ Zug positiv, $V$ und $M$ wie in Kap. 6 bezogen auf die Faser – positive Werte auf der Faserseite. Auflagerkräfte $A_x$, $B_x$ **→** positiv, $A_z$, $B_z$ **↑** positiv; Momentengleichungen ↷ positiv. Knotenlasten wie in der Skizze: $H$ →, $F$ ↓, $M_L$ ↷ positiv.",
    "skizze": {
     "breite": 520,
-    "hoehe": 290,
+    "hoehe": 300,
     "titel": "Knotenschnitt um die Ecke (2)",
     "elemente": [
      {
       "t": "linie",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       240,
-       110
+       264,
+       100
       ],
       "stil": "stab"
      },
      {
       "t": "linie",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       210,
-       140
+       200,
+       164
       ],
       "stil": "stab"
      },
@@ -7130,48 +7130,48 @@
       "t": "koerper",
       "punkte": [
        [
-        210,
-        110
-       ],
-       [
-        220,
-        110
+        200,
+        100
        ],
        [
         210,
-        120
+        100
+       ],
+       [
+        200,
+        110
        ]
       ]
      },
      {
       "t": "faser",
       "von": [
-       210,
-       110
+       200,
+       100
       ],
       "nach": [
-       240,
-       110
+       264,
+       100
       ],
       "abstand": 7
      },
      {
       "t": "faser",
       "von": [
-       210,
-       140
+       200,
+       164
       ],
       "nach": [
-       210,
-       110
+       200,
+       100
       ],
       "abstand": 7
      },
      {
       "t": "kraft",
       "an": [
-       254,
-       110
+       264,
+       100
       ],
       "winkel": 0,
       "laenge": 46,
@@ -7179,16 +7179,16 @@
       "art": "schnitt",
       "label": "N_{23}",
       "lpos": [
-       314,
-       128
+       320,
+       116
       ],
-      "lanker": "middle"
+      "lanker": "start"
      },
      {
       "t": "kraft",
       "an": [
-       246,
-       114
+       272,
+       104
       ],
       "winkel": 90,
       "laenge": 44,
@@ -7196,39 +7196,39 @@
       "art": "schnitt",
       "label": "V_{23}",
       "lpos": [
-       254,
-       174
+       280,
+       152
       ],
       "lanker": "start"
      },
      {
       "t": "moment",
       "bei": [
-       246,
-       110
+       264,
+       100
       ],
-      "r": 18,
+      "r": 16,
       "drehsinn": "gegen",
       "art": "schnitt",
       "label": "M_{23}",
       "lpos": [
-       60,
-       -26
+       30,
+       -28
       ]
      },
      {
       "t": "kraft",
       "an": [
-       210,
-       154
+       200,
+       164
       ],
       "winkel": 90,
-      "laenge": 46,
+      "laenge": 44,
       "modus": "weg",
       "art": "schnitt",
       "label": "N_{21}",
       "lpos": [
-       222,
+       212,
        214
       ],
       "lanker": "start"
@@ -7236,8 +7236,8 @@
      {
       "t": "kraft",
       "an": [
-       206,
-       146
+       194,
+       172
       ],
       "winkel": 180,
       "laenge": 44,
@@ -7245,76 +7245,76 @@
       "art": "schnitt",
       "label": "V_{21}",
       "lpos": [
-       154,
-       132
+       142,
+       190
       ],
       "lanker": "end"
      },
      {
       "t": "moment",
       "bei": [
-       210,
-       146
+       200,
+       164
       ],
-      "r": 18,
+      "r": 16,
       "drehsinn": "uhr",
       "art": "schnitt",
       "label": "M_{21}",
       "lpos": [
-       -56,
-       30
+       34,
+       22
       ]
      },
      {
       "t": "kraft",
       "an": [
-       210,
-       104
+       200,
+       94
       ],
       "winkel": 90,
       "laenge": 44,
       "modus": "zu",
       "label": "F",
       "lpos": [
-       222,
-       66
+       210,
+       56
       ],
       "lanker": "start"
      },
      {
       "t": "kraft",
       "an": [
-       204,
-       110
+       194,
+       100
       ],
       "winkel": 0,
       "laenge": 50,
       "modus": "zu",
       "label": "H",
       "lpos": [
-       146,
-       98
+       136,
+       88
       ]
      },
      {
       "t": "moment",
       "bei": [
-       180,
-       80
+       166,
+       66
       ],
-      "r": 14,
+      "r": 13,
       "drehsinn": "uhr",
       "label": "M_L",
       "lpos": [
-       -26,
+       -24,
        -18
       ]
      },
      {
       "t": "text",
       "bei": [
-       196,
-       126
+       218,
+       122
       ],
       "text": "(2)",
       "klasse": "klein"
@@ -7322,8 +7322,8 @@
      {
       "t": "ks",
       "bei": [
-       26,
-       230
+       30,
+       240
       ],
       "laenge": 28
      }
@@ -13191,7 +13191,7 @@
        30,
        30
       ],
-      "label": "q = 6 kN/m"
+      "label": "q"
      },
      {
       "t": "stab",
@@ -13265,8 +13265,8 @@
      {
       "t": "text",
       "bei": [
-       121.33333333333331,
-       214
+       157.33333333333331,
+       218
       ],
       "text": "(1)",
       "klasse": "klein"
@@ -13283,8 +13283,8 @@
      {
       "t": "text",
       "bei": [
-       121.33333333333331,
-       64
+       159.33333333333331,
+       58
       ],
       "text": "(3)",
       "klasse": "klein"
@@ -13405,7 +13405,7 @@
        30,
        30
       ],
-      "label": "q = 6 kN/m"
+      "label": "q"
      },
      {
       "t": "stab",
@@ -13479,8 +13479,8 @@
      {
       "t": "text",
       "bei": [
-       121.33333333333331,
-       214
+       157.33333333333331,
+       218
       ],
       "text": "(1)",
       "klasse": "klein"
@@ -13497,8 +13497,8 @@
      {
       "t": "text",
       "bei": [
-       121.33333333333331,
-       64
+       159.33333333333331,
+       58
       ],
       "text": "(3)",
       "klasse": "klein"
@@ -16126,6 +16126,13 @@
         "klasse": "klein"
        },
        {
+        "t": "gelenk",
+        "bei": [
+         160,
+         66
+        ]
+       },
+       {
         "t": "festlager",
         "bei": [
          80,
@@ -16134,7 +16141,7 @@
         "dreh": 0
        },
        {
-        "t": "loslager",
+        "t": "festlager",
         "bei": [
          240,
          146

@@ -102,8 +102,9 @@ export function systemElemente(sys, L, opts = {}) {
       const tail = [tip[0] - c * len, tip[1] - sn * len];
       const waag = Math.abs(c) > 0.7;
       // waagerecht: Beschriftung hinter dem Pfeilende (vom Knoten weg); senkrecht: neben dem Pfeilende
-      const lp = l.lpos || (waag ? [tail[0] - Math.sign(c) * 6, tail[1] - 2] : [tail[0] + 8, tail[1] + 2]);
-      const anker = l.lpos ? (l.lanker || 'middle') : waag ? (c > 0 ? 'end' : 'start') : 'start';
+      const li = l.lseite === 'links';
+      const lp = l.lpos || (waag ? [tail[0] - Math.sign(c) * 6, tail[1] - 2] : [tail[0] + (li ? -8 : 8), tail[1] + 2]);
+      const anker = l.lpos ? (l.lanker || 'middle') : waag ? (c > 0 ? 'end' : 'start') : li ? 'end' : 'start';
       el.push({ t: 'kraft', an: tip, winkel: ((w % 360) + 360) % 360, laenge: len, modus: 'zu', label: l.label, lpos: lp, lanker: anker });
     } else el.push({ t: 'moment', bei: P, r: 18, drehsinn: l.M >= 0 ? 'uhr' : 'gegen', label: l.label, lpos: l.lpos });
   }

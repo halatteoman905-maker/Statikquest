@@ -418,6 +418,37 @@ console.log('Kapitel 3');
   ok(await p4.locator('article.task h2', { hasText: 'Längslast' }).count() > 0, 'Generator G10 (Stufe 3): Stütze mit Längslast');
   await go(p4, A, '#/boss/6');
   ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 6 verfügbar');
+
+  /* ---- Kapitel 7 ---- */
+  console.log('Kapitel 7');
+  await go(p4, A, '#/lektion/L7.4');
+  const rd7 = p4.locator('.viz .callout');
+  ok(/A_H|q\s*l/.test(await rd7.textContent()) && await p4.locator('.viz svg.sketch .verlauf-linie').count() >= 4, 'Dreigelenk-Visualisierung: Schub und M-Linie an allen Stäben');
+  await p4.locator('.viz .seg button', { hasText: 'Gelenk in der Ecke' }).click();
+  await p4.waitForTimeout(200);
+  ok(/Pendelstab/.test(await rd7.innerText()), 'Dreigelenk-Visualisierung: Gelenk in der Ecke → Pendelstab');
+  await go(p4, A, '#/aufgabe/T7.2a');
+  const i8 = p4.locator('article.task input[inputmode=decimal]');
+  await i8.nth(0).fill('-24'); await i8.nth(1).fill('-15'); await i8.nth(2).fill('15');
+  await p4.keyboard.press('Enter');
+  ok(/Querkraft/.test(await p4.locator('article.task .fb.err').first().innerText()), 'T7.2a: N₂₃ = N₂₁ als typischer Fehler erkannt');
+  await i8.nth(1).fill('6');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T7.2a: Eckregel M₂₃ = M₂₁, N₂₃ = V₂₁, V₂₃ = −N₂₁ richtig');
+  await go(p4, A, '#/aufgabe/T7.5c');
+  const k7 = p4.locator('article.task .diag-opt');
+  const r7 = await k7.evaluateAll((cs) => cs.findIndex((c) => { const t = [...c.querySelectorAll('svg text')].map((e) => e.textContent.trim()); return t.includes('−16') && !t.includes('16') && !t.includes('−24'); }));
+  await k7.nth(r7).click();
+  const i9 = p4.locator('article.task input[inputmode=decimal]');
+  await i9.nth(0).fill('8'); await i9.nth(1).fill('-16');
+  await p4.locator('article.task button', { hasText: 'Prüfen' }).click();
+  ok(r7 >= 0 && await fbOk(p4).isVisible(), 'T7.5c: M-Linie des Dreigelenkrahmens und A_H, M₂ richtig');
+  await go(p4, A, '#/aufgabe/gen:G11:5:3');
+  ok(await p4.locator('article.task h2', { hasText: 'Stiel' }).count() > 0 && await p4.locator('article.task svg.sketch .faser').count() >= 3, 'Generator G11 (Stufe 3): Rahmen mit Bezugsfasern');
+  await go(p4, A, '#/aufgabe/gen:G12:7:3');
+  ok(await p4.locator('article.task h2', { hasText: 'ungleichen' }).count() > 0, 'Generator G12 (Stufe 3): Dreigelenkrahmen mit ungleichen Fußpunkten');
+  await go(p4, A, '#/boss/7');
+  ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 7 verfügbar');
   await c4.close();
 }
 
@@ -426,7 +457,7 @@ console.log('Layout');
 for (const [w, h, name] of [[800, 1280, 'tablet-hoch'], [1280, 800, 'tablet-quer'], [1920, 1080, 'desktop'], [640, 900, 'splitscreen']]) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w <= 1280 });
   const p = await newPage(c);
-  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/lektion/L6.4', '#/aufgabe/T6.4e', '#/uebersicht', '#/pfad']) {
+  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/lektion/L6.4', '#/aufgabe/T6.4e', '#/lektion/L7.5', '#/aufgabe/T7.5c', '#/uebersicht', '#/pfad']) {
     await go(p, A, r);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, `${name}: ${r} ohne horizontales Scrollen`);
