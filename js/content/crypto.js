@@ -22,14 +22,28 @@ export function unb64(str) {
   return out;
 }
 
-/** Schlüssel aus Passwort ableiten (nicht exportierbar) */
-export async function deriveKey(password, saltB64, iter = ITER) {
+/** WebCrypto vorhanden? (fehlt in unsicheren Kontexten und sehr alten Browsern) */
+export const cryptoOk = () => !!(globalThis.crypto && globalThis.crypto.subtle);
+
+/** Schlüssel aus Passwort ableiten (standardmäßig nicht exportierbar) */
+export async function deriveKey(password, saltB64, iter = ITER, extractable = false) {
   const base = await crypto.subtle.importKey('raw', enc.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
     { name: 'PBKDF2', hash: 'SHA-256', salt: unb64(saltB64), iterations: iter },
-    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'],
+    base, { name: 'AES-GCM', length: 256 }, extractable, ['encrypt', 'decrypt'],
   );
 }
+
+/**
+ * Schlüssel als Rohbytes (Uint8Array) – zum Speichern auf dem Gerät.
+ * Safari/WebKit kann CryptoKey-Objekte nicht in jeder Umgebung in IndexedDB ablegen
+ * (Home-Bildschirm-App, Chrome/Edge auf iOS: „DataCloneError“); Bytes gehen überall.
+ */
+export async function exportRawKey(key) { return new Uint8Array(await crypto.subtle.exportKey('raw', key)); }
+export async function importRawKey(bytes) { return crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, false, ['decrypt']); }
+
+/** Eingabe vereinheitlichen: Leerzeichen am Rand weg, typografische Bindestriche (iOS-Tastatur, Kopieren) → „-“ */
+export function normPassword(pw) { return String(pw ?? '').trim().replace(/[\u2010-\u2015\u2212]/g, '-'); }
 
 /** Paket entschlüsseln → Objekt (wirft bei falschem Schlüssel) */
 export async function decryptPackage(file, key) {

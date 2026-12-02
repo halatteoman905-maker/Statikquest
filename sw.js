@@ -7,7 +7,7 @@
  *   und werden dabei NIE gelöscht – gelöscht werden nur alte Datei-Caches.
  * - VERSION und ASSETS werden von tools/release.mjs automatisch gesetzt.
  */
-const VERSION = '1.6.0-926bdb5581';
+const VERSION = '1.6.1-406b32f7ae';
 const CACHE = `sq-${VERSION}`;
 const ASSETS = /*ASSETS*/[
   "./",

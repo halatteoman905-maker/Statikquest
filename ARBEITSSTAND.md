@@ -63,6 +63,7 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 
 ## Protokoll
 
+- 2026-12-02: V1.6.1 – Fehlerbehebung iPad: Kurspaket ließ sich in Safari/iPadOS nicht entsperren (CryptoKey-Objekt nicht in IndexedDB speicherbar, DataCloneError). Schlüssel wird jetzt als Rohbytes gespeichert, alte Schlüssel bleiben gültig; Passwort-Eingabe toleriert Leerzeichen und typografische Bindestriche, „Passwort anzeigen“. E2E 210/210.
 - 2026-12-02: Abschluss – Fahrplan vollständig, Abschlussbericht an den Nutzer, geplante Aufgabe gelöscht. Weitere Arbeit nur auf neuen Auftrag.
 - 2026-12-02: V1.6.0 – Kap. 8 (10 Lektionen, 38 eigene Aufgaben, 22 Originale, G13–G18, Visualisierung Spannungen/Fuge). E2E 209/209.
 - 2026-12-02: V1.5.0 – Kap. 7 (5 Lektionen, 23 eigene Aufgaben, 10 Originale, G11, G12, Rahmen-Zustandslinien im 2×2-Raster, Visualisierung Dreigelenkrahmen).

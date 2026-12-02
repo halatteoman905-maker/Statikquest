@@ -4,7 +4,7 @@
  * Inhalte sind strikt vom Code getrennt (Schema: inhalte/SCHEMA.md).
  */
 import { getMeta, setMeta, delMeta } from '../state/store.js';
-import { deriveKey, decryptPackage, sha256 } from './crypto.js';
+import { deriveKey, decryptPackage, sha256, exportRawKey, importRawKey, normPassword, cryptoOk } from './crypto.js';
 import { GENERATORS, instantiate } from '../generators/index.js';
 import { validateTask } from './schema.js';
 
@@ -66,21 +66,28 @@ async function loadKurspaket() {
     kpFile = JSON.parse(text);
     kpText = text;
   } catch { return; }
-  const hash = await sha256(text);
-  const cache = await getMeta('kpCache');
-  if (cache && cache.hash === hash) { applyKurspaket(cache.data); return; }
-  const key = await getMeta('kpKey');
-  const salt = await getMeta('kpSalt');
-  if (key && salt === kpFile.kdf.salt) {
-    try {
-      const data = await decryptPackage(kpFile, key);
-      await setMeta('kpCache', { hash, data });
-      applyKurspaket(data);
-      return;
-    } catch { /* Passwort geändert → erneut fragen */ }
-  }
   course.kp.state = 'locked';
+  if (!cryptoOk()) { course.kp.error = 'nocrypto'; return; }
+  const hash = await sha256(text);
+  const cache = await safeGet('kpCache');
+  if (cache && cache.hash === hash) { applyKurspaket(cache.data); return; }
+  const salt = await safeGet('kpSalt');
+  if (salt !== kpFile.kdf.salt) return;
+  // gespeicherter Schlüssel: Rohbytes (alle Browser) oder älteres CryptoKey-Objekt (Chrome/Android bis 1.6.0)
+  let key = null;
+  const raw = await safeGet('kpKeyRaw');
+  if (raw) { try { key = await importRawKey(raw); } catch { key = null; } }
+  if (!key) key = await safeGet('kpKey');
+  if (!key) return;
+  try {
+    const data = await decryptPackage(kpFile, key);
+    await safeSet('kpCache', { hash, data });
+    applyKurspaket(data);
+  } catch { /* Passwort geändert → erneut fragen */ }
 }
+
+async function safeGet(k) { try { return await getMeta(k); } catch { return null; } }
+async function safeSet(k, v) { try { await setMeta(k, v); return true; } catch (e) { console.warn('Speichern fehlgeschlagen:', k, e); return false; } }
 
 function applyKurspaket(data) {
   let n = 0;
@@ -91,18 +98,31 @@ function applyKurspaket(data) {
 /** Kurspaket mit Passwort entsperren; Schlüssel bleibt auf dem Gerät gespeichert */
 export async function unlockKurspaket(password) {
   if (!kpFile) throw new Error('Kein Kurspaket gefunden.');
-  const key = await deriveKey(password, kpFile.kdf.salt, kpFile.kdf.iter);
+  if (!cryptoOk()) throw new Error('Dieser Browser kann das Kurspaket nicht entschlüsseln (WebCrypto fehlt). Bitte die Seite über https in Safari öffnen.');
+  const pw = normPassword(password);
+  if (!pw) throw new Error('Bitte das Passwort eingeben.');
+  let key;
+  try { key = await deriveKey(pw, kpFile.kdf.salt, kpFile.kdf.iter, true); }
+  catch (e) { throw new Error(`Schlüssel konnte nicht berechnet werden (${e?.name || e}).`); }
   let data;
   try { data = await decryptPackage(kpFile, key); } catch { throw new Error('Das Passwort ist nicht richtig.'); }
-  await setMeta('kpKey', key);
-  await setMeta('kpSalt', kpFile.kdf.salt);
-  await setMeta('kpCache', { hash: await sha256(kpText), data });
   applyKurspaket(data);
+  // Auf dem Gerät merken – Rohbytes statt CryptoKey-Objekt (funktioniert auch in Safari/iPadOS)
+  let gemerkt = false;
+  try { gemerkt = await safeSet('kpKeyRaw', await exportRawKey(key)); } catch { gemerkt = false; }
+  if (gemerkt) {
+    await safeSet('kpSalt', kpFile.kdf.salt);
+    await safeDel('kpKey');
+  }
+  const cacheOk = await safeSet('kpCache', { hash: await sha256(kpText), data });
+  course.kp.gemerkt = gemerkt || cacheOk;
   return course.kp.count;
 }
 
+async function safeDel(k) { try { await delMeta(k); } catch { /* ignorieren */ } }
+
 export async function lockKurspaket() {
-  await delMeta('kpKey'); await delMeta('kpSalt'); await delMeta('kpCache');
+  await safeDel('kpKey'); await safeDel('kpKeyRaw'); await safeDel('kpSalt'); await safeDel('kpCache');
 }
 
 /* ---------- Abfragen ---------- */

@@ -32,7 +32,9 @@ export function settingsView() {
     onchange: (e) => { const v = Math.max(5, Number(e.target.value) || 0); setSetting(S.dailyGoalType === 'xp' ? 'dailyGoalXp' : 'dailyGoalMin', v); toast('Tagesziel gespeichert'); } });
 
   // Kurspaket
-  const pw = h('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Kurspaket-Passwort', style: { flex: '1 1 220px' } });
+  const pw = h('input', { type: 'password', autocomplete: 'current-password', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'Kurspaket-Passwort', style: { flex: '1 1 220px' } });
+  const zeigen = h('label', { class: 'small muted', style: { display: 'flex', alignItems: 'center', gap: '6px', minHeight: '40px' } },
+    h('input', { type: 'checkbox', onchange: (e) => { pw.type = e.target.checked ? 'text' : 'password'; } }), 'Passwort anzeigen');
   const kpStatus = { missing: 'Kein Kurspaket vorhanden.', locked: 'Gesperrt – Originalaufgaben aus Vorlesungs- und Übungsskript sind verschlüsselt.', unlocked: `Entsperrt – ${course.kp.count} Originalaufgaben verfügbar.` }[course.kp.state];
   const kpBox = h('section', { class: 'card' },
     h('h2', 'Kurspaket (Originalaufgaben)'),
@@ -40,9 +42,13 @@ export function settingsView() {
     h('p', { class: 'small muted' }, 'Die Aufgaben aus deinem Skript liegen verschlüsselt neben der App, damit sie nicht öffentlich lesbar sind. Das Passwort wird nur einmal je Gerät gebraucht; danach werden auch Updates automatisch entschlüsselt.'),
     course.kp.state === 'locked' ? h('form', { class: 'row', onsubmit: async (e) => {
       e.preventDefault();
-      try { const n = await unlockKurspaket(pw.value); toast(`Kurspaket entsperrt: ${n} Aufgaben`); render(); }
-      catch (err) { toast(err.message); }
-    } }, pw, h('button', { class: 'btn primary', type: 'submit' }, 'Entsperren')) : null,
+      try {
+        const n = await unlockKurspaket(pw.value);
+        toast(course.kp.gemerkt ? `Kurspaket entsperrt: ${n} Aufgaben` : `Kurspaket entsperrt: ${n} Aufgaben – dieses Gerät kann den Schlüssel nicht speichern, beim nächsten Start bitte erneut eingeben.`);
+        render();
+      } catch (err) { toast(err.message); }
+    } }, pw, h('button', { class: 'btn primary', type: 'submit' }, 'Entsperren'), zeigen) : null,
+    course.kp.state === 'locked' && course.kp.error === 'nocrypto' ? h('p', { class: 'small' }, 'Hinweis: Dieser Browser bietet keine Entschlüsselung (WebCrypto). Öffne die App über die https-Adresse in Safari bzw. Chrome.') : null,
     course.kp.state === 'unlocked' ? h('button', { class: 'btn ghost small', onclick: async () => {
       if (await dialog('Kurspaket sperren?', 'Der gespeicherte Schlüssel wird von diesem Gerät entfernt. Dein Fortschritt bleibt erhalten.', [{ label: 'Abbrechen', value: false }, { label: 'Sperren', value: true, primary: true }])) {
         await lockKurspaket(); await loadCourse(); render();

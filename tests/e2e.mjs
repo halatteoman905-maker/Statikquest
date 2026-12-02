@@ -195,6 +195,23 @@ if (PW) {
   ok(await p1.locator('.badge.src-uebungsskript', { hasText: 'Übungsskript 1.1 A.2' }).isVisible(), 'Quelle „Übungsskript“ mit Originalnummer sichtbar');
   await p1.reload(); await ready(p1);
   ok(await p1.locator('article.task h2', { hasText: 'A.2' }).count() > 0, 'Kurspaket bleibt nach Neuladen entsperrt');
+  // Safari/iPadOS: CryptoKey-Objekte lassen sich dort nicht immer in IndexedDB speichern (DataCloneError)
+  const cw = await browser.newContext();
+  await cw.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (v, ...r) {
+      if (v && v.value instanceof CryptoKey) throw new DOMException('The object can not be cloned.', 'DataCloneError');
+      return put.call(this, v, ...r);
+    };
+  });
+  const pw8 = await newPage(cw);
+  await go(pw8, A, '#/einstellungen');
+  await pw8.locator('input[type=password]').fill(' ' + PW.replace(/-/g, '–') + ' ');
+  await pw8.locator('button', { hasText: 'Entsperren' }).click();
+  await pw8.waitForSelector('text=/Entsperrt – \\d+ Originalaufgaben/', { timeout: 8000 }).catch(() => {});
+  await pw8.reload(); await ready(pw8);
+  ok(await pw8.locator('text=/Entsperrt – \\d+ Originalaufgaben/').count() > 0, 'Kurspaket auch mit Safari-Speicherverhalten entsperrt und nach Neuladen gemerkt (Leerzeichen/Gedankenstrich toleriert)');
+  await cw.close();
 } else ok(false, 'Kurspaket-Passwort nicht gefunden (privat/PASSWORT.txt)');
 
 // Kapiteltest (Boss-Level) durchspielen – Antworten absichtlich teils falsch
