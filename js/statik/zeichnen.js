@@ -121,7 +121,7 @@ export function linienSkizze(res, opts = {}) {
   return { breite: 400, hoehe: kn.length ? 162 : 136, titel: opts.titel, elemente: el };
 }
 
-/** Ergebnis mit veränderten Werten (für falsche Kandidaten): f({N,V,M}, x) → {N,V,M}; weitere Stellen optional */
+/** Ergebnis mit veränderten Werten (für falsche Kandidaten): f({N,V,M}, x, seite) → {N,V,M}; Sprünge über die echten Werte oder die Seite (−1/+1) unterscheiden */
 export function veraendert(res, f, extra = {}) {
-  return { ...res, ...extra, werte: (x, s = 1) => f(res.werte(x, s), x), nullstellen: extra.nullstellen ?? res.nullstellen };
+  return { ...res, ...extra, werte: (x, s = 1) => f(res.werte(x, s), x, s), nullstellen: extra.nullstellen ?? res.nullstellen };
 }

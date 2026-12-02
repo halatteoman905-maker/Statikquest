@@ -388,6 +388,36 @@ console.log('Kapitel 3');
   ok(await p4.locator('article.task h2', { hasText: 'Kragarm' }).count() > 0 && await p4.locator('article.task svg.sketch').count() > 0, 'Generator G8 (Stufe 3) mit Skizze');
   await go(p4, A, '#/boss/5');
   ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 5 verfügbar');
+
+  /* ---- Kapitel 6 ---- */
+  console.log('Kapitel 6');
+  await go(p4, A, '#/lektion/L6.5');
+  const rz = p4.locator('.viz .callout');
+  ok(/Knick/.test(await rz.innerText()) && await p4.locator('.viz svg.sketch .verlauf-linie').count() === 2, 'Zustandslinien-Visualisierung: Einzellast mit V- und M-Linie, Hinweis auf Knick');
+  await p4.locator('.viz .seg button', { hasText: 'Einzelmoment' }).click();
+  await p4.waitForTimeout(200);
+  ok(/springt/.test(await rz.innerText()) && /−5/.test(await p4.locator('.viz svg.sketch').textContent()), 'Zustandslinien-Visualisierung: Einzelmoment → V = −M/l = −5 kN, Sprung in M');
+  await go(p4, A, '#/lektion/L6.7');
+  ok(/Stützmoment/.test(await p4.locator('.viz .callout').innerText()) && await p4.locator('.callout.hm', { hasText: 'Anhang A4' }).count() > 0, 'L6.7: Kragarm-Visualisierung und Verweis auf Hilfsmittel A4');
+  await go(p4, A, '#/aufgabe/T6.4e');
+  const karten = p4.locator('article.task .diag-opt');
+  ok(await karten.count() === 4, 'T6.4e: vier V-Linien zur Auswahl');
+  const richtig6 = await karten.evaluateAll((cs) => cs.findIndex((c) => { const t = [...c.querySelectorAll('svg text')].map((e) => e.textContent.trim()); return t.filter((x) => x === '20').length === 2 && t.filter((x) => x === '−10').length === 2; }));
+  await karten.nth(richtig6).click();
+  await p4.locator('article.task input[inputmode=decimal]').first().fill('20');
+  await p4.locator('article.task button', { hasText: 'Prüfen' }).click();
+  ok(richtig6 >= 0 && await fbOk(p4).isVisible(), 'T6.4e: richtige V-Linie und V₁₂ = 20 kN erkannt');
+  await go(p4, A, '#/aufgabe/T6.7d');
+  const i7 = p4.locator('article.task input[inputmode=decimal]');
+  await i7.nth(0).fill('-2,5'); await i7.nth(1).fill('28,75');
+  await p4.keyboard.press('Enter');
+  ok(/Hilfsmittel A4\.2/.test(await p4.locator('article.task .fb.err').first().innerText()), 'T6.7d: negativer Abstand x̄₀ → Hinweis auf Hilfsmittel A4.2 (Betrag)');
+  await go(p4, A, '#/aufgabe/gen:G9:303:3');
+  ok(await p4.locator('article.task h2', { hasText: 'Kragarm' }).count() > 0 && await p4.locator('article.task svg.sketch .faser').count() > 0, 'Generator G9 (Stufe 3) mit Bezugsfaser');
+  await go(p4, A, '#/aufgabe/gen:G10:13:3');
+  ok(await p4.locator('article.task h2', { hasText: 'Längslast' }).count() > 0, 'Generator G10 (Stufe 3): Stütze mit Längslast');
+  await go(p4, A, '#/boss/6');
+  ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 6 verfügbar');
   await c4.close();
 }
 
@@ -396,7 +426,7 @@ console.log('Layout');
 for (const [w, h, name] of [[800, 1280, 'tablet-hoch'], [1280, 800, 'tablet-quer'], [1920, 1080, 'desktop'], [640, 900, 'splitscreen']]) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w <= 1280 });
   const p = await newPage(c);
-  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/uebersicht', '#/pfad']) {
+  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/lektion/L6.4', '#/aufgabe/T6.4e', '#/uebersicht', '#/pfad']) {
     await go(p, A, r);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, `${name}: ${r} ohne horizontales Scrollen`);

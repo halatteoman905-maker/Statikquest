@@ -57,19 +57,14 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
   - [x] Release 1.1.0 live
 - [x] **Kap. 4 Schwerpunkt** (IV S. 35–40) → Release 1.2.0: 3 Lektionen, 18 Aufgaben, Original VS-4-B1, Generator G7, Visualisierung „balance“
 - [x] **Kap. 5 Auflagerreaktionen** (IV S. 41–51) → Release 1.3.0: 4 Lektionen, 24 Aufgaben, Originale UE-3.1-U1–U3, Generator G8, Visualisierung „auflager“
-- [ ] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0
-  - [x] Skript S. 52–82 und Übungen Ü09–Ü19 gelesen, Notizen `privat/notizen/kap6.md` (im Tresor)
-  - [x] Schnittgrößen-Modul `js/statik/balken.js` + `tests/balken.test.mjs` (Skript- und Übungsbeispiele)
-  - [ ] Zustandslinien-Zeichnung (`js/statik/zeichnen.js`) und Visualisierung „zustandslinien“
-  - [ ] Generatoren G9 (Kennwerte, x₀, max M) und G10 (N-Verlauf Stützen)
-  - [ ] Lektionen L6.1–L6.8, eigene Aufgaben (`privat/autor/k6.mjs`), Originale Ü09–Ü19 (`kp6.mjs`)
-  - [ ] Hilfsmittel-Verweise, Validierung, Sichtprüfung, E2E, Release 1.4.0
+- [x] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0: 8 Lektionen, 42 eigene Aufgaben (davon 3 Diagramm-Aufgaben), Originale Ü09–Ü19 (11, verschlüsselt), Generatoren G9/G10, Schnittgrößen-Modul `js/statik/balken.js`, Zustandslinien `js/statik/zeichnen.js`, Visualisierung „zustandslinien“
 - [ ] **Kap. 7 Rahmen** (IV S. 83–94) → Release 1.5.0
 - [ ] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0
 - [ ] Abschluss: Bericht an den Nutzer, geplante Aufgabe „Statik-Quest weiterbauen“ löschen
 
 ## Protokoll
 
+- 2026-12-02: V1.4.0 – Kap. 6 (8 Lektionen, 42 eigene Aufgaben, Übungen 4.1–4.2, G9, G10, Diagramm-Aufgaben „Welche Linie passt?“, Zustandslinien mit ⊕/⊖). Validator prüft jetzt „^“ in Formeln. **Haltepunkt:** geplante Aufgabe deaktiviert, Nutzer wird zu Kap. 7 gefragt.
 - 2026-12-01: V1.0.1 live. Infrastruktur für selbstständiges Weiterarbeiten eingerichtet.
 - 2026-12-01: V1.3.0 – Kap. 5 (4 Lektionen, 24 eigene Aufgaben, Übungen 1–3, G8, Visualisierung wandernde Last; Trägerskizze mit Lagersymbolen in `js/generators/auflager.js`).
 - 2026-12-01: V1.2.0 – Kap. 4 (3 Lektionen, 18 eigene Aufgaben, Original VS-4-B1, G7, Visualisierung Schwerpunkt; Skizzen können Ausschnitte zeigen).
