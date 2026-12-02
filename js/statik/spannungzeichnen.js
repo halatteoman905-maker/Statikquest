@@ -82,9 +82,10 @@ export function doppelbiegungSkizze(b, h, sig, opts = {}) {
   if (pts.length === 2) {
     const [p, q2] = pts; const d = [q2[0] - p[0], q2[1] - p[1]];
     el.push({ t: 'linie', von: [X(p[0] - 0.25 * d[0]), Y(p[1] - 0.25 * d[1])], nach: [X(q2[0] + 0.25 * d[0]), Y(q2[1] + 0.25 * d[1])], stil: 'hilf' });
-    const unten = Y(p[1]) > Y(q2[1]) ? [p, -1] : [q2, 1];
-    const [pe, sg] = unten;
-    el.push({ t: 'text', bei: [X(pe[0] + sg * 0.3 * d[0]) + 6, Y(pe[1] + sg * 0.3 * d[1]) + 12], text: 'Nulllinie', anker: 'start', klasse: 'klein' });
+    // Beschriftung innen auf der oberen Hälfte der Nulllinie (die Eckwerte stehen außen an den Ecken)
+    const oben = Y(p[1]) < Y(q2[1]) ? p : q2, mid = [(p[0] + q2[0]) / 2, (p[1] + q2[1]) / 2];
+    const L = [X(mid[0] + 0.7 * (oben[0] - mid[0])), Y(mid[1] + 0.7 * (oben[1] - mid[1]))];
+    el.push({ t: 'text', bei: [L[0] + 8, L[1] + 12], text: 'Nulllinie', anker: 'start', klasse: 'klein' });
   }
   el.push({ t: 'text', bei: [x0 + b * k / 2, y0 - 30], text: `Eckspannungen σ_x [${opts.einheit || 'kN/cm²'}]`, klasse: 'klein' });
   return { breite: 520, hoehe: Math.round(y0 + h * k + 60), titel: opts.titel || 'Doppelbiegung', elemente: el };
@@ -92,13 +93,13 @@ export function doppelbiegungSkizze(b, h, sig, opts = {}) {
 
 /** Fundament (Breite d in Lastebene) mit exzentrischer Resultierender und Bodenpressung */
 export function fugeSkizze(d, e, s1, s2, druckzone, opts = {}) {
-  const k = 260 / d, x0 = 120, y0 = 100, hb = 60;
+  const k = 260 / d, x0 = 120, y0 = 116, hb = 60;
   const X = (x) => x0 + x * k;
   const el = [{ t: 'rechteck', x: X(0), y: y0, b: d * k, h: hb }];
   const xr = X(d / 2 + e);
   el.push({ t: 'kraft', an: [xr, y0], winkel: 90, laenge: 54, modus: 'zu', label: 'R', lpos: [xr + 10, y0 - 40], lanker: 'start' });
-  el.push({ t: 'linie', von: [X(d / 2), y0 - 70], nach: [X(d / 2), y0 + hb + 90], stil: 'strichpunkt' });
-  if (e > 0) el.push({ t: 'mass', von: [X(d / 2), y0 - 60], nach: [xr, y0 - 60], abstand: 0, text: `e = ${fmt(e, 2)}`, hilfslinien: false });
+  el.push({ t: 'linie', von: [X(d / 2), y0 - 86], nach: [X(d / 2), y0 + hb + 90], stil: 'strichpunkt' });
+  if (e > 0) el.push({ t: 'mass', von: [X(d / 2), y0 - 74], nach: [xr, y0 - 74], abstand: 0, text: `e = ${fmt(e, 2)}`, hilfslinien: false });
   // Kernweite d/6
   el.push({ t: 'linie', von: [X(d / 3), y0 + hb], nach: [X(d / 3), y0 + hb + 6], stil: 'duenn' }, { t: 'linie', von: [X((2 * d) / 3), y0 + hb], nach: [X((2 * d) / 3), y0 + hb + 6], stil: 'duenn' });
   const m = Math.max(s1, s2, 1e-9), ks = 70 / m, yb = y0 + hb;

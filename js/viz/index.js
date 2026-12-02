@@ -8,6 +8,7 @@
  *   auflager       – wandernde Einzellast auf dem Einfeldträger → A_z, B_z
  *   zustandslinien – Einzellast, Streckenlast mit Kragarm oder Einzelmoment → V- und M-Linie live (Kap. 6)
  *   dreigelenk     – Rahmen unter Gleichlast: Gelenk in Riegelmitte, in der Ecke oder Fest-/Loslager; Höhe h → M-Linie (Kap. 7)
+ *   spannung       – Rechteckquerschnitt unter N und M: Spannungsverlauf und Nulllinie; Fundament: Kern und klaffende Fuge (Kap. 8)
  */
 import { h } from '../ui/dom.js';
 import { renderSketch } from '../ui/sketch.js';
@@ -17,6 +18,8 @@ import { analysiere } from '../statik/balken.js';
 import { zustandslinienSkizze } from '../statik/zeichnen.js';
 import { analysiereRahmen } from '../statik/rahmen.js';
 import { rahmenLayout, systemElemente, linieElemente } from '../statik/rahmenzeichnen.js';
+import { bodenpressung } from '../statik/spannung.js';
+import { querschnittSkizze, fugeSkizze } from '../statik/spannungzeichnen.js';
 
 const RAD = Math.PI / 180;
 
@@ -376,7 +379,45 @@ function dreigelenk(opts = {}) {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager, zustandslinien, dreigelenk };
+/* ---------- Spannungen aus N und M, Kern und klaffende Fuge (Kap. 8) ---------- */
+function spannung(opts = {}) {
+  const v = vizShell('Ausprobieren: Spannungsverlauf über die Querschnittshöhe');
+  const st = { modus: opts.modus || 'nm', N: -120, M: 12, e: 0.2 };
+  const b = 20, hq = 30, A = b * hq, W = (b * hq * hq) / 6, I = (b * hq ** 3) / 12;
+  const d = 2.4, bf = 1.0, R = 480;
+  const tx = (x, k = 2) => fmt(x, k).replace(',', '{,}').replace('-', '−');
+  function draw() {
+    if (st.modus === 'nm') {
+      const sN = st.N / A, sM = (st.M * 100) / W, so = sN - sM, su = sN + sM;
+      v.fig.replaceChildren(renderSketch(querschnittSkizze([{ y: 0, z: 0, b, h: hq }], { titel: 'Rechteck 20/30 cm unter N und M', spannung: { o: so, u: su } })));
+      let t = `${texHtml(`\\sigma_N = N/A = ${tx(sN, 3)},\\quad \\sigma_M = M/W = ${tx(sM, 3)}\\,\\text{kN/cm}^2`)}<br>${texHtml(`\\sigma_o = ${tx(so, 3)},\\quad \\sigma_u = ${tx(su, 3)}\\,\\text{kN/cm}^2`)}<br>`;
+      if (Math.abs(st.M) < 1e-9) t += 'Ohne Moment ist die Spannung über die ganze Höhe gleich: $\\sigma = N/A$.';
+      else if (so * su < 0) t += `Die **Nulllinie** liegt bei ${texHtml(`z_0 = -\\sigma_N\\,I_y/M = ${tx((-sN * I) / (st.M * 100), 2)}\\,\\text{cm}`)} (ohne N in der Schwerachse).`;
+      else t += 'Der ganze Querschnitt hat **dasselbe Vorzeichen** – die Nulllinie liegt außerhalb.';
+      v.read.innerHTML = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\$([^$]+)\$/g, (m0, x) => texHtml(x));
+    } else {
+      const p = bodenpressung(R, st.e, bf, d);
+      v.fig.replaceChildren(renderSketch(fugeSkizze(d, st.e, p.s1, p.s2, p.druckzone, { titel: 'Fundament d = 2,4 m, R = 480 kN' })));
+      let t = `Kernweite ${texHtml('d/6 = 0{,}40\\,\\text{m}')}. `;
+      if (p.fall === 'fuge') t += `**Klaffende Fuge:** ${texHtml(`c = d/2 - e = ${tx(p.c)}\\,\\text{m}`)}, Druckzone ${texHtml(`3c = ${tx(3 * p.c)}\\,\\text{m}`)}, ${texHtml(`\\sigma_2 = 2R/(3cb) = ${tx(p.s2, 1)}\\,\\text{kN/m}^2`)}.`;
+      else t += `R liegt im Kern: ${texHtml(`\\sigma_{1,2} = R/(bd)\\,(1 \\mp 6e/d) = ${tx(p.s1, 1)} / ${tx(p.s2, 1)}\\,\\text{kN/m}^2`)}.`;
+      v.read.innerHTML = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    }
+  }
+  const sN = slider('N\\;[\\text{kN}]', -400, 200, 10, st.N, 'kN', (x) => { st.N = x; draw(); });
+  const sM = slider('M_y\\;[\\text{kNm}]', -40, 40, 1, st.M, 'kNm', (x) => { st.M = x; draw(); });
+  const se = slider('e\\;[\\text{m}]', 0, 0.8, 0.02, st.e, 'm', (x) => { st.e = x; draw(); });
+  const sichtbar = () => { for (const [r, an] of [[sN, st.modus === 'nm'], [sM, st.modus === 'nm'], [se, st.modus === 'fuge']]) r.row.style.display = an ? '' : 'none'; };
+  const modi = [['nm', 'N + M am Rechteck'], ['fuge', 'Fundament: Kern']];
+  const seg = h('div', { class: 'seg' }, modi.map(([id, name]) => h('button', { type: 'button', class: id === st.modus ? 'on' : '', onclick: (e) => {
+    st.modus = id; seg.querySelectorAll('button').forEach((bb) => bb.classList.remove('on')); e.currentTarget.classList.add('on'); sichtbar(); draw();
+  } }, name)));
+  v.ctrls.append(seg, sN.row, sM.row, se.row);
+  sN.init(); sM.init(); se.init(); sichtbar(); draw();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager, zustandslinien, dreigelenk, spannung };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

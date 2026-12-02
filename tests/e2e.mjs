@@ -449,6 +449,45 @@ console.log('Kapitel 3');
   ok(await p4.locator('article.task h2', { hasText: 'ungleichen' }).count() > 0, 'Generator G12 (Stufe 3): Dreigelenkrahmen mit ungleichen Fußpunkten');
   await go(p4, A, '#/boss/7');
   ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 7 verfügbar');
+
+  /* ---- Kapitel 8 ---- */
+  console.log('Kapitel 8');
+  await go(p4, A, '#/lektion/L8.7');
+  const rs8 = p4.locator('.viz .callout');
+  ok(/Nulllinie/.test(await rs8.innerText()) && await p4.locator('.viz svg.sketch .verlauf-linie').count() === 1, 'Spannungs-Visualisierung: N + M mit Spannungsverlauf und Nulllinie');
+  await p4.locator('.viz .seg button', { hasText: 'Fundament' }).click();
+  await p4.waitForTimeout(200);
+  await p4.locator('.viz input[type=range]:visible').first().fill('0.6');
+  await p4.waitForTimeout(200);
+  ok(/Klaffende Fuge/.test(await rs8.innerText()) && /533/.test(await rs8.textContent()), 'Spannungs-Visualisierung: e = 0,6 m → klaffende Fuge, σ₂ = 533 kN/m²');
+  await go(p4, A, '#/aufgabe/T8.1a');
+  const i81 = p4.locator('article.task input[inputmode=decimal]');
+  await i81.nth(0).fill('80');
+  await p4.keyboard.press('Enter');
+  ok(/negative/.test(await p4.locator('article.task .fb.err').first().innerText()), 'T8.1a: Vorzeichenfehler bei Druckspannung erkannt');
+  await i81.nth(0).fill('-80');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T8.1a: σ = −80 N/mm² richtig');
+  await go(p4, A, '#/aufgabe/T8.2a');
+  ok(await p4.locator('article.task select option', { hasText: '‰' }).count() > 0, 'T8.2a: Einheit ‰ für die Dehnung wählbar');
+  const i82 = p4.locator('article.task input[inputmode=decimal]');
+  await i82.nth(0).fill('0,8'); await i82.nth(1).fill('4,8');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T8.2a: ε = 0,8 ‰ und Δl = 4,8 mm richtig');
+  await go(p4, A, '#/aufgabe/T8.9b');
+  const i89 = p4.locator('article.task input[inputmode=decimal]');
+  await i89.nth(0).fill('0,5'); await i89.nth(1).fill('1,5'); await i89.nth(2).fill('500');
+  await p4.keyboard.press('Enter');
+  ok(/Kern/.test(await p4.locator('article.task .fb.err').first().innerText()), 'T8.9b: Kernformel außerhalb des Kerns als typischer Fehler erkannt');
+  await i89.nth(2).fill('533,3');
+  await p4.keyboard.press('Enter');
+  ok(await fbOk(p4).isVisible(), 'T8.9b: klaffende Fuge σ₂ = 533 kN/m² richtig');
+  await go(p4, A, '#/aufgabe/gen:G14:11:3');
+  ok(await p4.locator('article.task svg.sketch rect').count() >= 3, 'Generator G14 (Stufe 3): zusammengesetzter Querschnitt mit Skizze');
+  await go(p4, A, '#/aufgabe/gen:G18:5:2');
+  ok(await p4.locator('article.task svg.sketch').count() > 0, 'Generator G18: Durchbiegung mit Skizze');
+  await go(p4, A, '#/boss/8');
+  ok(await p4.locator('button', { hasText: 'Test starten' }).count() > 0, 'Kapiteltest 8 verfügbar');
   await c4.close();
 }
 
@@ -457,7 +496,7 @@ console.log('Layout');
 for (const [w, h, name] of [[800, 1280, 'tablet-hoch'], [1280, 800, 'tablet-quer'], [1920, 1080, 'desktop'], [640, 900, 'splitscreen']]) {
   const c = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w <= 1280 });
   const p = await newPage(c);
-  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/lektion/L6.4', '#/aufgabe/T6.4e', '#/lektion/L7.5', '#/aufgabe/T7.5c', '#/uebersicht', '#/pfad']) {
+  for (const r of ['#/start', '#/lektion/L2.4', '#/aufgabe/T2.4c', '#/aufgabe/T3.4c', '#/aufgabe/gen:G6:777:2', '#/aufgabe/T4.3c', '#/aufgabe/T5.4c', '#/lektion/L6.4', '#/aufgabe/T6.4e', '#/lektion/L7.5', '#/aufgabe/T7.5c', '#/lektion/L8.7', '#/aufgabe/T8.6c', '#/uebersicht', '#/pfad']) {
     await go(p, A, r);
     const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 1, `${name}: ${r} ohne horizontales Scrollen`);

@@ -20,6 +20,7 @@ export const DIMENSIONS = {
   temperatur: { name: 'Temperaturdifferenz', units: { K: 1 } },
   ohne: { name: 'ohne Einheit', units: { '–': 1 } },
   prozent: { name: 'Prozent', units: { '%': 1 } },
+  dehnung: { name: 'Dehnung', units: { '‰': 1, '%': 10 } },
   traegheit: { name: 'Flächenmoment 2. Grades', units: { 'mm⁴': 1e-4, 'cm⁴': 1, 'm⁴': 1e8 } },
   widerstand: { name: 'Widerstandsmoment', units: { 'mm³': 1e-3, 'cm³': 1, 'm³': 1e6 } },
   anzahl: { name: 'Anzahl', units: { '': 1 } },

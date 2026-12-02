@@ -1,0 +1,5530 @@
+{
+ "kapitel": 8,
+ "lektionen": [
+  {
+   "id": "L8.1",
+   "titel": "Normalspannung und Bemessung",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "8.1.1, 8.1.2",
+    "seite": "95–98"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A9",
+     "seite": "1",
+     "inhalt": "Normalspannung $\\sigma = N/A$, Spannungsnachweis und Dimensionierung"
+    }
+   ],
+   "kernidee": {
+    "text": "Nach den Schnittgrößen kommen die **Spannungen**: Erst sie zeigen, ob ein Querschnitt hält. Für Stäbe mit gerader Achse durch die Schwerpunkte, Belastung auf der Achse, Hooke'schem Material und konstanter Fläche gilt (8.1.1):\n$$N = \\int \\sigma_x\\,dA = \\sigma_x\\cdot A \\quad\\Rightarrow\\quad \\sigma_x = \\frac{N}{A}.$$\nN wird **vorzeichenbehaftet** eingesetzt: Zug gibt positive, Druck negative Spannungen.\n\n**Bemessung** nach Eurocode (8.1.2): $E_d \\le R_d$, für Spannungen\n$$\\sigma_{x,Ed} = \\frac{N_{Ed}}{A} \\le \\sigma_{R,d}, \\qquad \\eta = \\frac{\\sigma_{x,Ed}}{\\sigma_{R,d}}.$$\nUmgestellt: erforderliche Fläche $A_{erf} \\ge N_{Ed}/\\sigma_{R,d}$ bzw. aufnehmbare Kraft $N_{R,d} = A\\cdot\\sigma_{R,d}$. Bei Druck kann der Stab vorher **knicken** – das ist im Kurs ausgeklammert.",
+    "skizze": {
+     "breite": 490,
+     "hoehe": 290,
+     "titel": "Konstante Spannung über den Querschnitt (Zug)",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 110,
+       "y": 60,
+       "b": 170,
+       "h": 170
+      },
+      {
+       "t": "linie",
+       "von": [
+        90,
+        145
+       ],
+       "nach": [
+        300,
+        145
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        195,
+        44
+       ],
+       "nach": [
+        195,
+        246
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        92,
+        145
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        70,
+        133
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        195,
+        244
+       ],
+       "winkel": 90,
+       "laenge": 26,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        207,
+        274
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        195,
+        145
+       ],
+       "label": "S",
+       "lpos": [
+        10,
+        -10
+       ]
+      },
+      {
+       "t": "linie",
+       "von": [
+        370,
+        50
+       ],
+       "nach": [
+        370,
+        240
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         370,
+         60
+        ],
+        [
+         430,
+         60
+        ],
+        [
+         430,
+         230
+        ],
+        [
+         370,
+         230
+        ]
+       ],
+       "klasse": "verlauf-pos"
+      },
+      {
+       "t": "pfad",
+       "punkte": [
+        [
+         430,
+         60
+        ],
+        [
+         430,
+         230
+        ]
+       ],
+       "stil": "verlauf-linie"
+      },
+      {
+       "t": "linie",
+       "von": [
+        370,
+        60
+       ],
+       "nach": [
+        430,
+        60
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "linie",
+       "von": [
+        370,
+        230
+       ],
+       "nach": [
+        430,
+        230
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "text",
+       "bei": [
+        438,
+        54
+       ],
+       "text": "60",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        438,
+        244
+       ],
+       "text": "60",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        370,
+        30
+       ],
+       "text": "σ_x [N/mm²]",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "- $\\sigma = N/A$ – Einheiten angleichen: $1\\,\\text{kN/cm}^2 = 10\\,\\text{N/mm}^2 = 10\\,\\text{MPa}$\n- Nachweis: $\\sigma_{x,Ed} \\le \\sigma_{R,d}$, Auslastung $\\eta = \\sigma_{x,Ed}/\\sigma_{R,d} \\le 1$\n- Bemessung: $A_{erf} = N_{Ed}/\\sigma_{R,d}$; Tragfähigkeit: $N_{R,d} = A\\,\\sigma_{R,d}$\n- Rundstab: $A = \\pi d^2/4$, Durchmesser immer **auf**runden"
+   },
+   "beispiel": {
+    "titel": "Zugstab aus S235",
+    "text": "Ein Flachstahl $30 \\times 30\\,\\text{mm}$ wird mit $N_{Ed} = 54\\,\\text{kN}$ gezogen ($\\sigma_{R,d} = 235\\,\\text{N/mm}^2$). Wie groß sind $\\sigma$ und $\\eta$? Welche Fläche bräuchte man für $120\\,\\text{kN}$?",
+    "schritte": [
+     "$A = 30\\cdot 30 = 900\\,\\text{mm}^2$; $\\sigma = 54\\,000/900 = 60\\,\\text{N/mm}^2$",
+     "$\\eta = 60/235 = 0{,}255$ – ein Viertel ausgenutzt",
+     "$A_{erf} = 120\\,000/235 = 510{,}6\\,\\text{mm}^2$"
+    ],
+    "ergebnis": "$\\sigma = 60\\,\\text{N/mm}^2$, $\\eta = 0{,}26$; für $120\\,\\text{kN}$: $A_{erf} = 511\\,\\text{mm}^2$"
+   },
+   "fehler": [
+    {
+     "falsch": "Bei Druck rechnet man mit dem Betrag der Normalkraft.",
+     "richtig": "N wird vorzeichenbehaftet eingesetzt – Druck gibt negative Spannungen (Skript S. 96)."
+    },
+    {
+     "falsch": "kN durch mm² ergibt N/mm².",
+     "richtig": "$1\\,\\text{kN} = 1000\\,\\text{N}$. Entweder N und mm² oder kN und cm² verwenden ($1\\,\\text{kN/cm}^2 = 10\\,\\text{N/mm}^2$)."
+    }
+   ],
+   "aufgaben": [
+    "T8.1a",
+    "T8.1c",
+    "T8.1b",
+    "VS-8.1.1",
+    "UE-6.1-B4"
+   ]
+  },
+  {
+   "id": "L8.2",
+   "titel": "Dehnung, Hooke und Temperatur",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "8.1.3–8.1.7",
+    "seite": "98–103"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A9",
+     "seite": "1–2",
+     "inhalt": "Dehnung, Hooke'sches Gesetz, Temperaturdehnung $\\varepsilon_T = \\alpha_T\\,\\Delta T_s$"
+    }
+   ],
+   "kernidee": {
+    "text": "Die **Dehnung** ist die bezogene Längenänderung (8.1.3): $\\varepsilon = du/dx = u'$, bei konstanter Dehnung $\\varepsilon = \\Delta l/l_0$ – dimensionslos, oft in % oder ‰. Betrachtet werden nur kleine Dehnungen.\n\n**Hooke** (8.1.4): $\\sigma = E\\cdot\\varepsilon$. Stahl $E = 210\\,000\\,\\text{N/mm}^2$, Aluminium $70\\,000$, Beton $27\\,000$–$45\\,000$ (Tab. 8-1). Gleiches E heißt gleiche Verformung – S235 und S355 dehnen sich bei gleicher Spannung gleich.\n\n**Temperatur** (8.1.5): $\\varepsilon_T = \\alpha_T\\cdot\\Delta T_s$ mit $\\Delta T_s = T_S - T_{Einbau}$; Stahl $\\alpha_T = 1{,}2\\cdot 10^{-5}\\,\\text{K}^{-1}$.\n\nBeides überlagert (8.1.6): $\\varepsilon = N/(EA) + \\alpha_T\\,\\Delta T_s$, und bei konstanten Werten\n$$\\Delta l = \\left(\\frac{N}{EA} + \\alpha_T\\,\\Delta T_s\\right) l_0.$$\n**Statisch bestimmte** Systeme verformen sich zwangsfrei: Temperatur erzeugt dort nur Verformung, keine Kraft (8.1.7).",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 240,
+     "titel": "Zugstab",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        184
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        70,
+        130
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "4,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        400,
+        130
+       ],
+       "winkel": 0,
+       "laenge": 50,
+       "modus": "weg",
+       "label": "N",
+       "lpos": [
+        425,
+        114
+       ],
+       "lanker": "middle"
+      },
+      {
+       "t": "text",
+       "bei": [
+        235,
+        112
+       ],
+       "text": "ΔT_s"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Größe | Formel |\n|---|---|\n| Dehnung | $\\varepsilon = \\Delta l/l_0$ |\n| Hooke | $\\sigma = E\\,\\varepsilon$ |\n| aus Kraft | $\\Delta l_N = N\\,l_0/(EA)$ |\n| aus Temperatur | $\\Delta l_T = \\alpha_T\\,\\Delta T_s\\,l_0$ |\n\nDehnsteifigkeit $EA$ in kN. Statisch bestimmt: Temperatur → keine Kraft."
+   },
+   "beispiel": {
+    "titel": "Aluminiumstab mit Kraft und Wärme",
+    "text": "Aluminiumstab ($E = 70\\,000\\,\\text{N/mm}^2$, $\\alpha_T = 2{,}3\\cdot 10^{-5}\\,\\text{K}^{-1}$), $l_0 = 3{,}0\\,\\text{m}$, $A = 200\\,\\text{mm}^2$, $N = 14\\,\\text{kN}$; zusätzlich $\\Delta T_s = 30\\,\\text{K}$. Gesucht: $\\sigma$, $\\varepsilon$, $\\Delta l$.",
+    "schritte": [
+     "$\\sigma = 14\\,000/200 = 70\\,\\text{N/mm}^2$; $\\varepsilon_N = 70/70\\,000 = 1{,}0\\,\\text{‰}$",
+     "$\\Delta l_N = 0{,}001\\cdot 3000 = 3{,}0\\,\\text{mm}$",
+     "$\\Delta l_T = 2{,}3\\cdot 10^{-5}\\cdot 30\\cdot 3000 = 2{,}07\\,\\text{mm}$",
+     "$\\Delta l = 5{,}07\\,\\text{mm}$"
+    ],
+    "ergebnis": "$\\sigma = 70\\,\\text{N/mm}^2$, $\\Delta l = 3{,}0 + 2{,}07 = 5{,}07\\,\\text{mm}$"
+   },
+   "fehler": [
+    {
+     "falsch": "Ein höherfester Stahl (S355) dehnt sich unter gleicher Spannung weniger.",
+     "richtig": "Die Dehnung hängt von E ab – beide Stähle haben $E = 210\\,000\\,\\text{N/mm}^2$ (Skript S. 106)."
+    },
+    {
+     "falsch": "Erwärmung erzeugt in jedem Stab eine Druckkraft.",
+     "richtig": "Nur wenn die Verformung behindert ist (statisch unbestimmt). Ein statisch bestimmt gelagerter Stab wird einfach länger."
+    }
+   ],
+   "aufgaben": [
+    "T8.2a",
+    "T8.2b",
+    "T8.2c",
+    "UE-6.1-B1",
+    "UE-6.1-B2"
+   ]
+  },
+  {
+   "id": "L8.3",
+   "titel": "Zwang und Differentialgleichung des Dehnstabs",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "8.1.7, 8.2",
+    "seite": "103–107"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A9",
+     "seite": "2",
+     "inhalt": "Temperatur: unbehinderte und behinderte Dehnung"
+    }
+   ],
+   "kernidee": {
+    "text": "**Statisch unbestimmt** gelagerte Stäbe (z. B. zwischen zwei Festpunkten) können sich nicht frei verformen. Dann ist die kinematische Dehnung null (8.1.7):\n$$0 = \\frac{N}{EA} + \\alpha_T\\,\\Delta T_s \\quad\\Rightarrow\\quad N = -EA\\,\\alpha_T\\,\\Delta T_s, \\qquad \\sigma = -E\\,\\alpha_T\\,\\Delta T_s.$$\nErwärmung erzeugt **Druck** (Gefahr des Knickens), Abkühlung **Zug** – unabhängig von Länge und Fläche.\n\n**Differentialgleichung des Dehnstabs** (8.2): Gleichgewicht $N' + n = 0$, Kinematik $\\varepsilon = u'$, Material $N = EA\\,u'$ ergeben\n$$EA\\,u'' + n = 0.$$\nZweimal integrieren: $EA\\,u' = N = -\\int n\\,dx + C_1$, $EA\\,u = \\iint -n + C_1 x + C_2$. Die Konstanten folgen aus Randbedingungen (z. B. $u = 0$ an einem festen Ende, $N = F$ an einem belasteten freien Ende). Beispiel Kragarm mit F am Ende: $u(x) = F x/(EA)$.",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 240,
+     "titel": "Beidseitig festgehaltener Stab",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        184
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        70,
+        130
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        400,
+        130
+       ],
+       "richtung": 0,
+       "laenge": 56
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "4,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        235,
+        112
+       ],
+       "text": "ΔT_s"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "- Zwang (beidseitig fest): $N = -EA\\,\\alpha_T\\,\\Delta T_s$, $\\sigma = -E\\,\\alpha_T\\,\\Delta T_s$\n- DGL: $EA\\,u'' = -n$; RB: geometrisch $u$, statisch $N = EA\\,u'$\n- Statisch bestimmt: Temperatur → $\\Delta l$, keine Kraft; statisch unbestimmt: Temperatur → Kraft, kein $\\Delta l$"
+   },
+   "beispiel": {
+    "titel": "Stahlstab zwischen zwei Wänden",
+    "text": "Ein Stahlstab ($A = 400\\,\\text{mm}^2$, $E = 210\\,000\\,\\text{N/mm}^2$, $\\alpha_T = 1{,}2\\cdot 10^{-5}\\,\\text{K}^{-1}$) ist zwischen zwei unverschieblichen Wänden eingebaut und erwärmt sich um $25\\,\\text{K}$. Gesucht: N und σ.",
+    "schritte": [
+     "$\\sigma = -210\\,000\\cdot 1{,}2\\cdot 10^{-5}\\cdot 25 = -63\\,\\text{N/mm}^2$",
+     "$N = \\sigma\\cdot A = -63\\cdot 400 = -25\\,200\\,\\text{N} = -25{,}2\\,\\text{kN}$ (Druck)"
+    ],
+    "ergebnis": "$N = -25{,}2\\,\\text{kN}$, $\\sigma = -63\\,\\text{N/mm}^2$ – bei Abkühlung um 25 K wäre es Zug."
+   },
+   "fehler": [
+    {
+     "falsch": "Je länger der eingespannte Stab, desto größer die Zwangskraft.",
+     "richtig": "$N = -EA\\,\\alpha_T\\,\\Delta T_s$ enthält die Länge nicht – nur Material, Fläche und Temperatur."
+    },
+    {
+     "falsch": "Beim Kragarm-Dehnstab lautet die zweite Randbedingung $u(l) = 0$.",
+     "richtig": "Am freien, belasteten Ende ist die **Kraft** bekannt: $N(l) = F$. Fest ist nur $u(0) = 0$."
+    }
+   ],
+   "aufgaben": [
+    "T8.3a",
+    "T8.3b",
+    "T8.3d",
+    "UE-6.1-B3",
+    "T8.3c"
+   ]
+  },
+  {
+   "id": "L8.4",
+   "titel": "Querschnittswerte",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "8.3, Tab. 8-2",
+    "seite": "108–115"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "2",
+     "inhalt": "Querschnittstabelle: A, I, W für Rechteck, I-Form, Dreieck, Kreis, Kreisring"
+    }
+   ],
+   "kernidee": {
+    "text": "Querschnittswerte sind **materialunabhängig** und hängen nur von Form und Größe ab. Sie beziehen sich auf die Schwerachsen (8.3):\n- Fläche (0. Ordnung): $A = \\int dA$ [cm²]\n- statische Momente (1. Ordnung): $S_y = \\int z\\,dA$, $S_z = \\int y\\,dA$ [cm³] – um die Schwerachse null\n- Flächenmomente 2. Ordnung: $I_y = \\int z^2 dA$, $I_z = \\int y^2 dA$ [cm⁴]; Deviationsmoment $I_{yz}$ ist bei Symmetrie null\n- Trägheitsradius $i = \\sqrt{I/A}$ [cm]\n- Widerstandsmoment $W = I/z_{Rand}$ [cm³]\n\nRechteck: $I_y = b\\,h^3/12$, $I_z = h\\,b^3/12$, $W_y = b\\,h^2/6$. Weil $h$ in der **dritten** Potenz steht, ist ein hochkant stehender Balken viel biegesteifer als ein flach liegender.",
+    "skizze": {
+     "breite": 380,
+     "hoehe": 310,
+     "titel": "Rechteck b/h = 12/20 cm",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 110,
+       "y": 60,
+       "b": 114,
+       "h": 190
+      },
+      {
+       "t": "linie",
+       "von": [
+        90,
+        155
+       ],
+       "nach": [
+        244,
+        155
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        167,
+        44
+       ],
+       "nach": [
+        167,
+        266
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        92,
+        155
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        70,
+        143
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        167,
+        264
+       ],
+       "winkel": 90,
+       "laenge": 26,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        179,
+        294
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        167,
+        155
+       ],
+       "label": "S",
+       "lpos": [
+        10,
+        -10
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        110,
+        38
+       ],
+       "nach": [
+        224,
+        38
+       ],
+       "abstand": 0,
+       "text": "12",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        18,
+        60
+       ],
+       "nach": [
+        18,
+        250
+       ],
+       "abstand": 0,
+       "text": "20",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        228,
+        34
+       ],
+       "text": "[cm]",
+       "anker": "start",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| Querschnitt | $A$ | $I_y$ | $W_y$ |\n|---|---|---|---|\n| Rechteck $b/h$ | $b h$ | $b h^3/12$ | $b h^2/6$ |\n| Kreis $r$ | $\\pi r^2$ | $\\pi r^4/4$ | $\\pi r^3/4$ |\n| Kreisring $D/d$ | $\\pi(D^2 - d^2)/4$ | $\\pi(D^4 - d^4)/64$ | $\\pi(D^4 - d^4)/(32D)$ |\n| I-Form | $BH - bh$ | $(BH^3 - bh^3)/12$ | $2I_y/H$ |"
+   },
+   "beispiel": {
+    "titel": "Hochkant oder flach?",
+    "text": "Ein Brett $b/h = 12/20\\,\\text{cm}$ – wie groß sind $I_y$ hochkant ($h = 20$) und flach liegend ($h = 12$)?",
+    "schritte": [
+     "hochkant: $I_y = 12\\cdot 20^3/12 = 8000\\,\\text{cm}^4$, $W_y = 12\\cdot 20^2/6 = 800\\,\\text{cm}^3$",
+     "flach: $I = 20\\cdot 12^3/12 = 2880\\,\\text{cm}^4$, $W = 480\\,\\text{cm}^3$",
+     "Verhältnis der Steifigkeit: $8000/2880 = 2{,}8$ = $(20/12)^2$"
+    ],
+    "ergebnis": "Hochkant ist der Balken 2,8-mal so steif und 1,7-mal so tragfähig."
+   },
+   "fehler": [
+    {
+     "falsch": "$I_y = b^3 h/12$",
+     "richtig": "Für Biegung um die y-Achse steht der Abstand **in z-Richtung** quadratisch im Integral – also $h^3$: $I_y = b\\,h^3/12$."
+    },
+    {
+     "falsch": "Das Widerstandsmoment hat die Einheit cm⁴.",
+     "richtig": "$W = I/z$ hat die Einheit cm³ (Länge hoch drei)."
+    }
+   ],
+   "aufgaben": [
+    "T8.4a",
+    "T8.4b",
+    "T8.4c",
+    "G14@1",
+    "T8.4d"
+   ]
+  },
+  {
+   "id": "L8.5",
+   "titel": "Biegespannung, Nachweis und Bemessung",
+   "dauer": 14,
+   "skript": {
+    "abschnitt": "8.4–8.6",
+    "seite": "111–119"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "Biegespannung $\\sigma = M_y/I_y\\cdot z$, Spannungsnachweis, Dimensionierung"
+    },
+    {
+     "anhang": "BT",
+     "seite": "8.161–8.167",
+     "inhalt": "Profiltabellen IPE und HEB: I_y, W_el,y"
+    }
+   ],
+   "kernidee": {
+    "text": "Annahmen der technischen Biegelehre (**Bernoulli**): kleine Verformungen, schlanke Balken, Hooke, **ebenbleibende Querschnitte**, die senkrecht zur Schwerachse bleiben (Normalenhypothese; Schwamm-Versuch S. 112).\n\nBei positivem Moment wird die Oberseite gestaucht, die Unterseite gedehnt; in der Schwerachse ist $\\sigma = 0$. Die Spannung ist **linear** über die Höhe (8.4):\n$$\\sigma(z) = \\frac{M_y}{I_y}\\,z, \\qquad \\sigma_R = \\frac{M_y}{W_y},\\quad W_y = \\frac{I_y}{z_{Rand}}.$$\n\nNachweis und Bemessung (8.5):\n- $\\sigma_{x,Ed} = M_{y,Ed}/\\text{vorh}\\,W_y \\le \\sigma_{R,d}$, Auslastung $\\eta = \\sigma_{x,Ed}/\\sigma_{R,d}$\n- Vorbemessung: $\\text{erf}\\,W_y \\ge M_{y,Ed}/\\sigma_{R,d}$ → Profil aus der Tabelle\n- Beanspruchbarkeit: $M_{R,d} = \\text{vorh}\\,W\\cdot\\sigma_{R,d}$ → daraus z. B. die größte Last\n\n**Rückrechnung** (8.6, Bsp. 4): Die dreieckförmigen Spannungen ergeben je eine Druck- und eine Zugkraft $D = Z = \\tfrac12\\,\\sigma_R\\,b\\,h/2$ im Abstand $2e = \\tfrac23 h$ – ihr Kräftepaar ist das Moment.",
+    "skizze": {
+     "breite": 480,
+     "hoehe": 310,
+     "titel": "Biegespannungen am Rechteck (M positiv)",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 110,
+       "y": 60,
+       "b": 95,
+       "h": 190
+      },
+      {
+       "t": "linie",
+       "von": [
+        90,
+        155
+       ],
+       "nach": [
+        225,
+        155
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        157.5,
+        44
+       ],
+       "nach": [
+        157.5,
+        266
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        92,
+        155
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        70,
+        143
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        157.5,
+        264
+       ],
+       "winkel": 90,
+       "laenge": 26,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        169.5,
+        294
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        157.5,
+        155
+       ],
+       "label": "S",
+       "lpos": [
+        10,
+        -10
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        110,
+        38
+       ],
+       "nach": [
+        205,
+        38
+       ],
+       "abstand": 0,
+       "text": "10",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        18,
+        60
+       ],
+       "nach": [
+        18,
+        250
+       ],
+       "abstand": 0,
+       "text": "20",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        209,
+        34
+       ],
+       "text": "[cm]",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "linie",
+       "von": [
+        295,
+        50
+       ],
+       "nach": [
+        295,
+        260
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         295,
+         60
+        ],
+        [
+         235,
+         60
+        ],
+        [
+         295,
+         155
+        ]
+       ],
+       "klasse": "verlauf-neg"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         295,
+         155
+        ],
+        [
+         355,
+         250
+        ],
+        [
+         295,
+         250
+        ]
+       ],
+       "klasse": "verlauf-pos"
+      },
+      {
+       "t": "linie",
+       "von": [
+        100,
+        155
+       ],
+       "nach": [
+        365,
+        155
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "text",
+       "bei": [
+        369,
+        159
+       ],
+       "text": "Nulllinie",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "pfad",
+       "punkte": [
+        [
+         235,
+         60
+        ],
+        [
+         355,
+         250
+        ]
+       ],
+       "stil": "verlauf-linie"
+      },
+      {
+       "t": "linie",
+       "von": [
+        295,
+        60
+       ],
+       "nach": [
+        235,
+        60
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "linie",
+       "von": [
+        295,
+        250
+       ],
+       "nach": [
+        355,
+        250
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "text",
+       "bei": [
+        227,
+        54
+       ],
+       "text": "−0,6",
+       "anker": "end",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        363,
+        264
+       ],
+       "text": "0,6",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        295,
+        30
+       ],
+       "text": "σ_x [kN/cm²]",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "- $\\sigma(z) = M\\,z/I$, Randspannung $\\sigma_R = M/W$ (oben negativ bei positivem M)\n- Nachweis $M_{Ed}/W \\le \\sigma_{R,d}$; $\\text{erf}\\,W = M_{Ed}/\\sigma_{R,d}$; $M_{R,d} = W\\,\\sigma_{R,d}$\n- Einheiten: M in kNcm, W in cm³ → σ in kN/cm²\n- Kräftepaar Rechteck: $Z = D = \\sigma_R\\,b\\,h/4$, Hebelarm $\\tfrac23 h$"
+   },
+   "beispiel": {
+    "titel": "HEB 200 unter Gleichlast",
+    "text": "Einfeldträger $l = 4{,}0\\,\\text{m}$, $q_d = 40\\,\\text{kN/m}$, HEB 200 ($W_y = 570\\,\\text{cm}^3$), S235 ($\\sigma_{R,d} = 235\\,\\text{N/mm}^2$). Nachweis?",
+    "schritte": [
+     "$\\max M = 40\\cdot 4^2/8 = 80\\,\\text{kNm} = 8000\\,\\text{kNcm}$",
+     "$\\sigma_{x,Ed} = 8000/570 = 14{,}04\\,\\text{kN/cm}^2 = 140{,}4\\,\\text{N/mm}^2$",
+     "$\\eta = 140{,}4/235 = 0{,}60 \\le 1$ ✓"
+    ],
+    "ergebnis": "$\\sigma = 140{,}4\\,\\text{N/mm}^2$, $\\eta = 0{,}60$"
+   },
+   "fehler": [
+    {
+     "falsch": "Im Skript Beispiel 3 (S. 118) ist $q_d = 32{,}2\\,\\text{kN/m}$.",
+     "richtig": "Nachgerechnet: $q_d = 8\\cdot 60{,}06/3{,}8^2 = 33{,}3\\,\\text{kN/m}$. Das Skript hat sich verrechnet (bzw. 60,0 statt 60,06 und dann falsch geteilt)."
+    },
+    {
+     "falsch": "Beispiel 2 (S. 117) gibt $q_d = 2{,}0\\,\\text{kN/m}^2$ – also eine Flächenlast.",
+     "richtig": "Gerechnet wird mit einer Linienlast $2{,}0\\,\\text{kN/m}$; die Einheit kN/m² ist ein Druckfehler."
+    },
+    {
+     "falsch": "Die größte Spannung liegt in der Schwerachse.",
+     "richtig": "In der Schwerachse ist die Biegespannung null; am größten ist sie an den Rändern."
+    }
+   ],
+   "aufgaben": [
+    "T8.5d",
+    "T8.5a",
+    "T8.5b",
+    "UE-6.2.1",
+    "UE-6.2.3"
+   ]
+  },
+  {
+   "id": "L8.6",
+   "titel": "Steiner und zusammengesetzte Querschnitte",
+   "dauer": 14,
+   "skript": {
+    "abschnitt": "8.7",
+    "seite": "120–131"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "2–3",
+     "inhalt": "Satz von Steiner; tabellarische Berechnung von I_y auch ohne vorherige Schwerpunktberechnung"
+    }
+   ],
+   "kernidee": {
+    "text": "Bei zusammengesetzten Querschnitten gilt **nicht** $I = I_1 + I_2$, denn der Gesamtschwerpunkt liegt woanders als die Teilschwerpunkte (8.7). **Satz von Steiner**:\n$$I_y = \\sum I_{y0,i} + \\sum A_i\\,z_{Si}^2$$\nmit dem Eigenträgheitsmoment $I_{y0,i}$ jedes Teils und dem stets positiven **Steiner-Anteil** $A_i z_{Si}^2$ ($z_{Si}$ = Abstand zum Gesamtschwerpunkt).\n\nOhne vorherige Schwerpunktberechnung (S. 127) wählt man ein bequemes Bezugssystem $\\bar z$ (z. B. Oberkante) und korrigiert:\n$$I_y = \\sum I_{y0,i} + \\sum A_i\\,\\bar z_i^2 - \\frac{\\left(\\sum A_i\\,\\bar z_i\\right)^2}{\\sum A_i}.$$\n\nWertung (S. 124): Weit außen liegende Teile (Flansche, Laschen) bringen fast alles – ihre Eigenträgheit kann man vernachlässigen. Hohe Querschnitte sind für Biegung günstig.",
+    "skizze": {
+     "breite": 380,
+     "hoehe": 269,
+     "titel": "T-Querschnitt aus zwei Rechtecken",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 110,
+       "y": 60,
+       "b": 170,
+       "h": 21.25
+      },
+      {
+       "t": "rechteck",
+       "x": 184.375,
+       "y": 81.25,
+       "b": 21.25,
+       "h": 127.5
+      },
+      {
+       "t": "linie",
+       "von": [
+        90,
+        102.5
+       ],
+       "nach": [
+        300,
+        102.5
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        195,
+        44
+       ],
+       "nach": [
+        195,
+        224.75
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        92,
+        102.5
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        70,
+        90.5
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        195,
+        222.75
+       ],
+       "winkel": 90,
+       "laenge": 26,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        207,
+        252.75
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        195,
+        102.5
+       ],
+       "label": "S",
+       "lpos": [
+        10,
+        -10
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        110,
+        38
+       ],
+       "nach": [
+        184.375,
+        38
+       ],
+       "abstand": 0,
+       "text": "10,5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        184.375,
+        38
+       ],
+       "nach": [
+        205.625,
+        38
+       ],
+       "abstand": 0,
+       "text": "3",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        205.625,
+        38
+       ],
+       "nach": [
+        280,
+        38
+       ],
+       "abstand": 0,
+       "text": "10,5",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        18,
+        60
+       ],
+       "nach": [
+        18,
+        81.25
+       ],
+       "abstand": 0,
+       "text": "3",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        18,
+        81.25
+       ],
+       "nach": [
+        18,
+        208.75
+       ],
+       "abstand": 0,
+       "text": "18",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        284,
+        34
+       ],
+       "text": "[cm]",
+       "anker": "start",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "Tabelle je Teilfläche: $I_{y0,i}$ | $A_i$ | $z_{Si}$ | $A_i z_{Si}^2$ → Summen.\n- $z_S = \\sum A_i \\bar z_i / \\sum A_i$\n- $W$ für den **weiter entfernten** (gefährdeten) Rand: $W_{min} = I_y/\\max(z_o, z_u)$\n- Löcher als negative Flächen mit negativem $I_{y0}$"
+   },
+   "beispiel": {
+    "titel": "T-Querschnitt",
+    "text": "Gurt $24 \\times 3\\,\\text{cm}$ oben, Steg $3 \\times 18\\,\\text{cm}$. Gesucht: $z_S$, $I_y$, $W_u$.",
+    "schritte": [
+     "$A_1 = 72$ bei $\\bar z = 1{,}5$; $A_2 = 54$ bei $\\bar z = 12\\,\\text{cm}$ → $z_S = (108 + 648)/126 = 6{,}0\\,\\text{cm}$",
+     "$I_y = 24\\cdot 3^3/12 + 72\\cdot 4{,}5^2 + 3\\cdot 18^3/12 + 54\\cdot 6^2 = 54 + 1458 + 1458 + 1944 = 4914\\,\\text{cm}^4$",
+     "$z_u = 21 - 6 = 15\\,\\text{cm}$ → $W_u = 327{,}6\\,\\text{cm}^3$ (oben $W_o = 819\\,\\text{cm}^3$)"
+    ],
+    "ergebnis": "$z_S = 6{,}0\\,\\text{cm}$, $I_y = 4914\\,\\text{cm}^4$, $W_u = 327{,}6\\,\\text{cm}^3$"
+   },
+   "fehler": [
+    {
+     "falsch": "$I_y$ eines zusammengesetzten Querschnitts ist die Summe der Einzelwerte $I_{y0}$.",
+     "richtig": "Es fehlen die Steiner-Anteile $A_i z_{Si}^2$ – bei Flanschen sind sie der weitaus größte Teil."
+    },
+    {
+     "falsch": "Im Skript S. 129 hat $I_y$ die Einheit cm³.",
+     "richtig": "Druckfehler – Flächenmomente 2. Ordnung haben die Einheit cm⁴."
+    }
+   ],
+   "aufgaben": [
+    "T8.6a",
+    "T8.6b",
+    "VS-8.7.5",
+    "VS-8.7.6.1",
+    "UE-6.2.5.2"
+   ]
+  },
+  {
+   "id": "L8.7",
+   "titel": "Normalkraft und Biegung",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "8.8",
+    "seite": "132–134"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "Allgemeine Formel $\\sigma(x, z) = N/A + M_y/I_y\\cdot z$"
+    }
+   ],
+   "kernidee": {
+    "text": "Wirken Normalkraft und Biegemoment zusammen, werden die Spannungen **überlagert** (8.8):\n$$\\sigma(x, z) = \\frac{N}{A} + \\frac{M_y}{I_y}\\,z \\qquad (\\text{N und M vorzeichengerecht}).$$\nBei doppeltsymmetrischen Querschnitten: $\\sigma_{o/u} = N/A \\mp M/W_y$, in der Schwerachse $\\sigma = N/A$.\n\nDie **Spannungsnulllinie** liegt dort, wo $\\sigma = 0$ ist: $z_0 = -\\dfrac{N}{A}\\,\\dfrac{I_y}{M_y}$. Ohne Normalkraft ist das die Schwerachse; eine Druckkraft verschiebt sie zur gezogenen Seite. Ist $|N/A| \\ge M/W$, hat der ganze Querschnitt dasselbe Vorzeichen.\n\nProbiere es aus: Ändere N und M und beobachte die Nulllinie.",
+    "viz": {
+     "id": "spannung",
+     "optionen": {
+      "modus": "nm"
+     }
+    }
+   },
+   "merke": {
+    "text": "- $\\sigma_o = N/A - M/W$, $\\sigma_u = N/A + M/W$ (positives M zieht unten)\n- Nulllinie $z_0 = -\\sigma_N\\,I_y/M_y$ (von der Schwerachse)\n- Typisch: Stütze unter Druck + Moment aus Wind oder Anprall"
+   },
+   "beispiel": {
+    "titel": "Stütze unter Druck und Moment",
+    "text": "Rechteck $b/h = 20/30\\,\\text{cm}$, $N = -150\\,\\text{kN}$, $M_y = 15\\,\\text{kNm}$. Gesucht: Randspannungen und Nulllinie.",
+    "skizze": {
+     "breite": 480,
+     "hoehe": 310,
+     "titel": "Spannungsverlauf",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 110,
+       "y": 60,
+       "b": 126.66666666666666,
+       "h": 190
+      },
+      {
+       "t": "linie",
+       "von": [
+        90,
+        155
+       ],
+       "nach": [
+        256.66666666666663,
+        155
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        173.33333333333331,
+        44
+       ],
+       "nach": [
+        173.33333333333331,
+        266
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        92,
+        155
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        70,
+        143
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        173.33333333333331,
+        264
+       ],
+       "winkel": 90,
+       "laenge": 26,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        185.33333333333331,
+        294
+       ]
+      },
+      {
+       "t": "punkt",
+       "bei": [
+        173.33333333333331,
+        155
+       ],
+       "label": "S",
+       "lpos": [
+        10,
+        -10
+       ]
+      },
+      {
+       "t": "mass",
+       "von": [
+        110,
+        38
+       ],
+       "nach": [
+        236.66666666666666,
+        38
+       ],
+       "abstand": 0,
+       "text": "20",
+       "hilfslinien": false
+      },
+      {
+       "t": "mass",
+       "von": [
+        18,
+        60
+       ],
+       "nach": [
+        18,
+        250
+       ],
+       "abstand": 0,
+       "text": "30",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        240.66666666666666,
+        34
+       ],
+       "text": "[cm]",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "linie",
+       "von": [
+        326.66666666666663,
+        50
+       ],
+       "nach": [
+        326.66666666666663,
+        260
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         326.66666666666663,
+         60
+        ],
+        [
+         266.66666666666663,
+         60
+        ],
+        [
+         326.66666666666663,
+         202.5
+        ]
+       ],
+       "klasse": "verlauf-neg"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         326.66666666666663,
+         202.5
+        ],
+        [
+         346.66666666666663,
+         250
+        ],
+        [
+         326.66666666666663,
+         250
+        ]
+       ],
+       "klasse": "verlauf-pos"
+      },
+      {
+       "t": "linie",
+       "von": [
+        100,
+        202.5
+       ],
+       "nach": [
+        396.66666666666663,
+        202.5
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "text",
+       "bei": [
+        400.66666666666663,
+        206.5
+       ],
+       "text": "Nulllinie",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "pfad",
+       "punkte": [
+        [
+         266.66666666666663,
+         60
+        ],
+        [
+         346.66666666666663,
+         250
+        ]
+       ],
+       "stil": "verlauf-linie"
+      },
+      {
+       "t": "linie",
+       "von": [
+        326.66666666666663,
+        60
+       ],
+       "nach": [
+        266.66666666666663,
+        60
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "linie",
+       "von": [
+        326.66666666666663,
+        250
+       ],
+       "nach": [
+        346.66666666666663,
+        250
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "text",
+       "bei": [
+        258.66666666666663,
+        54
+       ],
+       "text": "−0,75",
+       "anker": "end",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        354.66666666666663,
+        264
+       ],
+       "text": "0,25",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        326.66666666666663,
+        30
+       ],
+       "text": "σ_x [kN/cm²]",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "$A = 600\\,\\text{cm}^2$, $W = 20\\cdot 30^2/6 = 3000\\,\\text{cm}^3$, $I = 45\\,000\\,\\text{cm}^4$",
+     "$\\sigma_N = -150/600 = -0{,}25$; $\\sigma_M = 1500/3000 = 0{,}50\\,\\text{kN/cm}^2$",
+     "$\\sigma_o = -0{,}75$, $\\sigma_u = +0{,}25\\,\\text{kN/cm}^2$",
+     "$z_0 = 0{,}25\\cdot 45\\,000/1500 = 7{,}5\\,\\text{cm}$ unter der Schwerachse"
+    ],
+    "ergebnis": "$\\sigma_o = -0{,}75$, $\\sigma_u = +0{,}25\\,\\text{kN/cm}^2$, Nulllinie 7,5 cm unter S"
+   },
+   "fehler": [
+    {
+     "falsch": "Die Nulllinie liegt immer in der Schwerachse.",
+     "richtig": "Nur bei reiner Biegung. Eine Normalkraft verschiebt sie (Druck → zur Zugseite hin)."
+    },
+    {
+     "falsch": "Man addiert die Beträge $|N|/A + M/W$ für beide Ränder.",
+     "richtig": "Vorzeichengerecht überlagern: an einem Rand addieren sich die Anteile, am anderen subtrahieren sie sich."
+    }
+   ],
+   "aufgaben": [
+    "T8.7a",
+    "T8.7c",
+    "T8.7b",
+    "VS-8.8.1.1",
+    "UE-6.3.1.1"
+   ]
+  },
+  {
+   "id": "L8.8",
+   "titel": "Doppelbiegung",
+   "dauer": 11,
+   "skript": {
+    "abschnitt": "8.9",
+    "seite": "135–139"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "A10",
+     "seite": "1",
+     "inhalt": "$\\sigma = N/A + M_y/I_y\\cdot z - M_z/I_z\\cdot y$"
+    }
+   ],
+   "kernidee": {
+    "text": "Bei **zweiachsiger (schiefer) Biegung** wirken $M_y$ und $M_z$ gleichzeitig – z. B. bei einer Pfette unter Eigengewicht (lotrecht) und Wind (waagerecht) (8.9). Ursachen: Lasten nicht in Richtung der Hauptachsen, ein geneigt liegender Träger oder gedrehte Hauptachsen unsymmetrischer Profile.\n\nFür Hauptachsen ($I_{yz} = 0$) überlagert man:\n$$\\sigma_x = \\frac{M_y}{I_y}\\,z - \\frac{M_z}{I_z}\\,y \\qquad (\\text{mit } N: + N/A).$$\nBeim Rechteck liegt das Maximum in einer **Ecke**: $\\sigma_{max} = \\dfrac{|M_y|}{W_y} + \\dfrac{|M_z|}{W_z}$.\n\nDie **Nulllinie** geht durch den Schwerpunkt und ist geneigt: $\\tan\\beta = \\dfrac{M_z\\,I_y}{M_y\\,I_z}$. Am weitesten von ihr entfernt liegen die maßgebenden Ecken.",
+    "skizze": {
+     "breite": 520,
+     "hoehe": 320,
+     "titel": "Beispiel: Eckspannungen und Nulllinie",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 150,
+       "y": 60,
+       "b": 133.33333333333334,
+       "h": 200
+      },
+      {
+       "t": "linie",
+       "von": [
+        130,
+        160
+       ],
+       "nach": [
+        303.33333333333337,
+        160
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "linie",
+       "von": [
+        216.66666666666669,
+        44
+       ],
+       "nach": [
+        216.66666666666669,
+        276
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "kraft",
+       "an": [
+        132,
+        160
+       ],
+       "winkel": 180,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "y",
+       "lpos": [
+        110,
+        148
+       ]
+      },
+      {
+       "t": "kraft",
+       "an": [
+        216.66666666666669,
+        274
+       ],
+       "winkel": 90,
+       "laenge": 24,
+       "modus": "weg",
+       "art": "neutral",
+       "label": "z",
+       "lpos": [
+        228.66666666666669,
+        302
+       ]
+      },
+      {
+       "t": "text",
+       "bei": [
+        291.33333333333337,
+        52
+       ],
+       "text": "−0,2",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        142,
+        52
+       ],
+       "text": "−0,59",
+       "anker": "end",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        142,
+        276
+       ],
+       "text": "0,2",
+       "anker": "end",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        291.33333333333337,
+        276
+       ],
+       "text": "0,59",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "linie",
+       "von": [
+        116.66666666666666,
+        235
+       ],
+       "nach": [
+        316.6666666666667,
+        85
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "text",
+       "bei": [
+        271.33333333333337,
+        137
+       ],
+       "text": "Nulllinie",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        216.66666666666669,
+        30
+       ],
+       "text": "Eckspannungen σ_x [kN/cm²]",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "- $\\sigma = M_y z/I_y - M_z y/I_z$ (y nach links im ⊙-System)\n- Rechteck: $|\\sigma_{Ecke}| = |M_y|/W_y + |M_z|/W_z$\n- Nulllinie: $\\tan\\beta = M_z I_y/(M_y I_z)$\n- Beide Lastfälle getrennt rechnen, dann überlagern (Superposition)"
+   },
+   "beispiel": {
+    "titel": "Pfette unter Last und Wind",
+    "text": "Einfeldträger $l = 4\\,\\text{m}$, Rechteck $b/h = 16/24\\,\\text{cm}$, $q_z = 3{,}0\\,\\text{kN/m}$ und $q_y = 1{,}0\\,\\text{kN/m}$. Größte Spannung?",
+    "schritte": [
+     "$M_y = 3\\cdot 16/8 = 6{,}0\\,\\text{kNm}$, $M_z = 1\\cdot 16/8 = 2{,}0\\,\\text{kNm}$",
+     "$W_y = 16\\cdot 24^2/6 = 1536\\,\\text{cm}^3$, $W_z = 24\\cdot 16^2/6 = 1024\\,\\text{cm}^3$",
+     "$\\sigma_{max} = 600/1536 + 200/1024 = 0{,}391 + 0{,}195 = 0{,}586\\,\\text{kN/cm}^2$"
+    ],
+    "ergebnis": "$\\sigma_{max} = 0{,}59\\,\\text{kN/cm}^2$ in zwei gegenüberliegenden Ecken (Zug bzw. Druck)"
+   },
+   "fehler": [
+    {
+     "falsch": "Bei Doppelbiegung rechnet man mit der Resultierenden der beiden Lasten und einem Widerstandsmoment.",
+     "richtig": "Die Biegung um beide Achsen wird getrennt berechnet ($W_y$ und $W_z$ sind verschieden) und erst dann überlagert."
+    },
+    {
+     "falsch": "Die Nulllinie steht senkrecht zur Lastrichtung.",
+     "richtig": "Nur wenn $I_y = I_z$. Allgemein gilt $\\tan\\beta = M_z I_y/(M_y I_z)$ – beim hohen Rechteck dreht sie stärker."
+    }
+   ],
+   "aufgaben": [
+    "T8.8a",
+    "T8.8c",
+    "T8.8b",
+    "UE-6.5",
+    "UE-6.6"
+   ]
+  },
+  {
+   "id": "L8.9",
+   "titel": "Kern und klaffende Fuge",
+   "dauer": 10,
+   "skript": {
+    "abschnitt": "8.9.5, Tab. 8-3",
+    "seite": "140–141"
+   },
+   "kernidee": {
+    "text": "Boden und Mauerwerk können **keine Zugspannungen** aufnehmen (8.9.5). Greift die Resultierende R eines Fundaments ($b \\times d$) mit der Exzentrizität $e$ an, ergibt sich ein linearer Spannungsverlauf – solange keine Zugspannung entsteht. Maßgebend ist der **Kern** des Querschnitts, beim Rechteck $e \\le d/6$ (Tab. 8-3):\n- $e < d/6$ (im Kern): $\\sigma_{1,2} = \\dfrac{R}{b\\,d}\\left(1 \\mp \\dfrac{6e}{d}\\right)$\n- $e = d/6$ (Kernrand): $\\sigma_1 = 0$, $\\sigma_2 = 2R/(bd)$\n- $d/6 < e < d/3$ (außerhalb): **klaffende Fuge**, nur ein Dreieck der Breite $3c$ trägt: $c = d/2 - e$, $\\sigma_2 = \\dfrac{2R}{3\\,c\\,b}$\n- $e = d/3$: Fuge klafft bis zur Schwerachse, $\\sigma_2 = 4R/(bd)$\n\nProbiere es aus: Verschiebe die Last und beobachte, wann die Fuge aufgeht.",
+    "viz": {
+     "id": "spannung",
+     "optionen": {
+      "modus": "fuge"
+     }
+    }
+   },
+   "merke": {
+    "text": "Kernweite Rechteck: $d/6$. Ein Moment $M$ zur Normalkraft $N$ entspricht $e = M/N$.\n| Lage | $\\sigma_1$ | $\\sigma_2$ |\n|---|---|---|\n| $e \\le d/6$ | $\\frac{R}{bd}(1 - \\frac{6e}{d})$ | $\\frac{R}{bd}(1 + \\frac{6e}{d})$ |\n| $d/6 < e \\le d/3$ | 0 (Fuge) | $\\frac{2R}{3cb}$, $c = \\frac d2 - e$ |"
+   },
+   "beispiel": {
+    "titel": "Fundament im Kern und außerhalb",
+    "text": "Fundament $b = 1{,}0\\,\\text{m}$, $d = 2{,}4\\,\\text{m}$, $R = 480\\,\\text{kN}$. Pressungen für $e = 0{,}30\\,\\text{m}$ und $e = 0{,}60\\,\\text{m}$?",
+    "skizze": {
+     "breite": 520,
+     "hoehe": 321,
+     "titel": "e = 0,60 m: klaffende Fuge",
+     "elemente": [
+      {
+       "t": "rechteck",
+       "x": 120,
+       "y": 116,
+       "b": 260,
+       "h": 60
+      },
+      {
+       "t": "kraft",
+       "an": [
+        315,
+        116
+       ],
+       "winkel": 90,
+       "laenge": 54,
+       "modus": "zu",
+       "label": "R",
+       "lpos": [
+        325,
+        76
+       ],
+       "lanker": "start"
+      },
+      {
+       "t": "linie",
+       "von": [
+        250,
+        30
+       ],
+       "nach": [
+        250,
+        266
+       ],
+       "stil": "strichpunkt"
+      },
+      {
+       "t": "mass",
+       "von": [
+        250,
+        42
+       ],
+       "nach": [
+        315,
+        42
+       ],
+       "abstand": 0,
+       "text": "e = 0,6",
+       "hilfslinien": false
+      },
+      {
+       "t": "linie",
+       "von": [
+        206.66666666666669,
+        176
+       ],
+       "nach": [
+        206.66666666666669,
+        182
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "linie",
+       "von": [
+        293.33333333333337,
+        176
+       ],
+       "nach": [
+        293.33333333333337,
+        182
+       ],
+       "stil": "duenn"
+      },
+      {
+       "t": "flaeche",
+       "punkte": [
+        [
+         185,
+         176
+        ],
+        [
+         380,
+         176
+        ],
+        [
+         380,
+         246
+        ]
+       ],
+       "klasse": "verlauf-neg"
+      },
+      {
+       "t": "pfad",
+       "punkte": [
+        [
+         185,
+         176
+        ],
+        [
+         380,
+         246
+        ]
+       ],
+       "stil": "verlauf-linie"
+      },
+      {
+       "t": "text",
+       "bei": [
+        388,
+        246
+       ],
+       "text": "σ₂ = 533,3",
+       "anker": "start",
+       "klasse": "klein"
+      },
+      {
+       "t": "text",
+       "bei": [
+        152.5,
+        194
+       ],
+       "text": "klaffende Fuge",
+       "klasse": "klein"
+      },
+      {
+       "t": "mass",
+       "von": [
+        120,
+        286
+       ],
+       "nach": [
+        380,
+        286
+       ],
+       "abstand": 0,
+       "text": "d = 2,4",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        250,
+        304
+       ],
+       "text": "[m], σ in kN/m²",
+       "klasse": "klein"
+      }
+     ]
+    },
+    "schritte": [
+     "Kernweite $d/6 = 0{,}40\\,\\text{m}$; $R/(bd) = 200\\,\\text{kN/m}^2$",
+     "$e = 0{,}30 < 0{,}40$: $\\sigma_{1,2} = 200\\,(1 \\mp 0{,}75) = 50$ bzw. $350\\,\\text{kN/m}^2$",
+     "$e = 0{,}60 > 0{,}40$: $c = 1{,}2 - 0{,}6 = 0{,}6\\,\\text{m}$, Druckzone $1{,}8\\,\\text{m}$, $\\sigma_2 = 2\\cdot 480/(3\\cdot 0{,}6\\cdot 1{,}0) = 533\\,\\text{kN/m}^2$"
+    ],
+    "ergebnis": "$e = 0{,}30$: 50 / 350 kN/m²; $e = 0{,}60$: klaffende Fuge, $\\sigma_2 = 533\\,\\text{kN/m}^2$"
+   },
+   "fehler": [
+    {
+     "falsch": "Auch bei großer Exzentrizität gilt $\\sigma_{1,2} = R/(bd)(1 \\mp 6e/d)$.",
+     "richtig": "Für $e > d/6$ würde $\\sigma_1$ negativ (Zug). Der Boden nimmt keinen Zug auf – die Fuge klafft und es gilt $\\sigma_2 = 2R/(3cb)$."
+    }
+   ],
+   "aufgaben": [
+    "T8.9c",
+    "T8.9a",
+    "T8.9b",
+    "G17@2",
+    "T8.9d"
+   ]
+  },
+  {
+   "id": "L8.10",
+   "titel": "Biegelinie und Durchbiegung",
+   "dauer": 15,
+   "skript": {
+    "abschnitt": "8.10",
+    "seite": "142–152"
+   },
+   "hilfsmittel": [
+    {
+     "anhang": "BT",
+     "seite": "4.25",
+     "inhalt": "Durchbiegungen: bautechnische Formeln für Einfeldträger und Kragträger (erf I, max f)"
+    }
+   ],
+   "kernidee": {
+    "text": "Der Spannungsnachweis gehört zum **GZT**, die Durchbiegung zum **GZG** (8.10). Mit den Bernoulli-Annahmen folgt aus Krümmung $\\kappa = 1/R$, $\\varepsilon = z/R$ und Hooke $M = EI/R$. Linearisiert ist $\\kappa \\approx -w''$:\n$$w'' = -\\frac{M_y(x)}{EI_y} \\quad (\\text{DGL 2. Ordnung}), \\qquad EI_y\\,w'''' = q(x) \\quad (\\text{DGL 4. Ordnung}).$$\n$EI$ ist die Biegesteifigkeit [kNm²]. Integrieren: $EI w''' = -V$, $EI w'' = -M$, $EI w'$, $EI w$ mit vier Konstanten $C_1$–$C_4$ aus den **Randbedingungen** (Tab. 8-4):\n- gelenkiges Lager: $w = 0$, $M = 0$\n- Einspannung: $w = 0$, $w' = 0$\n- freies Ende: $M = 0$, $V = 0$\n\nWeil die DGL linear ist, gilt **Superposition**: Durchbiegungen einzelner Lastfälle addieren (8.10.4.2). Bekannte Fälle: Einfeldträger $5ql^4/(384EI)$ und $Fl^3/(48EI)$, Kragarm $ql^4/(8EI)$, $Fl^3/(3EI)$, $Ml^2/(2EI)$.\n\n**Bemessung im GZG** (8.10.5): Grenzwert z. B. $l/300$ → $\\text{erf}\\,I$ → Profil wählen; die Bautabelle liefert dafür Beiwerte ($\\text{erf}\\,I = a\\cdot\\max M\\cdot l$).",
+    "skizze": {
+     "breite": 500,
+     "hoehe": 250,
+     "titel": "Kragarm: Biegelinie (überhöht)",
+     "elemente": [
+      {
+       "t": "ks",
+       "bei": [
+        24,
+        194
+       ],
+       "laenge": 30
+      },
+      {
+       "t": "stab",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ]
+      },
+      {
+       "t": "faser",
+       "von": [
+        70,
+        130
+       ],
+       "nach": [
+        400,
+        130
+       ],
+       "abstand": 7
+      },
+      {
+       "t": "kraft",
+       "an": [
+        400,
+        130
+       ],
+       "winkel": 90,
+       "laenge": 46,
+       "modus": "zu",
+       "label": "F",
+       "lan": "start"
+      },
+      {
+       "t": "einspannung",
+       "bei": [
+        70,
+        130
+       ],
+       "richtung": 180,
+       "laenge": 56
+      },
+      {
+       "t": "mass",
+       "von": [
+        70,
+        214
+       ],
+       "nach": [
+        400,
+        214
+       ],
+       "abstand": 0,
+       "text": "3,0",
+       "hilfslinien": false
+      },
+      {
+       "t": "text",
+       "bei": [
+        428,
+        218
+       ],
+       "text": "[m]",
+       "klasse": "klein"
+      },
+      {
+       "t": "pfad",
+       "punkte": [
+        [
+         70,
+         130
+        ],
+        [
+         78.25,
+         130.031609375
+        ],
+        [
+         86.5,
+         130.125375
+        ],
+        [
+         94.75,
+         130.279703125
+        ],
+        [
+         103,
+         130.493
+        ],
+        [
+         111.25,
+         130.763671875
+        ],
+        [
+         119.5,
+         131.090125
+        ],
+        [
+         127.75,
+         131.470765625
+        ],
+        [
+         136,
+         131.904
+        ],
+        [
+         144.25,
+         132.388234375
+        ],
+        [
+         152.5,
+         132.921875
+        ],
+        [
+         160.75,
+         133.503328125
+        ],
+        [
+         169,
+         134.131
+        ],
+        [
+         177.25,
+         134.803296875
+        ],
+        [
+         185.5,
+         135.51862500000001
+        ],
+        [
+         193.75,
+         136.275390625
+        ],
+        [
+         202,
+         137.072
+        ],
+        [
+         210.24999999999997,
+         137.906859375
+        ],
+        [
+         218.50000000000003,
+         138.778375
+        ],
+        [
+         226.75,
+         139.684953125
+        ],
+        [
+         235,
+         140.625
+        ],
+        [
+         243.25,
+         141.596921875
+        ],
+        [
+         251.5,
+         142.599125
+        ],
+        [
+         259.75,
+         143.630015625
+        ],
+        [
+         268,
+         144.688
+        ],
+        [
+         276.25,
+         145.771484375
+        ],
+        [
+         284.5,
+         146.878875
+        ],
+        [
+         292.75,
+         148.00857812499999
+        ],
+        [
+         301,
+         149.159
+        ],
+        [
+         309.25,
+         150.328546875
+        ],
+        [
+         317.5,
+         151.515625
+        ],
+        [
+         325.75,
+         152.718640625
+        ],
+        [
+         334,
+         153.936
+        ],
+        [
+         342.25,
+         155.166109375
+        ],
+        [
+         350.49999999999994,
+         156.407375
+        ],
+        [
+         358.75,
+         157.658203125
+        ],
+        [
+         367.00000000000006,
+         158.917
+        ],
+        [
+         375.25,
+         160.182171875
+        ],
+        [
+         383.5,
+         161.45212500000002
+        ],
+        [
+         391.74999999999994,
+         162.72526562500002
+        ],
+        [
+         400,
+         164
+        ]
+       ],
+       "stil": "hilf"
+      },
+      {
+       "t": "text",
+       "bei": [
+        317.5,
+        167.515625
+       ],
+       "text": "w(x)",
+       "klasse": "klein"
+      }
+     ]
+    }
+   },
+   "merke": {
+    "text": "| System | $w_{max}$ |\n|---|---|\n| Einfeldträger, Gleichlast | $5\\,q\\,l^4/(384\\,EI)$ |\n| Einfeldträger, $F$ mittig | $F\\,l^3/(48\\,EI)$ |\n| Kragarm, Gleichlast | $q\\,l^4/(8\\,EI)$ |\n| Kragarm, $F$ am Ende | $F\\,l^3/(3\\,EI)$ |\n| Kragarm, $M$ am Ende | $M\\,l^2/(2\\,EI)$ |\n\nStahl: $EI\\,[\\text{kNm}^2] = 2{,}1\\cdot I\\,[\\text{cm}^4]$."
+   },
+   "beispiel": {
+    "titel": "Kragarm mit Einzellast (Integration)",
+    "text": "Kragarm (Einspannung bei $x = 0$), Last $F$ am Ende $x = l$, $q = 0$. Löse $EI w'''' = 0$ und berechne $w(l)$ für $F = 10\\,\\text{kN}$, $l = 3\\,\\text{m}$, $EI = 10^4\\,\\text{kNm}^2$.",
+    "schritte": [
+     "$EI w''' = -V = C_1$; $V = F$ überall → $C_1 = -F$",
+     "$EI w'' = -M = -F x + C_2$; $M(l) = 0$ → $C_2 = F\\,l$",
+     "$EI w' = -F x^2/2 + F l x + C_3$; $w'(0) = 0$ → $C_3 = 0$; $EI w = -F x^3/6 + F l x^2/2$ ($C_4 = 0$)",
+     "$w(l) = F l^3/(3EI) = 10\\cdot 27/(3\\cdot 10^4) = 0{,}009\\,\\text{m} = 0{,}9\\,\\text{cm}$"
+    ],
+    "ergebnis": "$w(x) = \\dfrac{F x^2 (3l - x)}{6EI}$, $w(l) = 0{,}9\\,\\text{cm}$"
+   },
+   "fehler": [
+    {
+     "falsch": "Für die Biegelinie gilt $w'' = +M/EI$.",
+     "richtig": "Mit z nach unten und Zug unten positivem M ist $w'' = -M/(EI)$ (Krümmung $\\kappa = -w''$)."
+    },
+    {
+     "falsch": "Am freien Ende eines Kragarms ist w = 0.",
+     "richtig": "Am freien Ende sind M = 0 und V = 0 – die Durchbiegung ist dort am größten."
+    }
+   ],
+   "aufgaben": [
+    "T8.10a",
+    "T8.10b",
+    "VS-8.10.4.1",
+    "VS-8.10.4.2",
+    "VS-8.10.5"
+   ]
+  }
+ ],
+ "aufgaben": [
+  {
+   "kapitel": 8,
+   "id": "T8.1a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Druckspannung",
+   "daten": {
+    "N": -50,
+    "a": 25
+   },
+   "text": "Ein quadratischer Stahlstab ($25 \\times 25\\,\\text{mm}$) erhält die Druckkraft $N = -50\\,\\text{kN}$. Wie groß ist $\\sigma_x$?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "s",
+     "label": "\\sigma_x",
+     "dim": "spannung",
+     "einheit": "N/mm²",
+     "wert": -80,
+     "rechnung": "N*1000/(a*a)",
+     "fehler": [
+      {
+       "wert": 80,
+       "typ": "vorzeichen",
+       "text": "Druck gibt eine **negative** Spannung."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "s*a*a - N*1000"
+   ],
+   "tipps": [
+    "$A = 25\\cdot 25\\,\\text{mm}^2$",
+    "$\\sigma = N/A$ mit N in N",
+    "Vorzeichen von N übernehmen."
+   ],
+   "loesung": {
+    "schritte": [
+     "$A = 625\\,\\text{mm}^2$",
+     "$\\sigma = -50\\,000/625 = -80\\,\\text{N/mm}^2$"
+    ],
+    "ergebnis": "$\\sigma_x = -80\\,\\text{N/mm}^2$ (Druck)"
+   },
+   "skript": {
+    "abschnitt": "8.1.1",
+    "seite": "95–97"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.1b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.1"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Rundstahl bemessen",
+   "daten": {
+    "F": 80,
+    "f": 355
+   },
+   "text": "Ein Zuganker aus Rundstahl S355 ($\\sigma_{R,d} = 355\\,\\text{N/mm}^2$) muss $N_{Ed} = 80\\,\\text{kN}$ übertragen. Berechne $A_{erf}$ und den kleinsten ganzzahligen Durchmesser in mm.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "A",
+     "label": "A_{erf}",
+     "dim": "flaeche",
+     "einheit": "mm²",
+     "wert": 225.35211267605635,
+     "rechnung": "F*1000/f"
+    },
+    {
+     "id": "d",
+     "label": "d",
+     "dim": "laenge",
+     "einheit": "mm",
+     "wert": 17,
+     "rechnung": "17",
+     "tol": {
+      "abs": 0.01
+     },
+     "fehler": [
+      {
+       "wert": 16,
+       "typ": "typisch",
+       "text": "$\\sqrt{4\\cdot 225{,}4/\\pi} = 16{,}9\\,\\text{mm}$ – **auf**runden auf 17 mm."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "3.141592653589793*d*d/4 - A >= 0 ? 0 : 1",
+    "sqrt(4*A/3.141592653589793) - 16.94 < 0.01 ? 0 : 1"
+   ],
+   "tipps": [
+    "$A_{erf} = N_{Ed}/\\sigma_{R,d}$",
+    "$d \\ge \\sqrt{4 A_{erf}/\\pi}$",
+    "Aufrunden auf ganze mm."
+   ],
+   "loesung": {
+    "schritte": [
+     "$A_{erf} = 80\\,000/355 = 225{,}4\\,\\text{mm}^2$",
+     "$d \\ge \\sqrt{4\\cdot 225{,}4/\\pi} = 16{,}94\\,\\text{mm}$ → $d = 17\\,\\text{mm}$"
+    ],
+    "ergebnis": "$A_{erf} = 225{,}4\\,\\text{mm}^2$, $d = 17\\,\\text{mm}$"
+   },
+   "skript": {
+    "abschnitt": "8.1.2",
+    "seite": "97–98"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.1c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K8.1"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Was sagt η?",
+   "text": "Für einen Zugstab ergibt sich die Auslastung $\\eta = 1{,}08$. Was bedeutet das?",
+   "optionen": [
+    {
+     "text": "Die Spannung liegt 8 % über der Spannungstragfähigkeit – der Nachweis ist nicht erfüllt.",
+     "richtig": true
+    },
+    {
+     "text": "Der Stab ist zu 8 % ausgelastet.",
+     "feedback": "η = 0,08 wäre 8 %. Hier ist η > 1."
+    },
+    {
+     "text": "Der Nachweis ist erfüllt, weil η nahe bei 1 liegt.",
+     "feedback": "Erfüllt ist er nur für η ≤ 1."
+    },
+    {
+     "text": "Der Stab knickt.",
+     "feedback": "η vergleicht nur Spannungen; Knicken ist ein eigener Nachweis."
+    }
+   ],
+   "tipps": [
+    "$\\eta = \\sigma_{x,Ed}/\\sigma_{R,d}$"
+   ],
+   "loesung": {
+    "text": "$\\eta > 1$: $\\sigma_{x,Ed}$ übersteigt $\\sigma_{R,d}$ um 8 % – größerer Querschnitt nötig."
+   },
+   "skript": {
+    "abschnitt": "8.1.2",
+    "seite": "97"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.1d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.1"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Tragfähigkeit eines Flachstahls",
+   "daten": {
+    "b": 60,
+    "t": 8,
+    "f": 235,
+    "NEd": 95
+   },
+   "text": "Ein Flachstahl $60 \\times 8\\,\\text{mm}$ aus S235 ($\\sigma_{R,d} = 235\\,\\text{N/mm}^2$). Wie groß ist die aufnehmbare Zugkraft $N_{R,d}$, und wie hoch ist die Auslastung bei $N_{Ed} = 95\\,\\text{kN}$?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "NRd",
+     "label": "N_{R,d}",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 112.8,
+     "rechnung": "b*t*f/1000"
+    },
+    {
+     "id": "eta",
+     "label": "\\eta",
+     "dim": "ohne",
+     "einheit": "–",
+     "wert": 0.8421985815602837,
+     "rechnung": "NEd/(b*t*f/1000)"
+    }
+   ],
+   "probe": [
+    "eta*NRd - NEd"
+   ],
+   "tipps": [
+    "$A = 60\\cdot 8\\,\\text{mm}^2$",
+    "$N_{R,d} = A\\,\\sigma_{R,d}$",
+    "$\\eta = N_{Ed}/N_{R,d}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$A = 480\\,\\text{mm}^2$; $N_{R,d} = 480\\cdot 235 = 112\\,800\\,\\text{N} = 112{,}8\\,\\text{kN}$",
+     "$\\eta = 95/112{,}8 = 0{,}842$"
+    ],
+    "ergebnis": "$N_{R,d} = 112{,}8\\,\\text{kN}$, $\\eta = 0{,}84$"
+   },
+   "skript": {
+    "abschnitt": "8.1.2",
+    "seite": "98"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.2a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Dehnung aus Spannung",
+   "daten": {
+    "s": 168,
+    "l": 6
+   },
+   "text": "Ein Stahlzugglied ($E = 210\\,000\\,\\text{N/mm}^2$, $l_0 = 6{,}0\\,\\text{m}$) hat die Spannung $\\sigma = 168\\,\\text{N/mm}^2$. Berechne die Dehnung in ‰ und die Verlängerung in mm.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "e",
+     "label": "\\varepsilon",
+     "dim": "dehnung",
+     "einheit": "‰",
+     "wert": 0.8,
+     "rechnung": "s/210000*1000"
+    },
+    {
+     "id": "dl",
+     "label": "\\Delta l",
+     "dim": "laenge",
+     "einheit": "mm",
+     "wert": 4.800000000000001,
+     "rechnung": "s/210000*l*1000"
+    }
+   ],
+   "probe": [
+    "dl - e*l"
+   ],
+   "tipps": [
+    "$\\varepsilon = \\sigma/E$",
+    "In ‰: mal 1000",
+    "$\\Delta l = \\varepsilon\\cdot l_0$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\varepsilon = 168/210\\,000 = 0{,}0008 = 0{,}8\\,\\text{‰}$",
+     "$\\Delta l = 0{,}0008\\cdot 6000 = 4{,}8\\,\\text{mm}$"
+    ],
+    "ergebnis": "$\\varepsilon = 0{,}8\\,\\text{‰}$, $\\Delta l = 4{,}8\\,\\text{mm}$"
+   },
+   "skript": {
+    "abschnitt": "8.1.3, 8.1.4",
+    "seite": "98–100"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.2b",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K8.2"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Werkstoffkennwerte",
+   "text": "Ordne jedem Werkstoff seinen Elastizitätsmodul zu (Tab. 8-1).",
+   "paare": [
+    {
+     "links": "Stahl",
+     "rechts": "E = 210 000 N/mm², α_T = 1,2·10⁻⁵ K⁻¹"
+    },
+    {
+     "links": "Aluminium",
+     "rechts": "E = 70 000 N/mm², α_T = 2,3·10⁻⁵ K⁻¹"
+    },
+    {
+     "links": "Beton",
+     "rechts": "E = 27 000–45 000 N/mm², α_T = 1,0·10⁻⁵ K⁻¹"
+    }
+   ],
+   "tipps": [
+    "Aluminium ist etwa dreimal weicher als Stahl."
+   ],
+   "loesung": {
+    "text": "Stahl 210 000, Aluminium 70 000, Beton 27 000–45 000 N/mm² (Tab. 8-1)."
+   },
+   "skript": {
+    "abschnitt": "8.1.4, Tab. 8-1",
+    "seite": "100"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.2c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.2"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Brücke kühlt ab",
+   "daten": {
+    "l": 45,
+    "dT": -30
+   },
+   "text": "Eine statisch bestimmt gelagerte Stahlbrücke ($l_0 = 45\\,\\text{m}$, $\\alpha_T = 1{,}2\\cdot 10^{-5}\\,\\text{K}^{-1}$) kühlt gleichmäßig um $30\\,\\text{K}$ ab. Wie groß ist die Längenänderung in cm, und welche Normalkraft entsteht dabei?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "dl",
+     "label": "\\Delta l",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": -1.6200000000000003,
+     "rechnung": "1.2e-5*dT*l*100"
+    },
+    {
+     "id": "N",
+     "label": "N",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 0,
+     "rechnung": "0",
+     "tol": {
+      "abs": 0.01
+     }
+    }
+   ],
+   "probe": [
+    "dl + 1.62",
+    "N"
+   ],
+   "tipps": [
+    "$\\Delta l_T = \\alpha_T\\,\\Delta T_s\\,l_0$",
+    "Abkühlung: $\\Delta T_s < 0$",
+    "Statisch bestimmt → keine Zwangskraft."
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\Delta l = 1{,}2\\cdot 10^{-5}\\cdot(-30)\\cdot 45 = -0{,}0162\\,\\text{m} = -1{,}62\\,\\text{cm}$",
+     "Statisch bestimmt: $N = 0$"
+    ],
+    "ergebnis": "$\\Delta l = -1{,}62\\,\\text{cm}$ (kürzer), $N = 0$"
+   },
+   "skript": {
+    "abschnitt": "8.1.7, 8.2 (Beispiel 3)",
+    "seite": "102, 107"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.3a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.3"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Zwang bei Abkühlung",
+   "daten": {
+    "dT": -35
+   },
+   "text": "Ein Stahlstab ist zwischen zwei unverschieblichen Punkten eingebaut und kühlt um $35\\,\\text{K}$ ab ($E = 210\\,000\\,\\text{N/mm}^2$, $\\alpha_T = 1{,}2\\cdot 10^{-5}\\,\\text{K}^{-1}$). Wie groß ist die Spannung?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "s",
+     "label": "\\sigma",
+     "dim": "spannung",
+     "einheit": "N/mm²",
+     "wert": 88.2,
+     "rechnung": "-210000*1.2e-5*dT",
+     "fehler": [
+      {
+       "wert": -88.2,
+       "typ": "vorzeichen",
+       "text": "Abkühlung bei behinderter Verkürzung erzeugt **Zug** – positive Spannung."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "s - 88.2"
+   ],
+   "tipps": [
+    "$\\sigma = -E\\,\\alpha_T\\,\\Delta T_s$",
+    "Abkühlung: $\\Delta T_s = -35\\,\\text{K}$",
+    "Fläche und Länge werden nicht gebraucht."
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\sigma = -210\\,000\\cdot 1{,}2\\cdot 10^{-5}\\cdot(-35) = +88{,}2\\,\\text{N/mm}^2$ (Zug)"
+    ],
+    "ergebnis": "$\\sigma = 88{,}2\\,\\text{N/mm}^2$"
+   },
+   "skript": {
+    "abschnitt": "8.1.7",
+    "seite": "103"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.3b",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K8.4"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Randbedingungen am Dehnstab",
+   "text": "Ein Kragarm-Dehnstab ist bei $x = 0$ fest und wird am freien Ende $x = l$ von $F$ gezogen. Welche Randbedingungen gelten für die DGL $EA\\,u'' = 0$?",
+   "optionen": [
+    {
+     "text": "u(0) = 0 und N(l) = EA·u′(l) = F",
+     "richtig": true
+    },
+    {
+     "text": "u(0) = 0 und u(l) = 0",
+     "feedback": "Das wäre ein beidseitig fester Stab – dann könnte F das Ende nicht verschieben."
+    },
+    {
+     "text": "N(0) = 0 und u(l) = 0",
+     "feedback": "Festgehalten ist das Ende bei x = 0, belastet das Ende bei x = l."
+    },
+    {
+     "text": "u′(0) = 0 und u′(l) = 0",
+     "feedback": "u′ ist die Dehnung; sie ist konstant F/(EA), nicht null."
+    }
+   ],
+   "tipps": [
+    "Geometrische RB am Lager, statische RB am belasteten Ende."
+   ],
+   "loesung": {
+    "text": "RB1: u(0) = 0; RB2: N(l) = F. Daraus C1 = F, C2 = 0 und u(x) = F x/(EA) (Skript S. 105)."
+   },
+   "skript": {
+    "abschnitt": "8.2",
+    "seite": "104–105"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.3c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.4"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Dehnstab unter Eigengewicht",
+   "daten": {
+    "n": 2,
+    "l": 4,
+    "EA": 8000
+   },
+   "text": "Ein hängender Stab ($l = 4{,}0\\,\\text{m}$, $EA = 8000\\,\\text{kN}$) ist oben bei $x = 0$ befestigt und trägt nur sein Eigengewicht als Längslast $n = 2\\,\\text{kN/m}$ (in +x, nach unten). Löse $EA\\,u'' + n = 0$ mit $u(0) = 0$ und $N(l) = 0$. Wie groß sind $N(0)$ und die Verschiebung $u(l)$ in mm?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$. Hier: x von oben nach unten.",
+   "felder": [
+    {
+     "id": "N0",
+     "label": "N(0)",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 8,
+     "rechnung": "n*l"
+    },
+    {
+     "id": "u",
+     "label": "u(l)",
+     "dim": "laenge",
+     "einheit": "mm",
+     "wert": 2,
+     "rechnung": "n*l*l/(2*EA)*1000",
+     "fehler": [
+      {
+       "wert": 4,
+       "typ": "typisch",
+       "text": "Die Normalkraft nimmt linear ab – die Verlängerung ist nur halb so groß wie mit konstantem $N(0)$: $u(l) = n l^2/(2EA)$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "u - N0*l/(2*EA)*1000"
+   ],
+   "tipps": [
+    "$EA\\,u' = N = -n x + C_1$; $N(l) = 0 \\Rightarrow C_1 = n l$",
+    "$EA\\,u = -n x^2/2 + n l x + C_2$; $u(0) = 0 \\Rightarrow C_2 = 0$",
+    "$u(l) = n l^2/(2EA)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$N(x) = n\\,(l - x)$ → $N(0) = 2\\cdot 4 = 8\\,\\text{kN}$ (Zug)",
+     "$u(x) = (n l x - n x^2/2)/EA$ → $u(l) = 2\\cdot 16/(2\\cdot 8000) = 0{,}002\\,\\text{m} = 2{,}0\\,\\text{mm}$"
+    ],
+    "ergebnis": "$N(0) = 8\\,\\text{kN}$, $u(l) = 2{,}0\\,\\text{mm}$"
+   },
+   "skript": {
+    "abschnitt": "8.2",
+    "seite": "104–105"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.3d",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K8.3"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Erwärmung ohne Zwang",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Ein statisch bestimmt gelagerter Stab erhält aus gleichmäßiger Erwärmung eine Druckkraft.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Er kann sich zwangsfrei verlängern; es entsteht nur eine Verformung, keine Kraft.",
+     "richtig": true
+    },
+    {
+     "text": "Richtig – Wärme erzeugt immer Druck.",
+     "feedback": "Nur bei behinderter Dehnung (statisch unbestimmt)."
+    },
+    {
+     "text": "Falsch, er erhält eine Zugkraft.",
+     "feedback": "Er erhält gar keine Kraft."
+    }
+   ],
+   "tipps": [
+    "Skript S. 102: „statisch bestimmte Systeme können sich zwangsfrei verformen“."
+   ],
+   "loesung": {
+    "text": "Falsch: Δl = α_T ΔT_s l0, aber N = 0 und σ = 0."
+   },
+   "skript": {
+    "abschnitt": "8.1.7",
+    "seite": "102"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.4a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.5"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Rechteck: I und W",
+   "daten": {
+    "b": 12,
+    "h": 20
+   },
+   "text": "Berechne für das Rechteck $b/h = 12/20\\,\\text{cm}$ die Werte $I_y$, $I_z$ und $W_y$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "skizze": {
+    "breite": 380,
+    "hoehe": 310,
+    "titel": "Rechteck 12/20",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 110,
+      "y": 60,
+      "b": 114,
+      "h": 190
+     },
+     {
+      "t": "linie",
+      "von": [
+       90,
+       155
+      ],
+      "nach": [
+       244,
+       155
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "linie",
+      "von": [
+       167,
+       44
+      ],
+      "nach": [
+       167,
+       266
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       92,
+       155
+      ],
+      "winkel": 180,
+      "laenge": 24,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "y",
+      "lpos": [
+       70,
+       143
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       167,
+       264
+      ],
+      "winkel": 90,
+      "laenge": 26,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z",
+      "lpos": [
+       179,
+       294
+      ]
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       167,
+       155
+      ],
+      "label": "S",
+      "lpos": [
+       10,
+       -10
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       110,
+       38
+      ],
+      "nach": [
+       224,
+       38
+      ],
+      "abstand": 0,
+      "text": "12",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       18,
+       60
+      ],
+      "nach": [
+       18,
+       250
+      ],
+      "abstand": 0,
+      "text": "20",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       228,
+       34
+      ],
+      "text": "[cm]",
+      "anker": "start",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Iy",
+     "label": "I_y",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 8000,
+     "rechnung": "b*h**3/12",
+     "fehler": [
+      {
+       "wert": 2880,
+       "typ": "vertauscht",
+       "text": "Das ist $I_z$."
+      }
+     ]
+    },
+    {
+     "id": "Iz",
+     "label": "I_z",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 2880,
+     "rechnung": "h*b**3/12"
+    },
+    {
+     "id": "Wy",
+     "label": "W_y",
+     "dim": "widerstand",
+     "einheit": "cm³",
+     "wert": 800,
+     "rechnung": "b*h*h/6"
+    }
+   ],
+   "probe": [
+    "Wy - Iy/(h/2)"
+   ],
+   "tipps": [
+    "$I_y = b h^3/12$",
+    "$I_z = h b^3/12$",
+    "$W_y = I_y/(h/2)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$I_y = 12\\cdot 8000/12 = 8000\\,\\text{cm}^4$",
+     "$I_z = 20\\cdot 1728/12 = 2880\\,\\text{cm}^4$",
+     "$W_y = 8000/10 = 800\\,\\text{cm}^3$"
+    ],
+    "ergebnis": "$I_y = 8000$, $I_z = 2880\\,\\text{cm}^4$, $W_y = 800\\,\\text{cm}^3$"
+   },
+   "skript": {
+    "abschnitt": "8.3, Tab. 8-2",
+    "seite": "109–115"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.4b",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K8.5"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Einheiten der Querschnittswerte",
+   "text": "Ordne jedem Querschnittswert seine Einheit zu.",
+   "paare": [
+    {
+     "links": "Fläche A",
+     "rechts": "cm²"
+    },
+    {
+     "links": "Widerstandsmoment W bzw. statisches Moment S",
+     "rechts": "cm³"
+    },
+    {
+     "links": "Flächenmoment 2. Ordnung I",
+     "rechts": "cm⁴"
+    },
+    {
+     "links": "Trägheitsradius i",
+     "rechts": "cm"
+    }
+   ],
+   "tipps": [
+    "Zähle die Längen im Integral: dA hat zwei, z dA drei, z² dA vier."
+   ],
+   "loesung": {
+    "text": "A: cm², S und W: cm³, I: cm⁴, i = √(I/A): cm."
+   },
+   "skript": {
+    "abschnitt": "8.3",
+    "seite": "108–110"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.4c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K8.5"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Hochkant ist besser",
+   "text": "Ein Brett 4/24 cm wird einmal hochkant ($h = 24$) und einmal flach ($h = 4$) auf Biegung beansprucht. Um welchen Faktor ist $I_y$ hochkant größer?",
+   "optionen": [
+    {
+     "text": "Faktor 36",
+     "richtig": true
+    },
+    {
+     "text": "Faktor 6",
+     "feedback": "Das wäre das Verhältnis der Höhen. I wächst aber mit h³ (und b geht linear ein): (24/4)² = 36."
+    },
+    {
+     "text": "Faktor 216",
+     "feedback": "(24/4)³ = 216 – aber beim Drehen tauschen auch b und h: 4·24³ / (24·4³) = 36."
+    },
+    {
+     "text": "Es ist gleich.",
+     "feedback": "Die Fläche ist gleich, das Flächenmoment nicht."
+    }
+   ],
+   "tipps": [
+    "$I_{hoch} = 4\\cdot 24^3/12$, $I_{flach} = 24\\cdot 4^3/12$"
+   ],
+   "loesung": {
+    "text": "$I_{hoch} = 4608$, $I_{flach} = 128\\,\\text{cm}^4$ → Faktor 36 = (24/4)²."
+   },
+   "skript": {
+    "abschnitt": "8.3, 8.7.6.2",
+    "seite": "109, 124"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.4d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.5"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Kreisring",
+   "daten": {
+    "D": 20,
+    "di": 16
+   },
+   "text": "Ein Rohr hat den Außendurchmesser $D = 20\\,\\text{cm}$ und den Innendurchmesser $d = 16\\,\\text{cm}$. Berechne $A$, $I$ und $W$ (Tab. 8-2).",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "A",
+     "label": "A",
+     "dim": "flaeche",
+     "einheit": "cm²",
+     "wert": 113.09733552923255,
+     "rechnung": "3.141592653589793/4*(D*D - di*di)"
+    },
+    {
+     "id": "I",
+     "label": "I",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 4636.990756698535,
+     "rechnung": "3.141592653589793/64*(D**4 - di**4)"
+    },
+    {
+     "id": "W",
+     "label": "W",
+     "dim": "widerstand",
+     "einheit": "cm³",
+     "wert": 463.69907566985347,
+     "rechnung": "3.141592653589793/(32*D)*(D**4 - di**4)",
+     "fehler": [
+      {
+       "wert": 579.6238445873169,
+       "typ": "typisch",
+       "text": "Der Randabstand ist der **äußere** Radius $D/2$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "W - I/(D/2)"
+   ],
+   "tipps": [
+    "$A = \\pi(D^2 - d^2)/4$",
+    "$I = \\pi(D^4 - d^4)/64$",
+    "$W = I/(D/2)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$A = \\pi(400 - 256)/4 = 113{,}1\\,\\text{cm}^2$",
+     "$I = \\pi(160\\,000 - 65\\,536)/64 = 4637\\,\\text{cm}^4$",
+     "$W = 4637/10 = 463{,}7\\,\\text{cm}^3$"
+    ],
+    "ergebnis": "$A = 113{,}1\\,\\text{cm}^2$, $I = 4637\\,\\text{cm}^4$, $W = 463{,}7\\,\\text{cm}^3$"
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-2",
+    "seite": "115"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.5a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Randspannung im Kantholz",
+   "daten": {
+    "b": 10,
+    "h": 20,
+    "M": 4
+   },
+   "text": "Ein Kantholz $b/h = 10/20\\,\\text{cm}$ erhält $M_y = 4{,}0\\,\\text{kNm}$ (Zug unten). Wie groß sind die Randspannungen oben und unten?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "so",
+     "label": "\\sigma_o",
+     "dim": "spannung",
+     "einheit": "kN/cm²",
+     "wert": -0.6000000000000001,
+     "rechnung": "-M*100/(b*h*h/6)"
+    },
+    {
+     "id": "su",
+     "label": "\\sigma_u",
+     "dim": "spannung",
+     "einheit": "kN/cm²",
+     "wert": 0.6000000000000001,
+     "rechnung": "M*100/(b*h*h/6)",
+     "fehler": [
+      {
+       "wert": 0.006,
+       "typ": "einheit",
+       "text": "kNm in kNcm umrechnen ($\\cdot 100$)."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "so + su"
+   ],
+   "tipps": [
+    "$W_y = b h^2/6$",
+    "$\\sigma_R = M/W$ mit M in kNcm",
+    "Oben Druck, unten Zug."
+   ],
+   "loesung": {
+    "schritte": [
+     "$W_y = 10\\cdot 400/6 = 666{,}7\\,\\text{cm}^3$",
+     "$\\sigma_{o/u} = \\mp 400/666{,}7 = \\mp 0{,}60\\,\\text{kN/cm}^2$"
+    ],
+    "ergebnis": "$\\sigma_o = -0{,}60$, $\\sigma_u = +0{,}60\\,\\text{kN/cm}^2$"
+   },
+   "skript": {
+    "abschnitt": "8.4",
+    "seite": "113–114"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.5b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.6"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "HEB vorbemessen",
+   "daten": {
+    "M": 120,
+    "f": 23.5
+   },
+   "text": "Für $M_{y,Ed} = 120\\,\\text{kNm}$ soll das kleinste HEB-Profil aus S235 ($\\sigma_{R,d} = 23{,}5\\,\\text{kN/cm}^2$) gewählt werden (Hilfsmittel BT S. 8.165 ff.). Berechne $\\text{erf}\\,W_y$, gib die Nennhöhe des Profils und die Auslastung an.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "W",
+     "label": "\\text{erf}\\,W_y",
+     "dim": "widerstand",
+     "einheit": "cm³",
+     "wert": 510.63829787234044,
+     "rechnung": "M*100/f"
+    },
+    {
+     "id": "nr",
+     "label": "\\text{HEB}",
+     "dim": "ohne",
+     "einheit": "–",
+     "wert": 200,
+     "rechnung": "200",
+     "tol": {
+      "abs": 0.5
+     },
+     "fehler": [
+      {
+       "wert": 180,
+       "typ": "typisch",
+       "text": "HEB 180 hat nur $W_y = 426\\,\\text{cm}^3 < 510{,}6$."
+      }
+     ]
+    },
+    {
+     "id": "eta",
+     "label": "\\eta",
+     "dim": "ohne",
+     "einheit": "–",
+     "wert": 0.8958566629339306,
+     "rechnung": "M*100/570/f"
+    }
+   ],
+   "probe": [
+    "570 - W >= 0 ? 0 : 1"
+   ],
+   "tipps": [
+    "$\\text{erf}\\,W_y = M/\\sigma_{R,d}$ (M in kNcm)",
+    "HEB 180: 426, HEB 200: 570 cm³",
+    "$\\eta = M/(W\\,\\sigma_{R,d})$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\text{erf}\\,W_y = 12\\,000/23{,}5 = 510{,}6\\,\\text{cm}^3$",
+     "HEB 200 ($W_y = 570\\,\\text{cm}^3$)",
+     "$\\eta = 12\\,000/(570\\cdot 23{,}5) = 0{,}896$"
+    ],
+    "ergebnis": "HEB 200, $\\eta = 0{,}90$"
+   },
+   "skript": {
+    "abschnitt": "8.5",
+    "seite": "115–116"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.5c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.6"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Größte Einzellast",
+   "daten": {
+    "W": 324,
+    "f": 23.5,
+    "l": 5
+   },
+   "text": "Ein Einfeldträger IPE 240 ($W_y = 324\\,\\text{cm}^3$, S235, $\\sigma_{R,d} = 23{,}5\\,\\text{kN/cm}^2$), $l = 5{,}0\\,\\text{m}$. Wie groß ist $M_{R,d}$, und welche Einzellast in Feldmitte darf höchstens wirken?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "MRd",
+     "label": "M_{R,d}",
+     "dim": "moment",
+     "einheit": "kNm",
+     "wert": 76.14,
+     "rechnung": "W*f/100"
+    },
+    {
+     "id": "F",
+     "label": "F",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 60.912,
+     "rechnung": "4*W*f/100/l",
+     "fehler": [
+      {
+       "wert": 121.824,
+       "typ": "typisch",
+       "text": "$/8$ gehört zur Gleichlast. Mittige Einzellast: $\\max M = F l/4$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "F*l/4 - MRd"
+   ],
+   "tipps": [
+    "$M_{R,d} = W\\,\\sigma_{R,d}$",
+    "$\\max M = F\\,l/4$",
+    "$F = 4\\,M_{R,d}/l$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$M_{R,d} = 324\\cdot 23{,}5 = 7614\\,\\text{kNcm} = 76{,}14\\,\\text{kNm}$",
+     "$F = 4\\cdot 76{,}14/5 = 60{,}9\\,\\text{kN}$"
+    ],
+    "ergebnis": "$M_{R,d} = 76{,}1\\,\\text{kNm}$, $F_{max} = 60{,}9\\,\\text{kN}$"
+   },
+   "skript": {
+    "abschnitt": "8.5, 8.6 (Beispiel 3)",
+    "seite": "116–118"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.5d",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K8.6"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Bernoulli-Annahmen",
+   "text": "Welche Annahmen gehören zur technischen Biegelehre (Bernoulli)?",
+   "optionen": [
+    {
+     "text": "Die Querschnitte bleiben eben.",
+     "richtig": true
+    },
+    {
+     "text": "Die Querschnitte stehen auch verformt senkrecht auf der Schwerachse.",
+     "richtig": true
+    },
+    {
+     "text": "Linear-elastisches Material (Hooke).",
+     "richtig": true
+    },
+    {
+     "text": "Kleine Verformungen, schlanke Balken.",
+     "richtig": true
+    },
+    {
+     "text": "Die Spannung ist über die Höhe konstant.",
+     "richtig": false,
+     "feedback": "Bei Biegung ist sie linear, mit null in der Schwerachse."
+    }
+   ],
+   "tipps": [
+    "Skript S. 111: fünf Annahmen."
+   ],
+   "loesung": {
+    "text": "Kleine Verformungen, schlanke Balken, Hooke, Ebenbleiben, Normalenhypothese."
+   },
+   "skript": {
+    "abschnitt": "8.4",
+    "seite": "111"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.5e",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.7"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Kräftepaar aus Randspannungen",
+   "daten": {
+    "b": 12,
+    "h": 24,
+    "s": 0.9
+   },
+   "text": "Ein Rechteck $b/h = 12/24\\,\\text{cm}$ hat die Biegerandspannungen $\\pm 0{,}9\\,\\text{kN/cm}^2$. Berechne die resultierende Zugkraft $Z$ und das zugehörige Moment $M$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "skizze": {
+    "breite": 480,
+    "hoehe": 310,
+    "titel": "Spannungsverteilung",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 110,
+      "y": 60,
+      "b": 95,
+      "h": 190
+     },
+     {
+      "t": "linie",
+      "von": [
+       90,
+       155
+      ],
+      "nach": [
+       225,
+       155
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "linie",
+      "von": [
+       157.5,
+       44
+      ],
+      "nach": [
+       157.5,
+       266
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       92,
+       155
+      ],
+      "winkel": 180,
+      "laenge": 24,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "y",
+      "lpos": [
+       70,
+       143
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       157.5,
+       264
+      ],
+      "winkel": 90,
+      "laenge": 26,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z",
+      "lpos": [
+       169.5,
+       294
+      ]
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       157.5,
+       155
+      ],
+      "label": "S",
+      "lpos": [
+       10,
+       -10
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       110,
+       38
+      ],
+      "nach": [
+       205,
+       38
+      ],
+      "abstand": 0,
+      "text": "12",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       18,
+       60
+      ],
+      "nach": [
+       18,
+       250
+      ],
+      "abstand": 0,
+      "text": "24",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       209,
+       34
+      ],
+      "text": "[cm]",
+      "anker": "start",
+      "klasse": "klein"
+     },
+     {
+      "t": "linie",
+      "von": [
+       295,
+       50
+      ],
+      "nach": [
+       295,
+       260
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "flaeche",
+      "punkte": [
+       [
+        295,
+        60
+       ],
+       [
+        235,
+        60
+       ],
+       [
+        295,
+        155
+       ]
+      ],
+      "klasse": "verlauf-neg"
+     },
+     {
+      "t": "flaeche",
+      "punkte": [
+       [
+        295,
+        155
+       ],
+       [
+        355,
+        250
+       ],
+       [
+        295,
+        250
+       ]
+      ],
+      "klasse": "verlauf-pos"
+     },
+     {
+      "t": "linie",
+      "von": [
+       100,
+       155
+      ],
+      "nach": [
+       365,
+       155
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "text",
+      "bei": [
+       369,
+       159
+      ],
+      "text": "Nulllinie",
+      "anker": "start",
+      "klasse": "klein"
+     },
+     {
+      "t": "pfad",
+      "punkte": [
+       [
+        235,
+        60
+       ],
+       [
+        355,
+        250
+       ]
+      ],
+      "stil": "verlauf-linie"
+     },
+     {
+      "t": "linie",
+      "von": [
+       295,
+       60
+      ],
+      "nach": [
+       235,
+       60
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "linie",
+      "von": [
+       295,
+       250
+      ],
+      "nach": [
+       355,
+       250
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "text",
+      "bei": [
+       227,
+       54
+      ],
+      "text": "−0,9",
+      "anker": "end",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       363,
+       264
+      ],
+      "text": "0,9",
+      "anker": "start",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       295,
+       30
+      ],
+      "text": "σ_x [kN/cm²]",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "Z",
+     "label": "Z",
+     "dim": "kraft",
+     "einheit": "kN",
+     "wert": 64.80000000000001,
+     "rechnung": "s*b*h/4"
+    },
+    {
+     "id": "M",
+     "label": "M",
+     "dim": "moment",
+     "einheit": "kNm",
+     "wert": 10.368000000000002,
+     "rechnung": "s*b*h/4*2*h/3/100"
+    }
+   ],
+   "probe": [
+    "M*100 - s*b*h*h/6"
+   ],
+   "tipps": [
+    "$Z = \\tfrac12\\,\\sigma_R\\,b\\,\\tfrac h2$",
+    "Hebelarm $\\tfrac23\\,h = 16\\,\\text{cm}$",
+    "Kontrolle: $M = \\sigma_R\\,W$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$Z = D = \\tfrac12\\cdot 0{,}9\\cdot 12\\cdot 12 = 64{,}8\\,\\text{kN}$",
+     "$M = 64{,}8\\cdot 16 = 1036{,}8\\,\\text{kNcm} = 10{,}37\\,\\text{kNm}$",
+     "Kontrolle: $W = 12\\cdot 24^2/6 = 1152\\,\\text{cm}^3$, $M = \\sigma_R\\,W = 0{,}9\\cdot 1152 = 1036{,}8\\,\\text{kNcm}$ ✓"
+    ],
+    "ergebnis": "$Z = D = 64{,}8\\,\\text{kN}$, $M = 10{,}37\\,\\text{kNm}$"
+   },
+   "skript": {
+    "abschnitt": "8.6 (Beispiel 4)",
+    "seite": "119"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.6a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.8"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Steiner-Anteil eines Flansches",
+   "daten": {
+    "b": 20,
+    "t": 2,
+    "z": 14
+   },
+   "text": "Ein Flansch $20 \\times 2\\,\\text{cm}$ hat den Schwerpunktabstand $z_S = 14\\,\\text{cm}$ zur Schwerachse des Gesamtquerschnitts. Berechne sein Eigenträgheitsmoment, seinen Steiner-Anteil und seinen Beitrag zu $I_y$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "I0",
+     "label": "I_{y0}",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 13.333333333333334,
+     "rechnung": "b*t**3/12"
+    },
+    {
+     "id": "St",
+     "label": "A z_S^2",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 7840,
+     "rechnung": "b*t*z*z"
+    },
+    {
+     "id": "I",
+     "label": "I_y",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 7853.333333333333,
+     "rechnung": "b*t**3/12 + b*t*z*z"
+    }
+   ],
+   "probe": [
+    "I - I0 - St"
+   ],
+   "tipps": [
+    "$I_{y0} = b t^3/12$",
+    "Steiner: $A z_S^2$",
+    "Summe bilden."
+   ],
+   "loesung": {
+    "schritte": [
+     "$I_{y0} = 20\\cdot 8/12 = 13{,}3\\,\\text{cm}^4$",
+     "$A z_S^2 = 40\\cdot 196 = 7840\\,\\text{cm}^4$",
+     "$I_y = 7853\\,\\text{cm}^4$ – die Eigenträgheit ist vernachlässigbar."
+    ],
+    "ergebnis": "$I_{y0} = 13{,}3$, Steiner $7840$, zusammen $7853\\,\\text{cm}^4$"
+   },
+   "skript": {
+    "abschnitt": "8.7",
+    "seite": "121–124"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.6b",
+   "typ": "wahrfalsch",
+   "kompetenzen": [
+    "K8.8"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Einfach addieren?",
+   "text": "Ist die Aussage wahr oder falsch? Wähle auch die passende Begründung.",
+   "aussage": "Das Flächenmoment 2. Ordnung zweier verbundener Rechtecke ist die Summe ihrer Eigenträgheitsmomente.",
+   "richtig": false,
+   "begruendungen": [
+    {
+     "text": "Es entsteht ein neuer Gesamtschwerpunkt; die Steiner-Anteile A·z² kommen hinzu.",
+     "richtig": true
+    },
+    {
+     "text": "Richtig – Flächenmomente sind additiv.",
+     "feedback": "Additiv nur bezogen auf dieselbe Achse – deshalb der Steiner-Anteil."
+    },
+    {
+     "text": "Falsch, man muss die Flächen multiplizieren.",
+     "feedback": "Multipliziert wird nichts; es kommt der Steiner-Anteil hinzu."
+    }
+   ],
+   "tipps": [
+    "Skript S. 120: $I_{gesamt} \\neq I_1 + I_2$."
+   ],
+   "loesung": {
+    "text": "Falsch. $I_y = \\sum I_{y0,i} + \\sum A_i z_{Si}^2$ bezogen auf den Gesamtschwerpunkt."
+   },
+   "skript": {
+    "abschnitt": "8.7",
+    "seite": "120–122"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.6c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.8",
+    "K8.5"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Geschweißter I-Träger",
+   "daten": {
+    "B": 20,
+    "H": 30,
+    "tf": 2,
+    "tw": 1
+   },
+   "text": "Ein symmetrischer I-Träger hat $B = 20\\,\\text{cm}$, $H = 30\\,\\text{cm}$, Flanschdicke $t_f = 2\\,\\text{cm}$ und Stegdicke $t_w = 1\\,\\text{cm}$. Berechne $I_y$ und $W_y$ (Tab. 8-2: $I_y = (BH^3 - bh^3)/12$).",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "skizze": {
+    "breite": 380,
+    "hoehe": 310,
+    "titel": "I-Träger",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 110,
+      "y": 60,
+      "b": 126.66666666666666,
+      "h": 12.666666666666666
+     },
+     {
+      "t": "rechteck",
+      "x": 170.16666666666666,
+      "y": 72.66666666666667,
+      "b": 6.333333333333333,
+      "h": 164.66666666666666
+     },
+     {
+      "t": "rechteck",
+      "x": 110,
+      "y": 237.33333333333331,
+      "b": 126.66666666666666,
+      "h": 12.666666666666666
+     },
+     {
+      "t": "linie",
+      "von": [
+       90,
+       155
+      ],
+      "nach": [
+       256.66666666666663,
+       155
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "linie",
+      "von": [
+       173.33333333333331,
+       44
+      ],
+      "nach": [
+       173.33333333333331,
+       266
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "kraft",
+      "an": [
+       92,
+       155
+      ],
+      "winkel": 180,
+      "laenge": 24,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "y",
+      "lpos": [
+       70,
+       143
+      ]
+     },
+     {
+      "t": "kraft",
+      "an": [
+       173.33333333333331,
+       264
+      ],
+      "winkel": 90,
+      "laenge": 26,
+      "modus": "weg",
+      "art": "neutral",
+      "label": "z",
+      "lpos": [
+       185.33333333333331,
+       294
+      ]
+     },
+     {
+      "t": "punkt",
+      "bei": [
+       173.33333333333331,
+       155
+      ],
+      "label": "S",
+      "lpos": [
+       10,
+       -10
+      ]
+     },
+     {
+      "t": "mass",
+      "von": [
+       110,
+       38
+      ],
+      "nach": [
+       236.66666666666666,
+       38
+      ],
+      "abstand": 0,
+      "text": "20",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       18,
+       60
+      ],
+      "nach": [
+       18,
+       72.66666666666667
+      ],
+      "abstand": 0,
+      "text": "2",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       18,
+       72.66666666666667
+      ],
+      "nach": [
+       18,
+       237.33333333333331
+      ],
+      "abstand": 0,
+      "text": "26",
+      "hilfslinien": false
+     },
+     {
+      "t": "mass",
+      "von": [
+       18,
+       237.33333333333331
+      ],
+      "nach": [
+       18,
+       250
+      ],
+      "abstand": 0,
+      "text": "2",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       240.66666666666666,
+       34
+      ],
+      "text": "[cm]",
+      "anker": "start",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "I",
+     "label": "I_y",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 17171.333333333332,
+     "rechnung": "(B*H**3 - (B - tw)*(H - 2*tf)**3)/12",
+     "fehler": [
+      {
+       "wert": 15706.666666666666,
+       "typ": "typisch",
+       "text": "Abgezogen werden die beiden **Lücken** neben dem Steg: Breite $b = B - t_w = 19\\,\\text{cm}$."
+      }
+     ]
+    },
+    {
+     "id": "W",
+     "label": "W_y",
+     "dim": "widerstand",
+     "einheit": "cm³",
+     "wert": 1144.7555555555555,
+     "rechnung": "(B*H**3 - (B - tw)*(H - 2*tf)**3)/12/(H/2)"
+    }
+   ],
+   "probe": [
+    "I - (2*(B*tf**3/12 + B*tf*(H/2 - tf/2)**2) + tw*(H - 2*tf)**3/12)"
+   ],
+   "tipps": [
+    "$b = B - t_w$, $h = H - 2t_f$",
+    "$I_y = (BH^3 - bh^3)/12$",
+    "$W_y = 2I_y/H$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$b = 19$, $h = 26\\,\\text{cm}$",
+     "$I_y = (20\\cdot 27\\,000 - 19\\cdot 17\\,576)/12 = 17\\,171\\,\\text{cm}^4$",
+     "$W_y = 17\\,171/15 = 1144{,}8\\,\\text{cm}^3$; Kontrolle mit Steiner: $2\\cdot(13{,}3 + 40\\cdot 14^2) + 1\\cdot 26^3/12 = 17\\,171$ ✓"
+    ],
+    "ergebnis": "$I_y = 17\\,171\\,\\text{cm}^4$, $W_y = 1145\\,\\text{cm}^3$"
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-2; 8.7",
+    "seite": "115, 121–124"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.6d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.8"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "HEB mit Laschen",
+   "daten": {
+    "I0": 5700,
+    "b": 20,
+    "t": 1,
+    "H": 20
+   },
+   "text": "Ein HEB 200 ($I_y = 5700\\,\\text{cm}^4$, $h = 20\\,\\text{cm}$) wird oben und unten mit je einer Lasche $200 \\times 10\\,\\text{mm}$ verstärkt. Berechne das neue $I_y$ und $W_y$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "I",
+     "label": "I_y",
+     "dim": "traegheit",
+     "einheit": "cm⁴",
+     "wert": 10113.333333333332,
+     "rechnung": "I0 + 2*b*t**3/12 + 2*b*t*(H/2 + t/2)**2",
+     "fehler": [
+      {
+       "wert": 9700,
+       "typ": "typisch",
+       "text": "Der Schwerpunkt der Lasche liegt $h/2 + t/2 = 10{,}5\\,\\text{cm}$ von der Achse entfernt."
+      }
+     ]
+    },
+    {
+     "id": "W",
+     "label": "W_y",
+     "dim": "widerstand",
+     "einheit": "cm³",
+     "wert": 919.3939393939393,
+     "rechnung": "(I0 + 2*b*t**3/12 + 2*b*t*(H/2 + t/2)**2)/(H/2 + t)"
+    }
+   ],
+   "probe": [
+    "W*(H/2 + t) - I"
+   ],
+   "tipps": [
+    "Symmetrisch verstärkt: Schwerpunkt bleibt.",
+    "Steiner je Lasche: $A\\cdot(10 + 0{,}5)^2$",
+    "Randabstand neu: $11\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "Laschen: $A = 20\\,\\text{cm}^2$, $z_S = 10{,}5\\,\\text{cm}$",
+     "$I_y = 5700 + 2\\cdot 1{,}67 + 2\\cdot 20\\cdot 10{,}5^2 = 5700 + 3{,}3 + 4410 = 10\\,113\\,\\text{cm}^4$",
+     "$W_y = 10\\,113/11 = 919{,}4\\,\\text{cm}^3$ (vorher 570)"
+    ],
+    "ergebnis": "$I_y = 10\\,113\\,\\text{cm}^4$, $W_y = 919\\,\\text{cm}^3$"
+   },
+   "skript": {
+    "abschnitt": "8.7 (Übungsaufgabe 2), 8.7.6.3",
+    "seite": "125, 131"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.7a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.9"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Randspannungen aus N und M",
+   "daten": {
+    "b": 25,
+    "h": 40,
+    "N": -400,
+    "M": 30
+   },
+   "text": "Eine Stütze (Rechteck $25/40\\,\\text{cm}$) erhält $N = -400\\,\\text{kN}$ und $M_y = 30\\,\\text{kNm}$ (Zug unten). Berechne $\\sigma_o$ und $\\sigma_u$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "so",
+     "label": "\\sigma_o",
+     "dim": "spannung",
+     "einheit": "kN/cm²",
+     "wert": -0.85,
+     "rechnung": "N/(b*h) - M*100/(b*h*h/6)"
+    },
+    {
+     "id": "su",
+     "label": "\\sigma_u",
+     "dim": "spannung",
+     "einheit": "kN/cm²",
+     "wert": 0.04999999999999993,
+     "rechnung": "N/(b*h) + M*100/(b*h*h/6)"
+    }
+   ],
+   "probe": [
+    "(so + su)/2 - N/(b*h)"
+   ],
+   "tipps": [
+    "$\\sigma_N = N/A$",
+    "$\\sigma_M = M/W$",
+    "$\\sigma_{o/u} = \\sigma_N \\mp \\sigma_M$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$A = 1000\\,\\text{cm}^2$, $W = 25\\cdot 1600/6 = 6667\\,\\text{cm}^3$",
+     "$\\sigma_N = -0{,}40$, $\\sigma_M = 3000/6667 = 0{,}45\\,\\text{kN/cm}^2$",
+     "$\\sigma_o = -0{,}85$, $\\sigma_u = +0{,}05\\,\\text{kN/cm}^2$"
+    ],
+    "ergebnis": "$\\sigma_o = -0{,}85$, $\\sigma_u = 0{,}05\\,\\text{kN/cm}^2$"
+   },
+   "skript": {
+    "abschnitt": "8.8",
+    "seite": "132"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.7b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.9"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lage der Nulllinie",
+   "daten": {
+    "b": 25,
+    "h": 40,
+    "N": -400,
+    "M": 30
+   },
+   "text": "Wie T8.7a: Rechteck $25/40\\,\\text{cm}$, $N = -400\\,\\text{kN}$, $M_y = 30\\,\\text{kNm}$. In welchem Abstand $z_0$ von der Schwerachse liegt die Spannungsnulllinie (positiv nach unten)?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "z0",
+     "label": "z_0",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 17.777777777777782,
+     "rechnung": "-N/(b*h)*(b*h**3/12)/(M*100)",
+     "fehler": [
+      {
+       "wert": 0,
+       "typ": "typisch",
+       "text": "Mit Normalkraft liegt die Nulllinie nicht mehr in der Schwerachse."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "N/(b*h) + M*100/(b*h**3/12)*z0"
+   ],
+   "tipps": [
+    "$\\sigma(z_0) = N/A + M z_0/I = 0$",
+    "$I = 25\\cdot 40^3/12$",
+    "$z_0 = -\\sigma_N\\,I/M$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$I = 133\\,333\\,\\text{cm}^4$",
+     "$z_0 = 0{,}40\\cdot 133\\,333/3000 = 17{,}8\\,\\text{cm}$",
+     "Die Nulllinie liegt nur 2,2 cm über dem unteren Rand – fast der ganze Querschnitt ist gedrückt."
+    ],
+    "ergebnis": "$z_0 = 17{,}8\\,\\text{cm}$ unter der Schwerachse"
+   },
+   "skript": {
+    "abschnitt": "8.8",
+    "seite": "132–134"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.7c",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K8.9"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Nur Druck?",
+   "text": "Wann ist ein symmetrischer Querschnitt unter Druckkraft $N$ und Moment $M$ **vollständig gedrückt**?",
+   "optionen": [
+    {
+     "text": "Wenn |N|/A ≥ M/W",
+     "richtig": true
+    },
+    {
+     "text": "Immer, weil N eine Druckkraft ist.",
+     "feedback": "Ein großes Moment kann trotzdem Zug am Rand erzeugen."
+    },
+    {
+     "text": "Wenn M ≥ N",
+     "feedback": "Kraft und Moment haben verschiedene Einheiten – man vergleicht Spannungen."
+    },
+    {
+     "text": "Nur wenn M = 0",
+     "feedback": "Auch mit Moment, solange σ_M ≤ |σ_N|."
+    }
+   ],
+   "tipps": [
+    "Rand mit Zug aus M: $\\sigma = N/A + M/W$"
+   ],
+   "loesung": {
+    "text": "Am Rand mit Biegezug gilt $\\sigma = N/A + M/W \\le 0$, wenn $|N|/A \\ge M/W$. Dann liegt die Nulllinie außerhalb des Querschnitts."
+   },
+   "skript": {
+    "abschnitt": "8.8",
+    "seite": "132"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.8a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.10"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Eckspannung",
+   "daten": {
+    "My": 6,
+    "Mz": 2,
+    "Wy": 1536,
+    "Wz": 1024
+   },
+   "text": "Ein Rechteck mit $W_y = 1536\\,\\text{cm}^3$ und $W_z = 1024\\,\\text{cm}^3$ erhält $M_y = 6{,}0\\,\\text{kNm}$ und $M_z = 2{,}0\\,\\text{kNm}$. Wie groß ist die größte Eckspannung (Betrag)?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "s",
+     "label": "|\\sigma_{max}|",
+     "dim": "spannung",
+     "einheit": "kN/cm²",
+     "wert": 0.5859375,
+     "rechnung": "My*100/Wy + Mz*100/Wz",
+     "fehler": [
+      {
+       "wert": 0.390625,
+       "typ": "typisch",
+       "text": "Der Anteil aus $M_z$ fehlt – in der Ecke addieren sich beide."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "s - 0.5859375"
+   ],
+   "tipps": [
+    "$|\\sigma| = |M_y|/W_y + |M_z|/W_z$",
+    "M in kNcm",
+    "Zwei Ecken haben den Höchstwert (Zug und Druck)."
+   ],
+   "loesung": {
+    "schritte": [
+     "$600/1536 + 200/1024 = 0{,}391 + 0{,}195 = 0{,}586\\,\\text{kN/cm}^2$"
+    ],
+    "ergebnis": "$|\\sigma_{max}| = 0{,}586\\,\\text{kN/cm}^2$"
+   },
+   "skript": {
+    "abschnitt": "8.9",
+    "seite": "137"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.8b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.10"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Winkel der Nulllinie",
+   "daten": {
+    "My": -25,
+    "Mz": -12.5,
+    "Iy": 54000,
+    "Iz": 34560
+   },
+   "text": "Ein Querschnitt ($I_y = 54\\,000\\,\\text{cm}^4$, $I_z = 34\\,560\\,\\text{cm}^4$) erhält $M_y = -25\\,\\text{kNm}$ und $M_z = -12{,}5\\,\\text{kNm}$. Unter welchem Winkel $\\beta$ liegt die Spannungsnulllinie?",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$.",
+   "felder": [
+    {
+     "id": "b",
+     "label": "\\beta",
+     "dim": "winkel",
+     "einheit": "°",
+     "wert": 37.99873244250467,
+     "rechnung": "atand(Mz*Iy/(My*Iz))",
+     "fehler": [
+      {
+       "wert": 26.56505117707799,
+       "typ": "typisch",
+       "text": "Die Flächenmomente gehören dazu: $\\tan\\beta = M_z I_y/(M_y I_z)$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "tand(b) - Mz*Iy/(My*Iz)"
+   ],
+   "tipps": [
+    "$\\tan\\beta = M_z I_y/(M_y I_z)$",
+    "Vorzeichen: beide Momente negativ → positiver Quotient",
+    "$\\beta = \\arctan(0{,}781)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$\\tan\\beta = (-12{,}5\\cdot 54\\,000)/(-25\\cdot 34\\,560) = 0{,}781$",
+     "$\\beta = 38{,}0°$ (vgl. Beispiel S. 139)"
+    ],
+    "ergebnis": "$\\beta = 38°$"
+   },
+   "skript": {
+    "abschnitt": "8.9",
+    "seite": "138–139"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.8c",
+   "typ": "mehrfach",
+   "kompetenzen": [
+    "K8.10"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Wann entsteht schiefe Biegung?",
+   "text": "In welchen Fällen tritt zweiachsige (schiefe) Biegung auf?",
+   "optionen": [
+    {
+     "text": "Eine Pfette erhält lotrechte Last und waagerechten Wind.",
+     "richtig": true
+    },
+    {
+     "text": "Ein Rechteckträger liegt geneigt (z. B. im Dach) und trägt lotrechte Last.",
+     "richtig": true
+    },
+    {
+     "text": "Ein unsymmetrisches Profil mit gedrehten Hauptachsen wird lotrecht belastet.",
+     "richtig": true
+    },
+    {
+     "text": "Ein waagerechter Rechteckbalken trägt nur lotrechte Last.",
+     "richtig": false,
+     "feedback": "Die Last wirkt in Richtung einer Hauptachse – einachsige Biegung."
+    }
+   ],
+   "tipps": [
+    "Skript S. 137: Fälle a) und b)."
+   ],
+   "loesung": {
+    "text": "Schiefe Biegung, wenn die Lastebene nicht mit einer Hauptachse zusammenfällt: Lasten in y und z, geneigter Träger oder gedrehte Hauptachsen."
+   },
+   "skript": {
+    "abschnitt": "8.9",
+    "seite": "135–137"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.9a",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.11"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Pressung im Kern",
+   "daten": {
+    "R": 600,
+    "e": 0.25,
+    "b": 1.5,
+    "d": 2
+   },
+   "text": "Fundament $b = 1{,}5\\,\\text{m}$, $d = 2{,}0\\,\\text{m}$, $R = 600\\,\\text{kN}$ mit $e = 0{,}25\\,\\text{m}$. Berechne $\\sigma_1$ und $\\sigma_2$.",
+   "koordinaten": "Pressungen als Beträge (Druck).",
+   "skizze": {
+    "breite": 520,
+    "hoehe": 321,
+    "titel": "Fundament",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 120,
+      "y": 116,
+      "b": 260,
+      "h": 60
+     },
+     {
+      "t": "kraft",
+      "an": [
+       282.5,
+       116
+      ],
+      "winkel": 90,
+      "laenge": 54,
+      "modus": "zu",
+      "label": "R",
+      "lpos": [
+       292.5,
+       76
+      ],
+      "lanker": "start"
+     },
+     {
+      "t": "linie",
+      "von": [
+       250,
+       30
+      ],
+      "nach": [
+       250,
+       266
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "mass",
+      "von": [
+       250,
+       42
+      ],
+      "nach": [
+       282.5,
+       42
+      ],
+      "abstand": 0,
+      "text": "e = 0,25",
+      "hilfslinien": false
+     },
+     {
+      "t": "linie",
+      "von": [
+       206.66666666666666,
+       176
+      ],
+      "nach": [
+       206.66666666666666,
+       182
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "linie",
+      "von": [
+       293.3333333333333,
+       176
+      ],
+      "nach": [
+       293.3333333333333,
+       182
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "flaeche",
+      "punkte": [
+       [
+        120,
+        176
+       ],
+       [
+        380,
+        176
+       ],
+       [
+        380,
+        246
+       ],
+       [
+        120,
+        186
+       ]
+      ],
+      "klasse": "verlauf-neg"
+     },
+     {
+      "t": "pfad",
+      "punkte": [
+       [
+        120,
+        186
+       ],
+       [
+        380,
+        246
+       ]
+      ],
+      "stil": "verlauf-linie"
+     },
+     {
+      "t": "text",
+      "bei": [
+       388,
+       246
+      ],
+      "text": "σ₂ = 350",
+      "anker": "start",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       112,
+       186
+      ],
+      "text": "σ₁ = 50",
+      "anker": "end",
+      "klasse": "klein"
+     },
+     {
+      "t": "mass",
+      "von": [
+       120,
+       286
+      ],
+      "nach": [
+       380,
+       286
+      ],
+      "abstand": 0,
+      "text": "d = 2",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       250,
+       304
+      ],
+      "text": "[m], σ in kN/m²",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "s1",
+     "label": "\\sigma_1",
+     "dim": "flaechenlast",
+     "einheit": "kN/m²",
+     "wert": 50,
+     "rechnung": "R/(b*d)*(1 - 6*e/d)"
+    },
+    {
+     "id": "s2",
+     "label": "\\sigma_2",
+     "dim": "flaechenlast",
+     "einheit": "kN/m²",
+     "wert": 350,
+     "rechnung": "R/(b*d)*(1 + 6*e/d)"
+    }
+   ],
+   "probe": [
+    "(s1 + s2)/2*b*d - R"
+   ],
+   "tipps": [
+    "Kernweite $d/6 = 0{,}333\\,\\text{m}$ – liegt e darin?",
+    "$R/(bd) = 200\\,\\text{kN/m}^2$",
+    "$\\sigma_{1,2} = R/(bd)\\,(1 \\mp 6e/d)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$e = 0{,}25 < d/6 = 0{,}333$ → im Kern",
+     "$\\sigma_{1,2} = 200\\,(1 \\mp 0{,}75) = 50$ bzw. $350\\,\\text{kN/m}^2$"
+    ],
+    "ergebnis": "$\\sigma_1 = 50$, $\\sigma_2 = 350\\,\\text{kN/m}^2$"
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-3",
+    "seite": "140–141"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.9b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.11"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Klaffende Fuge",
+   "daten": {
+    "R": 600,
+    "e": 0.5,
+    "b": 1.5,
+    "d": 2
+   },
+   "text": "Dasselbe Fundament ($b = 1{,}5$, $d = 2{,}0\\,\\text{m}$, $R = 600\\,\\text{kN}$), jetzt mit $e = 0{,}50\\,\\text{m}$. Berechne $c$, die Breite der Druckzone und $\\sigma_2$.",
+   "koordinaten": "Pressungen als Beträge (Druck).",
+   "skizze": {
+    "breite": 520,
+    "hoehe": 321,
+    "titel": "Fundament mit klaffender Fuge",
+    "elemente": [
+     {
+      "t": "rechteck",
+      "x": 120,
+      "y": 116,
+      "b": 260,
+      "h": 60
+     },
+     {
+      "t": "kraft",
+      "an": [
+       315,
+       116
+      ],
+      "winkel": 90,
+      "laenge": 54,
+      "modus": "zu",
+      "label": "R",
+      "lpos": [
+       325,
+       76
+      ],
+      "lanker": "start"
+     },
+     {
+      "t": "linie",
+      "von": [
+       250,
+       30
+      ],
+      "nach": [
+       250,
+       266
+      ],
+      "stil": "strichpunkt"
+     },
+     {
+      "t": "mass",
+      "von": [
+       250,
+       42
+      ],
+      "nach": [
+       315,
+       42
+      ],
+      "abstand": 0,
+      "text": "e = 0,5",
+      "hilfslinien": false
+     },
+     {
+      "t": "linie",
+      "von": [
+       206.66666666666666,
+       176
+      ],
+      "nach": [
+       206.66666666666666,
+       182
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "linie",
+      "von": [
+       293.3333333333333,
+       176
+      ],
+      "nach": [
+       293.3333333333333,
+       182
+      ],
+      "stil": "duenn"
+     },
+     {
+      "t": "flaeche",
+      "punkte": [
+       [
+        185,
+        176
+       ],
+       [
+        380,
+        176
+       ],
+       [
+        380,
+        246
+       ]
+      ],
+      "klasse": "verlauf-neg"
+     },
+     {
+      "t": "pfad",
+      "punkte": [
+       [
+        185,
+        176
+       ],
+       [
+        380,
+        246
+       ]
+      ],
+      "stil": "verlauf-linie"
+     },
+     {
+      "t": "text",
+      "bei": [
+       388,
+       246
+      ],
+      "text": "σ₂ = 533,3",
+      "anker": "start",
+      "klasse": "klein"
+     },
+     {
+      "t": "text",
+      "bei": [
+       152.5,
+       194
+      ],
+      "text": "klaffende Fuge",
+      "klasse": "klein"
+     },
+     {
+      "t": "mass",
+      "von": [
+       120,
+       286
+      ],
+      "nach": [
+       380,
+       286
+      ],
+      "abstand": 0,
+      "text": "d = 2",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       250,
+       304
+      ],
+      "text": "[m], σ in kN/m²",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "c",
+     "label": "c",
+     "dim": "laenge",
+     "einheit": "m",
+     "wert": 0.5,
+     "rechnung": "d/2 - e"
+    },
+    {
+     "id": "dz",
+     "label": "3c",
+     "dim": "laenge",
+     "einheit": "m",
+     "wert": 1.5,
+     "rechnung": "3*(d/2 - e)"
+    },
+    {
+     "id": "s2",
+     "label": "\\sigma_2",
+     "dim": "flaechenlast",
+     "einheit": "kN/m²",
+     "wert": 533.3333333333334,
+     "rechnung": "2*R/(3*(d/2 - e)*b)",
+     "fehler": [
+      {
+       "wert": 500,
+       "typ": "typisch",
+       "text": "e liegt außerhalb des Kerns – die Kernformel gilt nicht mehr."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "s2/2*dz*b - R"
+   ],
+   "tipps": [
+    "$e = 0{,}5 > d/6$: klaffende Fuge",
+    "$c = d/2 - e$, Druckzone $3c$",
+    "$\\sigma_2 = 2R/(3cb)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$c = 1{,}0 - 0{,}5 = 0{,}5\\,\\text{m}$, Druckzone $1{,}5\\,\\text{m}$",
+     "$\\sigma_2 = 2\\cdot 600/(3\\cdot 0{,}5\\cdot 1{,}5) = 533{,}3\\,\\text{kN/m}^2$"
+    ],
+    "ergebnis": "$c = 0{,}5\\,\\text{m}$, $3c = 1{,}5\\,\\text{m}$, $\\sigma_2 = 533\\,\\text{kN/m}^2$"
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-3",
+    "seite": "141"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.9c",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K8.11"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Lage der Resultierenden",
+   "text": "Ordne die Lage der Resultierenden der Spannungsverteilung zu (Rechteck, Tab. 8-3).",
+   "paare": [
+    {
+     "links": "e = 0",
+     "rechts": "konstante Pressung R/(bd)"
+    },
+    {
+     "links": "e < d/6",
+     "rechts": "Trapez, σ₁ > 0"
+    },
+    {
+     "links": "e = d/6",
+     "rechts": "Dreieck über die ganze Breite, σ₁ = 0"
+    },
+    {
+     "links": "d/6 < e < d/3",
+     "rechts": "klaffende Fuge, Dreieck über 3c"
+    }
+   ],
+   "tipps": [
+    "Die Kernweite beim Rechteck ist d/6."
+   ],
+   "loesung": {
+    "text": "Mittig: Rechteck; im Kern: Trapez; Kernrand: Dreieck; außerhalb: klaffende Fuge mit Druckzone 3c."
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-3",
+    "seite": "140–141"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.9d",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.11"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Größtes Moment ohne Fuge",
+   "daten": {
+    "N": 900,
+    "d": 3,
+    "b": 2
+   },
+   "text": "Ein Fundament $b = 2{,}0\\,\\text{m}$, $d = 3{,}0\\,\\text{m}$ erhält $N = 900\\,\\text{kN}$. Wie groß darf das Moment $M$ höchstens sein, damit keine Fuge klafft, und wie groß ist dann $\\sigma_2$?",
+   "koordinaten": "Pressungen als Beträge (Druck).",
+   "felder": [
+    {
+     "id": "M",
+     "label": "M_{max}",
+     "dim": "moment",
+     "einheit": "kNm",
+     "wert": 450,
+     "rechnung": "N*d/6",
+     "fehler": [
+      {
+       "wert": 900,
+       "typ": "typisch",
+       "text": "d/3 ist die Grenze für die Fuge bis zur Schwerachse. Fugenfrei bleibt es bis zum Kernrand $e = d/6$."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "label": "\\sigma_2",
+     "dim": "flaechenlast",
+     "einheit": "kN/m²",
+     "wert": 300,
+     "rechnung": "2*N/(b*d)"
+    }
+   ],
+   "probe": [
+    "M/N - d/6"
+   ],
+   "tipps": [
+    "Keine Fuge: $e = M/N \\le d/6$",
+    "$M_{max} = N\\,d/6$",
+    "Am Kernrand: $\\sigma_2 = 2R/(bd)$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$e_{max} = d/6 = 0{,}5\\,\\text{m}$ → $M_{max} = 900\\cdot 0{,}5 = 450\\,\\text{kNm}$",
+     "$\\sigma_2 = 2\\cdot 900/(2\\cdot 3) = 300\\,\\text{kN/m}^2$, $\\sigma_1 = 0$"
+    ],
+    "ergebnis": "$M_{max} = 450\\,\\text{kNm}$, $\\sigma_2 = 300\\,\\text{kN/m}^2$"
+   },
+   "skript": {
+    "abschnitt": "Tab. 8-3",
+    "seite": "140–141"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.10a",
+   "typ": "zuordnen",
+   "kompetenzen": [
+    "K8.12"
+   ],
+   "schwierigkeit": 1,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Randbedingungen der Biegelinie",
+   "text": "Ordne jedem Rand die Randbedingungen zu (Tab. 8-4).",
+   "paare": [
+    {
+     "links": "gelenkiges Lager (Fest- oder Loslager)",
+     "rechts": "w = 0 und M = 0 (w″ = 0)"
+    },
+    {
+     "links": "Einspannung",
+     "rechts": "w = 0 und w′ = 0"
+    },
+    {
+     "links": "freies Ende",
+     "rechts": "M = 0 und V = 0 (w″ = 0, w‴ = 0)"
+    },
+    {
+     "links": "Parallelführung (verschieblich, nicht drehbar)",
+     "rechts": "w′ = 0 und V = 0"
+    }
+   ],
+   "tipps": [
+    "Geometrische RB: w, w′; statische RB: M, V."
+   ],
+   "loesung": {
+    "text": "Gelenk: w = 0, M = 0. Einspannung: w = 0, w′ = 0. Freies Ende: M = 0, V = 0. Parallelführung: w′ = 0, V = 0 (Tab. 8-4)."
+   },
+   "skript": {
+    "abschnitt": "8.10.3.2, Tab. 8-4",
+    "seite": "146"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.10b",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.13",
+    "K8.12"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Durchbiegung des Einfeldträgers",
+   "daten": {
+    "q": 6,
+    "l": 5,
+    "EI": 20000
+   },
+   "text": "Einfeldträger $l = 5{,}0\\,\\text{m}$, $q = 6\\,\\text{kN/m}$, $EI = 20\\,000\\,\\text{kNm}^2$. Berechne $w_{max}$ in cm und prüfe den Grenzwert $l/300$.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$. w positiv nach unten.",
+   "skizze": {
+    "breite": 500,
+    "hoehe": 290,
+    "titel": "Einfeldträger",
+    "elemente": [
+     {
+      "t": "ks",
+      "bei": [
+       24,
+       234
+      ],
+      "laenge": 30
+     },
+     {
+      "t": "streckenlast",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ],
+      "hoehe": [
+       34,
+       34
+      ],
+      "label": "q = 6 kN/m",
+      "lpos": [
+       235,
+       78
+      ]
+     },
+     {
+      "t": "stab",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "faser",
+      "von": [
+       70,
+       130
+      ],
+      "nach": [
+       400,
+       130
+      ],
+      "abstand": 7
+     },
+     {
+      "t": "festlager",
+      "bei": [
+       70,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       70,
+       180
+      ],
+      "text": "A"
+     },
+     {
+      "t": "loslager",
+      "bei": [
+       400,
+       130
+      ]
+     },
+     {
+      "t": "text",
+      "bei": [
+       400,
+       180
+      ],
+      "text": "B"
+     },
+     {
+      "t": "mass",
+      "von": [
+       70,
+       214
+      ],
+      "nach": [
+       400,
+       214
+      ],
+      "abstand": 0,
+      "text": "5,0",
+      "hilfslinien": false
+     },
+     {
+      "t": "text",
+      "bei": [
+       428,
+       218
+      ],
+      "text": "[m]",
+      "klasse": "klein"
+     },
+     {
+      "t": "pfad",
+      "punkte": [
+       [
+        70,
+        130
+       ],
+       [
+        78.25,
+        132.7166425
+       ],
+       [
+        86.5,
+        135.41348
+       ],
+       [
+        94.75,
+        138.0716425
+       ],
+       [
+        103,
+        140.67328
+       ],
+       [
+        111.25,
+        143.2015625
+       ],
+       [
+        119.5,
+        145.64068
+       ],
+       [
+        127.75,
+        147.9758425
+       ],
+       [
+        136,
+        150.19328000000002
+       ],
+       [
+        144.25,
+        152.28024249999999
+       ],
+       [
+        152.5,
+        154.225
+       ],
+       [
+        160.75,
+        156.0168425
+       ],
+       [
+        169,
+        157.64607999999998
+       ],
+       [
+        177.25,
+        159.1040425
+       ],
+       [
+        185.5,
+        160.38308
+       ],
+       [
+        193.75,
+        161.4765625
+       ],
+       [
+        202,
+        162.37888
+       ],
+       [
+        210.25,
+        163.0854425
+       ],
+       [
+        218.5,
+        163.59268
+       ],
+       [
+        226.75,
+        163.8980425
+       ],
+       [
+        235,
+        164
+       ],
+       [
+        243.25,
+        163.8980425
+       ],
+       [
+        251.5,
+        163.59268
+       ],
+       [
+        259.75,
+        163.0854425
+       ],
+       [
+        268,
+        162.37888
+       ],
+       [
+        276.25,
+        161.4765625
+       ],
+       [
+        284.5,
+        160.38308
+       ],
+       [
+        292.75,
+        159.1040425
+       ],
+       [
+        301,
+        157.64607999999998
+       ],
+       [
+        309.25,
+        156.0168425
+       ],
+       [
+        317.5,
+        154.225
+       ],
+       [
+        325.75,
+        152.28024249999999
+       ],
+       [
+        334,
+        150.19328000000002
+       ],
+       [
+        342.25,
+        147.9758425
+       ],
+       [
+        350.5,
+        145.64068
+       ],
+       [
+        358.75,
+        143.2015625
+       ],
+       [
+        367,
+        140.67328
+       ],
+       [
+        375.25,
+        138.0716425
+       ],
+       [
+        383.5,
+        135.41348
+       ],
+       [
+        391.75,
+        132.7166425
+       ],
+       [
+        400,
+        130
+       ]
+      ],
+      "stil": "hilf"
+     },
+     {
+      "t": "text",
+      "bei": [
+       235,
+       180
+      ],
+      "text": "w(x)",
+      "klasse": "klein"
+     }
+    ]
+   },
+   "felder": [
+    {
+     "id": "w",
+     "label": "w_{max}",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 0.244140625,
+     "rechnung": "5*q*l**4/(384*EI)*100"
+    },
+    {
+     "id": "g",
+     "label": "l/300",
+     "dim": "laenge",
+     "einheit": "cm",
+     "wert": 1.6666666666666667,
+     "rechnung": "l*100/300"
+    }
+   ],
+   "probe": [
+    "w - 0.244140625"
+   ],
+   "tipps": [
+    "$w_{max} = 5 q l^4/(384 EI)$",
+    "Ergebnis in m → mal 100",
+    "$l/300 = 1{,}67\\,\\text{cm}$"
+   ],
+   "loesung": {
+    "schritte": [
+     "$w_{max} = 5\\cdot 6\\cdot 625/(384\\cdot 20\\,000) = 0{,}00244\\,\\text{m} = 0{,}244\\,\\text{cm}$",
+     "$l/300 = 1{,}67\\,\\text{cm}$ – eingehalten ✓"
+    ],
+    "ergebnis": "$w_{max} = 0{,}244\\,\\text{cm} \\le 1{,}67\\,\\text{cm}$"
+   },
+   "skript": {
+    "abschnitt": "8.10",
+    "seite": "145–152"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.10c",
+   "typ": "zahl",
+   "kompetenzen": [
+    "K8.13"
+   ],
+   "schwierigkeit": 3,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Superposition am Kragarm",
+   "daten": {
+    "q": 4,
+    "M": 6,
+    "l": 2,
+    "EI": 5000
+   },
+   "text": "Kragarm $l = 2{,}0\\,\\text{m}$, $EI = 5000\\,\\text{kNm}^2$, links eingespannt, mit $q = 4\\,\\text{kN/m}$ und einem Lastmoment $M = 6\\,\\text{kNm}$ (↷) am freien Ende. Berechne die Durchbiegung am Ende in mm.",
+   "koordinaten": "Stabachse x, Querschnittsachsen y (nach links, ⊙-System) und z nach unten. Zug und Dehnung positiv, Druck negativ; $M_y$ positiv, wenn die Unterseite ($z > 0$) gezogen wird: $\\sigma = N/A + M_y/I_y\\cdot z$. w positiv nach unten; ein Moment ↷ am rechten Ende biegt den Kragarm nach unten.",
+   "felder": [
+    {
+     "id": "w",
+     "label": "w(l)",
+     "dim": "laenge",
+     "einheit": "mm",
+     "wert": 4,
+     "rechnung": "(q*l**4/(8*EI) + M*l*l/(2*EI))*1000",
+     "fehler": [
+      {
+       "wert": 1.6,
+       "typ": "typisch",
+       "text": "Der Lastfall Moment fehlt: $M l^2/(2EI)$."
+      }
+     ]
+    }
+   ],
+   "probe": [
+    "w - 4.0"
+   ],
+   "tipps": [
+    "Lastfall q: $q l^4/(8EI)$",
+    "Lastfall M: $M l^2/(2EI)$",
+    "Beide addieren."
+   ],
+   "loesung": {
+    "schritte": [
+     "$w_q = 4\\cdot 16/(8\\cdot 5000) = 1{,}6\\,\\text{mm}$",
+     "$w_M = 6\\cdot 4/(2\\cdot 5000) = 2{,}4\\,\\text{mm}$",
+     "$w = 4{,}0\\,\\text{mm}$"
+    ],
+    "ergebnis": "$w(l) = 4{,}0\\,\\text{mm}$"
+   },
+   "skript": {
+    "abschnitt": "8.10.4.2",
+    "seite": "148"
+   }
+  },
+  {
+   "kapitel": 8,
+   "id": "T8.10d",
+   "typ": "auswahl",
+   "kompetenzen": [
+    "K8.12"
+   ],
+   "schwierigkeit": 2,
+   "quelle": {
+    "art": "eigene",
+    "loesung": "selbst berechnet"
+   },
+   "titel": "Welche DGL?",
+   "text": "Wann ist die DGL 4. Ordnung $EI\\,w'''' = q$ der DGL 2. Ordnung $w'' = -M/(EI)$ vorzuziehen?",
+   "optionen": [
+    {
+     "text": "Bei statisch unbestimmten Systemen, deren M(x) man vorher nicht kennt.",
+     "richtig": true
+    },
+    {
+     "text": "Immer dann, wenn eine Einzellast wirkt.",
+     "feedback": "Bei bekanntem M(x) genügt die DGL 2. Ordnung."
+    },
+    {
+     "text": "Nur bei Kragarmen.",
+     "feedback": "Für Kragarme ist M(x) leicht bekannt – die DGL 2. Ordnung reicht."
+    },
+    {
+     "text": "Nie, sie liefert dasselbe mit mehr Aufwand.",
+     "feedback": "Sie ist uneingeschränkt anwendbar, auch wenn M(x) unbekannt ist."
+    }
+   ],
+   "tipps": [
+    "Skript S. 146: Die untere Gleichung ist „uneingeschränkt anwendbar“."
+   ],
+   "loesung": {
+    "text": "Die DGL 2. Ordnung braucht M(x) – das kennt man nur bei statisch bestimmten Systemen. Die DGL 4. Ordnung braucht nur q(x) und funktioniert auch statisch unbestimmt."
+   },
+   "skript": {
+    "abschnitt": "8.10.3",
+    "seite": "146"
+   }
+  }
+ ],
+ "boss": {
+  "anzahl": 8,
+  "pool": [
+   "T8.1b",
+   "T8.1d",
+   "T8.2a",
+   "T8.2c",
+   "T8.3a",
+   "T8.3c",
+   "T8.4a",
+   "T8.4d",
+   "T8.5a",
+   "T8.5b",
+   "T8.5c",
+   "T8.5e",
+   "T8.6a",
+   "T8.6c",
+   "T8.6d",
+   "T8.7a",
+   "T8.7b",
+   "T8.8a",
+   "T8.8b",
+   "T8.9a",
+   "T8.9b",
+   "T8.9d",
+   "T8.10b",
+   "T8.10c",
+   "UE-6.1-B1",
+   "UE-6.1-B2",
+   "UE-6.2.1",
+   "UE-6.2.2",
+   "UE-6.2.4",
+   "UE-6.3.1.1",
+   "UE-6.5",
+   "UE-6.6",
+   "UE-6.7.2",
+   "VS-8.7.5",
+   "VS-8.10.5"
+  ]
+ }
+}

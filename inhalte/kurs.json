@@ -453,19 +453,45 @@
       "nr": 8,
       "titel": "Spannungen und Verformungen",
       "seiten": "S. 95–152",
-      "datei": null,
+      "datei": "kapitel-08.json",
       "kompetenzen": [
         {
           "id": "K8.1",
-          "titel": "Normalspannung, Spannungsnachweis, Auslastung"
+          "titel": "Normalspannung, Spannungsnachweis, Auslastung",
+          "hilfsmittel": [
+            {
+              "anhang": "A9",
+              "seite": "1",
+              "inhalt": "Normalspannung σ = N/A, Spannungsnachweis σ_x,Ed ≤ σ_R,d, Dimensionierung A_erf"
+            }
+          ]
         },
         {
           "id": "K8.2",
-          "titel": "Dehnung und Längenänderung aus N und Temperatur"
+          "titel": "Dehnung und Längenänderung aus N und Temperatur",
+          "hilfsmittel": [
+            {
+              "anhang": "A9",
+              "seite": "1",
+              "inhalt": "Dehnung ε = Δl/l0, Hooke σ = E·ε"
+            },
+            {
+              "anhang": "A9",
+              "seite": "2",
+              "inhalt": "Temperaturdehnung ε_T = α_T·ΔT_s (unbehindert)"
+            }
+          ]
         },
         {
           "id": "K8.3",
-          "titel": "Zwangskräfte bei statisch unbestimmter Lagerung"
+          "titel": "Zwangskräfte bei statisch unbestimmter Lagerung",
+          "hilfsmittel": [
+            {
+              "anhang": "A9",
+              "seite": "2",
+              "inhalt": "Behinderte Temperaturdehnung: Zwangskraft N = −EA·α_T·ΔT_s"
+            }
+          ]
         },
         {
           "id": "K8.4",
@@ -473,11 +499,30 @@
         },
         {
           "id": "K8.5",
-          "titel": "Querschnittswerte A, S, I, W, i bestimmen"
+          "titel": "Querschnittswerte A, S, I, W, i bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "2",
+              "inhalt": "Querschnittstabelle: A, I, W für Rechteck, I-Form, Dreieck, Kreis, Kreisring"
+            }
+          ]
         },
         {
           "id": "K8.6",
-          "titel": "Biegespannung, Nachweis, Bemessung, Beanspruchbarkeit"
+          "titel": "Biegespannung, Nachweis, Bemessung, Beanspruchbarkeit",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "1",
+              "inhalt": "Biegespannung σ = M_y/I_y·z, Spannungsnachweis und Dimensionierung"
+            },
+            {
+              "anhang": "BT",
+              "seite": "8.161–8.167",
+              "inhalt": "Profiltabellen IPE und HEB (I_y, W_el,y)"
+            }
+          ]
         },
         {
           "id": "K8.7",
@@ -485,15 +530,41 @@
         },
         {
           "id": "K8.8",
-          "titel": "Zusammengesetzte Querschnitte mit Steiner"
+          "titel": "Zusammengesetzte Querschnitte mit Steiner",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "2",
+              "inhalt": "Satz von Steiner"
+            },
+            {
+              "anhang": "A10",
+              "seite": "3",
+              "inhalt": "Tabellarische Berechnung von I_y ohne vorherige Schwerpunktberechnung"
+            }
+          ]
         },
         {
           "id": "K8.9",
-          "titel": "Spannungen aus N und M, Spannungsnulllinie"
+          "titel": "Spannungen aus N und M, Spannungsnulllinie",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "1",
+              "inhalt": "σ(x, z) = N/A + M_y/I_y·z"
+            }
+          ]
         },
         {
           "id": "K8.10",
-          "titel": "Doppelbiegung"
+          "titel": "Doppelbiegung",
+          "hilfsmittel": [
+            {
+              "anhang": "A10",
+              "seite": "1",
+              "inhalt": "σ = N/A + M_y/I_y·z − M_z/I_z·y"
+            }
+          ]
         },
         {
           "id": "K8.11",
@@ -505,7 +576,14 @@
         },
         {
           "id": "K8.13",
-          "titel": "Durchbiegung (Superposition, Tabellen) und Dimensionierung im GZG"
+          "titel": "Durchbiegung (Superposition, Tabellen) und Dimensionierung im GZG",
+          "hilfsmittel": [
+            {
+              "anhang": "BT",
+              "seite": "4.25",
+              "inhalt": "Durchbiegungen: bautechnische Formeln (erf I, max f) für Einfeld- und Kragträger"
+            }
+          ]
         }
       ]
     }

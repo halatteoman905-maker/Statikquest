@@ -58,11 +58,12 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 - [x] **Kap. 5 Auflagerreaktionen** (IV S. 41–51) → Release 1.3.0: 4 Lektionen, 24 Aufgaben, Originale UE-3.1-U1–U3, Generator G8, Visualisierung „auflager“
 - [x] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0: 8 Lektionen, 42 eigene Aufgaben (davon 3 Diagramm-Aufgaben), Originale Ü09–Ü19 (11, verschlüsselt), Generatoren G9/G10, Schnittgrößen-Modul `js/statik/balken.js`, Zustandslinien `js/statik/zeichnen.js`, Visualisierung „zustandslinien“
 - [x] **Kap. 7 Rahmen** (IV S. 83–94) → Release 1.5.0: 5 Lektionen, 23 eigene Aufgaben, 10 Originale (V07–V10, Knotenbeispiel S. 84, Ü20–Ü24), Rahmen-Modul `js/statik/rahmen.js`, Rahmenzeichnung, G11/G12, Visualisierung „dreigelenk“. Offene Auslegung: IV Bsp. 2 (S. 92) – F links vom Querkraftgelenk angenommen.
-- [ ] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0
+- [x] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0: 10 Lektionen, 38 eigene Aufgaben, 22 Originale (V12–V18, Ü25–Ü34, Ü36–Ü40; Ü35 ohne Aufgabenstellung ausgelassen), Module `js/statik/spannung.js` (Querschnittswerte, Steiner, Bodenpressung, Biegelinien), `js/statik/profile.js` (IPE/HEB), `js/statik/spannungzeichnen.js`, Generatoren G13–G18, Visualisierung „spannung“ (N + M, Kern/klaffende Fuge), Einheit ‰ für Dehnungen. Errata: E1 (S. 118 q_d 33,3 statt 32,2), E6 (S. 117 kN/m statt kN/m²), E7 (S. 129 cm⁴ statt cm³).
 - [ ] Abschluss: Bericht an den Nutzer, geplante Aufgabe „Statik-Quest weiterbauen“ löschen
 
 ## Protokoll
 
+- 2026-12-02: V1.6.0 – Kap. 8 (10 Lektionen, 38 eigene Aufgaben, 22 Originale, G13–G18, Visualisierung Spannungen/Fuge). E2E 209/209.
 - 2026-12-02: V1.5.0 – Kap. 7 (5 Lektionen, 23 eigene Aufgaben, 10 Originale, G11, G12, Rahmen-Zustandslinien im 2×2-Raster, Visualisierung Dreigelenkrahmen).
 - 2026-12-02: V1.4.0 – Kap. 6 (8 Lektionen, 42 eigene Aufgaben, Übungen 4.1–4.2, G9, G10, Diagramm-Aufgaben „Welche Linie passt?“, Zustandslinien mit ⊕/⊖). Validator prüft jetzt „^“ in Formeln. **Haltepunkt:** geplante Aufgabe deaktiviert, Nutzer wird zu Kap. 7 gefragt.
 - 2026-12-01: V1.0.1 live. Infrastruktur für selbstständiges Weiterarbeiten eingerichtet.

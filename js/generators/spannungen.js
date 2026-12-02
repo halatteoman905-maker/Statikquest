@@ -26,7 +26,12 @@ function bereinigt(t) {
   }
   return t;
 }
-const stab = (L, rechts, label) => traeger({ L, lager: [{ x: 0, art: 'ein', label: '' }, ...(rechts ? [{ x: L, art: 'ein', label: '' }] : [])], kraefte: label ? [{ x: L, winkel: 180, label, len: 50 }] : [], titel: 'Stab', hoehe: 240 });
+/** Dehnstab, links eingespannt (rechts: auch rechts); Zugkraft am freien Ende als Pfeil vom Stab weg */
+function stab(L, rechts, label) {
+  const sk = traeger({ L, lager: [{ x: 0, art: 'ein', label: '' }, ...(rechts ? [{ x: L, art: 'ein', label: '' }] : [])], titel: 'Stab', hoehe: 240 });
+  if (label) sk.elemente.push({ t: 'kraft', an: [400, 130], winkel: 0, laenge: 50, modus: 'weg', label, lpos: [425, 114], lanker: 'middle' });
+  return sk;
+}
 
 /* ======================= G13 Dehnstab ======================= */
 export const G13 = {
