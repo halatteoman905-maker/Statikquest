@@ -27,6 +27,7 @@ function checkNumeric(t, where, body = t) {
   for (const f of body.felder || []) {
     checked++;
     if (f.rechnung) {
+      if (f.rechnung.includes('^')) err(`${where} Feld ${f.id}: „^“ ist in Formeln XOR – Potenz mit ** oder pow() schreiben`);
       const v = evalExpr(f.rechnung, { ...(t.daten || {}), ...vals });
       if (!(Math.abs(v - f.wert) <= 1e-9 + 1e-9 * Math.abs(v))) err(`${where} Feld ${f.id}: rechnung ergibt ${v}, wert ist ${f.wert}`);
     } else if (t.quelle.art !== 'generator') warn(`${where} Feld ${f.id}: keine rechnung hinterlegt`);
@@ -38,6 +39,7 @@ function checkNumeric(t, where, body = t) {
     }
   }
   for (const p of body.probe || []) {
+    if (p.includes('^')) err(`${where}: Probe enthält „^“ (XOR) – Potenz mit ** schreiben`);
     const r = evalExpr(p, { ...(t.daten || {}), ...vals });
     if (!(Math.abs(r) < 1e-6 * Math.max(1, ...Object.values(vals).map(Math.abs)))) err(`${where}: Probe "${p}" ergibt ${r}`);
   }

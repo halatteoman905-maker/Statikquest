@@ -266,7 +266,7 @@
       "nr": 6,
       "titel": "Schnittgrößen ebener Stabtragwerke",
       "seiten": "S. 52–82",
-      "datei": null,
+      "datei": "kapitel-06.json",
       "kompetenzen": [
         {
           "id": "K6.1",
@@ -274,35 +274,106 @@
         },
         {
           "id": "K6.2",
-          "titel": "Schnittgrößenkonvention mit Bezugsfaser anwenden"
+          "titel": "Schnittgrößenkonvention mit Bezugsfaser anwenden",
+          "hilfsmittel": [
+            {
+              "anhang": "A2",
+              "seite": "1",
+              "inhalt": "Schnittgrößenkonvention: Bezugsfaser, positives und negatives Schnittufer mit $N$, $V$, $M$"
+            }
+          ]
         },
         {
           "id": "K6.3",
-          "titel": "Verteilte Lasten reduzieren (Resultierende und Lage)"
+          "titel": "Verteilte Lasten reduzieren (Resultierende und Lage)",
+          "hilfsmittel": [
+            {
+              "anhang": "A5",
+              "seite": "1",
+              "inhalt": "Reduktion verteilter Lasten: Resultierende und Lage (Rechteck, Dreieck, Trapez)"
+            }
+          ]
         },
         {
           "id": "K6.4",
-          "titel": "Zusammenhänge q–V–M und n–N anwenden"
+          "titel": "Zusammenhänge q–V–M und n–N anwenden",
+          "hilfsmittel": [
+            {
+              "anhang": "A4",
+              "seite": "1",
+              "inhalt": "$V' = -q$, $M' = V$; Tabellen Belastung → Verlauf von $N$, $V$, $M$"
+            },
+            {
+              "anhang": "A4",
+              "seite": "2–3",
+              "inhalt": "Änderung der Verläufe an Einzellast, Lastordinate und Lastmoment"
+            }
+          ]
         },
         {
           "id": "K6.5",
-          "titel": "Schnittgrößen mit Teil-, Knoten- und Kontrollschnitten berechnen"
+          "titel": "Schnittgrößen mit Teil-, Knoten- und Kontrollschnitten berechnen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Schnittgrößen an Lagern und freien Enden"
+            },
+            {
+              "anhang": "A4",
+              "seite": "5",
+              "inhalt": "Checkliste A4.5: Auflagerkräfte und Schnittführung"
+            }
+          ]
         },
         {
           "id": "K6.6",
-          "titel": "Zustandslinien N, V, M zeichnen und einhängen"
+          "titel": "Zustandslinien N, V, M zeichnen und einhängen",
+          "hilfsmittel": [
+            {
+              "anhang": "A4",
+              "seite": "4",
+              "inhalt": "Merkmale für das Zeichnen von Zustandslinien"
+            },
+            {
+              "anhang": "A4",
+              "seite": "5",
+              "inhalt": "Checkliste A4.5: Darstellung der Zustandslinien"
+            }
+          ]
         },
         {
           "id": "K6.7",
-          "titel": "Querkraftnullstelle und maximales Feldmoment bestimmen"
+          "titel": "Querkraftnullstelle und maximales Feldmoment bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A4",
+              "seite": "1",
+              "inhalt": "Stelle max M: $x_0 = V_{ik}/q$, $\\max M = M_{ik} + V_{ik}^2/(2q)$ (von rechts mit $|V_{ki}|$)"
+            }
+          ]
         },
         {
           "id": "K6.8",
-          "titel": "Proportionalität und Superposition nutzen"
+          "titel": "Proportionalität und Superposition nutzen",
+          "hilfsmittel": [
+            {
+              "anhang": "A6",
+              "seite": "1–4",
+              "inhalt": "Schnittgrößen einfacher Systeme als Lastfälle zum Überlagern (Vorzeichen selbst prüfen)"
+            }
+          ]
         },
         {
           "id": "K6.9",
-          "titel": "Normalkraftverläufe bei Längsbelastung bestimmen"
+          "titel": "Normalkraftverläufe bei Längsbelastung bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A4",
+              "seite": "1",
+              "inhalt": "Belastung in Längsrichtung: $n$ → Verlauf von $N$, Einzellast → Sprung"
+            }
+          ]
         }
       ]
     },

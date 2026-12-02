@@ -246,10 +246,11 @@ function kragarm(rnd) {
 /* ======================================================================== */
 /**
  * Stützenskizze (senkrecht, (1) oben). Maße in m, x von oben.
- *  lager: [{x, art: 'fest'|'los'|'ein'}] ('los' = seitliche Halterung), kraefte: [{x, F (↓ +), label}], n: [{a, b, label}]
+ *  lager: [{x, art: 'fest'|'los'|'ein', dreh}] ('los' = seitliche Halterung), kraefte: [{x, F (↓ +), label}], n: [{a, b, label}]
+ *  mass: Stellen der Maßkette (Standard: alle Unstetigkeitsstellen)
  */
-export function stuetze({ H, lager = [], kraefte = [], n = [], knoten = [], titel, hoehe = 330, nVerlauf = null }) {
-  const xs = 200, y0 = 50, k = 230 / H;
+export function stuetze({ H, lager = [], kraefte = [], n = [], knoten = [], titel, hoehe = 330, nVerlauf = null, mass = null }) {
+  const xs = 200, y0 = kraefte.some((f) => f.x === 0 && f.F < 0) ? 70 : 50, k = (hoehe - (kraefte.some((f) => f.x === H) ? 120 : 100)) / H;
   const Y = (x) => y0 + x * k;
   const el = [];
   el.push({ t: 'stab', von: [xs, Y(0)], nach: [xs, Y(H)] });
@@ -265,18 +266,20 @@ export function stuetze({ H, lager = [], kraefte = [], n = [], knoten = [], tite
     const up = f.F < 0;
     if (f.x === 0 && !up) el.push({ t: 'kraft', an: [xs, Y(0)], winkel: 90, laenge: 40, modus: 'zu', label: f.label, lpos: [xs - 12, Y(0) - 30], lanker: 'end' });
     else if (f.x === 0 && up) el.push({ t: 'kraft', an: [xs, Y(0)], winkel: 270, laenge: 40, modus: 'weg', label: f.label, lpos: [xs - 12, Y(0) - 30], lanker: 'end' });
+    else if (f.x === H && !up) el.push({ t: 'kraft', an: [xs, Y(H)], winkel: 90, laenge: 40, modus: 'weg', label: f.label, lpos: [xs - 12, Y(H) + 30], lanker: 'end' });
+    else if (f.x === H && up) el.push({ t: 'kraft', an: [xs, Y(H)], winkel: 270, laenge: 40, modus: 'zu', label: f.label, lpos: [xs - 12, Y(H) + 30], lanker: 'end' });
     else el.push({ t: 'kraft', an: [xs - 10, Y(f.x) + (up ? -4 : 4)], winkel: up ? 270 : 90, laenge: 36, modus: 'zu', label: f.label, lpos: [xs - 18, Y(f.x) - 16], lanker: 'end' });
   });
   for (const s of lager) {
     const p = [xs, Y(s.x)];
-    if (s.art === 'fest') el.push({ t: 'festlager', bei: p });
+    if (s.art === 'fest') el.push({ t: 'festlager', bei: p, dreh: s.dreh ?? (s.x === 0 ? 180 : 0) }); // oben: hängend (Decke)
     else if (s.art === 'los') el.push({ t: 'loslager', bei: p, dreh: 90 });
     else el.push({ t: 'einspannung', bei: p, richtung: 90, laenge: 60 });
   }
   for (const kn of knoten) el.push({ t: 'knoten', nr: kn.nr, bei: [xs, Y(kn.x)], dx: -30, dy: kn.dy ?? 14 });
   // N-Linie neben der Stütze (Lösung): nVerlauf = [[x, N], …] mit Sprüngen als doppelte x-Werte
   if (nVerlauf) {
-    const xb = xs + 175;
+    const xb = xs + 215;
     const maxAbs = Math.max(1e-9, ...nVerlauf.map(([, v]) => Math.abs(v)));
     const kN = 70 / maxAbs;
     const P = nVerlauf.map(([x, v]) => [xb + v * kN, Y(x)]);
@@ -295,13 +298,13 @@ export function stuetze({ H, lager = [], kraefte = [], n = [], knoten = [], tite
     el.push({ t: 'text', bei: [xb + (mitte[1] * kN) / 2, Y(mitte[0]) + 4], text: mitte[1] < 0 ? '⊖' : '⊕', klasse: 'klein' });
   }
   // Maßkette rechts
-  const marks = [...new Set([0, H, ...lager.map((s) => s.x), ...kraefte.map((f) => f.x), ...n.flatMap((l) => [l.a, l.b])])].sort((a, b) => a - b);
-  const xm = xs + (nVerlauf ? 275 : 170);
+  const marks = mass || [...new Set([0, H, ...lager.map((s) => s.x), ...kraefte.map((f) => f.x), ...n.flatMap((l) => [l.a, l.b])])].sort((a, b) => a - b);
+  const xm = xs + (nVerlauf ? 310 : 170);
   for (let i = 0; i + 1 < marks.length; i++) el.push({ t: 'mass', von: [xm, Y(marks[i])], nach: [xm, Y(marks[i + 1])], abstand: 0, text: fmt(marks[i + 1] - marks[i], 2).replace(/^(\d+)$/, '$1,0'), hilfslinien: false });
   el.push({ t: 'text', bei: [xm, Y(H) + 22], text: '[m]', klasse: 'klein' });
   // lokale Achse x nach unten
   el.push({ t: 'kraft', an: [60, Y(0) + 50], winkel: 90, laenge: 40, modus: 'weg', art: 'neutral', label: 'x', lpos: [48, Y(0) + 74] });
-  return { breite: nVerlauf ? 560 : 470, hoehe, titel, elemente: el };
+  return { breite: nVerlauf ? 590 : 470, hoehe, titel, elemente: el };
 }
 
 export const G10 = {
