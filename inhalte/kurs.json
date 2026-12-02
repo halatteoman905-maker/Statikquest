@@ -381,19 +381,45 @@
       "nr": 7,
       "titel": "Schnittgrößen von Rahmensystemen",
       "seiten": "S. 83–94",
-      "datei": null,
+      "datei": "kapitel-07.json",
       "kompetenzen": [
         {
           "id": "K7.1",
-          "titel": "Grad der statischen Unbestimmtheit bestimmen"
+          "titel": "Grad der statischen Unbestimmtheit bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Lagerungsbedingungen: Anzahl der Auflagerreaktionen je Lager"
+            }
+          ]
         },
         {
           "id": "K7.2",
-          "titel": "Knotengleichgewicht an Rahmenecken"
+          "titel": "Knotengleichgewicht an Rahmenecken",
+          "hilfsmittel": [
+            {
+              "anhang": "A2",
+              "seite": "1",
+              "inhalt": "Lokales Koordinatensystem je Stab über die Bezugsfaser, positive Schnittgrößen an beiden Schnittufern"
+            }
+          ]
         },
         {
           "id": "K7.3",
-          "titel": "Zustandslinien von Rahmen und geknickten Trägern"
+          "titel": "Zustandslinien von Rahmen und geknickten Trägern",
+          "hilfsmittel": [
+            {
+              "anhang": "A2",
+              "seite": "1",
+              "inhalt": "Schnittgrößenkonvention mit Bezugsfaser (auch für gedrehte Stäbe)"
+            },
+            {
+              "anhang": "A4",
+              "seite": "4–5",
+              "inhalt": "Merkmale und Checkliste für das Zeichnen von Zustandslinien"
+            }
+          ]
         },
         {
           "id": "K7.4",
@@ -401,11 +427,25 @@
         },
         {
           "id": "K7.5",
-          "titel": "Auflagerreaktionen von Dreigelenkrahmen berechnen"
+          "titel": "Auflagerreaktionen von Dreigelenkrahmen berechnen",
+          "hilfsmittel": [
+            {
+              "anhang": "A3",
+              "seite": "1",
+              "inhalt": "Festlager: zwei Auflagerreaktionen je Fußpunkt"
+            }
+          ]
         },
         {
           "id": "K7.6",
-          "titel": "Zustandslinien von Dreigelenkrahmen bestimmen"
+          "titel": "Zustandslinien von Dreigelenkrahmen bestimmen",
+          "hilfsmittel": [
+            {
+              "anhang": "A4",
+              "seite": "4–5",
+              "inhalt": "Merkmale und Checkliste für das Zeichnen von Zustandslinien"
+            }
+          ]
         }
       ]
     },

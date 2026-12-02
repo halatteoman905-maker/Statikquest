@@ -31,9 +31,8 @@ Nutzungslimit). Sie enthält keine Inhalte der Originalaufgaben, nur deren Numme
 
 ## Fahrplan
 
-> **Haltepunkt (Wunsch des Nutzers, 02.12.2026):** Die geplante Aufgabe läuft nur bis zum Ende von
-> Kapitel 6. Nach Release 1.4.0 die geplante Aufgabe deaktivieren und den Nutzer fragen, wie es mit
-> Kapitel 7 weitergehen soll. Kapitel 7 erst nach seiner Antwort beginnen.
+> **Auftrag (Nutzer, 02.12.2026):** „Schließe das gesamte Spiel ab“ – Kap. 7 und Kap. 8 bauen, dann Abschluss
+> (Bericht, geplante Aufgabe löschen). Kein Haltepunkt mehr.
 
 Version je Kapitelpaket: Kap. 3 → 1.1.0, Kap. 4 → 1.2.0, Kap. 5 → 1.3.0, Kap. 6 → 1.4.0,
 Kap. 7 → 1.5.0, Kap. 8 → 1.6.0.
@@ -59,6 +58,12 @@ G17 Doppelbiegung (K8.10) · G18 Kern/klaffende Fuge (K8.11) · G19 Durchbiegung
 - [x] **Kap. 5 Auflagerreaktionen** (IV S. 41–51) → Release 1.3.0: 4 Lektionen, 24 Aufgaben, Originale UE-3.1-U1–U3, Generator G8, Visualisierung „auflager“
 - [x] **Kap. 6 Schnittgrößen** (IV S. 52–82) → Release 1.4.0: 8 Lektionen, 42 eigene Aufgaben (davon 3 Diagramm-Aufgaben), Originale Ü09–Ü19 (11, verschlüsselt), Generatoren G9/G10, Schnittgrößen-Modul `js/statik/balken.js`, Zustandslinien `js/statik/zeichnen.js`, Visualisierung „zustandslinien“
 - [ ] **Kap. 7 Rahmen** (IV S. 83–94) → Release 1.5.0
+  - [x] Skript S. 83–94 und Übungsskript 5 gelesen, Auflager aller Beispiele nachgerechnet
+  - [x] Rahmen-Modul `js/statik/rahmen.js` (+ `tests/rahmen.test.mjs`), Zeichnung `js/statik/rahmenzeichnen.js`
+  - [x] Generatoren G11/G12 (`js/generators/rahmen.js`), Visualisierung „dreigelenk“
+  - [x] Lektionen L7.1–L7.5, 23 eigene Aufgaben (`k7.mjs`), 10 Originale (`kp7.mjs`)
+  - [ ] Sichtprüfung, E2E, Release 1.5.0
+  - Offene Auslegung: IV Bsp. 2 (S. 92) – F links vom Querkraftgelenk angenommen (wie gezeichnet)
 - [ ] **Kap. 8 Spannungen und Verformungen** (IV S. 95–152) → Release 1.6.0
 - [ ] Abschluss: Bericht an den Nutzer, geplante Aufgabe „Statik-Quest weiterbauen“ löschen
 

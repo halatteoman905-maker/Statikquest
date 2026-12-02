@@ -7,6 +7,7 @@
  *   balance        – Stab aus vier Teilen auf dem Finger: Schwerpunkt, Moment um den Finger (Abb. 4-1/4-2)
  *   auflager       – wandernde Einzellast auf dem Einfeldträger → A_z, B_z
  *   zustandslinien – Einzellast, Streckenlast mit Kragarm oder Einzelmoment → V- und M-Linie live (Kap. 6)
+ *   dreigelenk     – Rahmen unter Gleichlast: Gelenk in Riegelmitte, in der Ecke oder Fest-/Loslager; Höhe h → M-Linie (Kap. 7)
  */
 import { h } from '../ui/dom.js';
 import { renderSketch } from '../ui/sketch.js';
@@ -14,6 +15,8 @@ import { fmt } from '../ui/format.js';
 import { texHtml } from '../ui/rich.js';
 import { analysiere } from '../statik/balken.js';
 import { zustandslinienSkizze } from '../statik/zeichnen.js';
+import { analysiereRahmen } from '../statik/rahmen.js';
+import { rahmenLayout, systemElemente, linieElemente } from '../statik/rahmenzeichnen.js';
 
 const RAD = Math.PI / 180;
 
@@ -323,7 +326,57 @@ function zustandslinien(opts = {}) {
   return v.el;
 }
 
-const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager, zustandslinien };
+/* ---------- Dreigelenkrahmen (Kap. 7, Abb. 7-10) ---------- */
+function dreigelenk(opts = {}) {
+  const v = vizShell('Ausprobieren: Wie verteilt der Rahmen die Last?');
+  const l = 4, q = 8;
+  const st = { modus: opts.modus || 'mitte', h: 3 };
+  const tx = (x) => fmt(x, 2).replace(',', '{,}').replace('-', '−');
+  const sysVon = () => {
+    const h = st.h;
+    const sys = {
+      knoten: { K1: [0, h], K2: [0, 0], K3: [l / 2, 0], K4: [l, 0], K5: [l, h] },
+      staebe: [{ id: 'S12', von: 'K1', bis: 'K2' }, { id: 'S23', von: 'K2', bis: 'K3' }, { id: 'S34', von: 'K3', bis: 'K4' }, { id: 'S45', von: 'K4', bis: 'K5' }],
+      lager: [{ knoten: 'K1', art: 'fest', name: 'A' }, { knoten: 'K5', art: st.modus === 'balken' ? 'los' : 'fest', name: 'B' }],
+      gelenke: st.modus === 'mitte' ? [{ stab: 'S23', ende: 'bis', art: 'M' }] : st.modus === 'ecke' ? [{ stab: 'S34', ende: 'bis', art: 'M' }] : [],
+      lasten: [{ typ: 'q', stab: 'S23', q0: q, label: 'q = 8 kN/m' }, { typ: 'q', stab: 'S34', q0: q }],
+    };
+    return sys;
+  };
+  function draw() {
+    const sys = sysVon();
+    const res = analysiereRahmen(sys);
+    const L1 = rahmenLayout(sys, { W: 150, H: 150, ox: 50, oy: 70 });
+    const L2 = rahmenLayout(sys, { W: 150, H: 150, ox: 320, oy: 70 });
+    const lab = { K3: st.modus === 'mitte' ? undefined : null };
+    const el = [
+      { t: 'text', bei: [20, 24], text: 'System', anker: 'start', klasse: 'klein' },
+      { t: 'text', bei: [290, 24], text: 'M [kNm]', anker: 'start', klasse: 'klein' },
+      ...systemElemente(sys, L1, { labels: lab }),
+      ...systemElemente(sys, L2, { ohneLasten: true, faser: false, labels: lab }).filter((e) => e.t !== 'stab' && e.t !== 'koerper'),
+      ...linieElemente(res, 'M', L2),
+    ];
+    v.fig.replaceChildren(renderSketch({ breite: 540, hoehe: 270, titel: 'Rahmen unter Gleichlast', elemente: el }));
+    const AH = res.R.A_x || 0;
+    const M2 = res.werte('S12', st.h, -1).M;
+    const Mm = res.werte('S23', l / 2, -1).M;
+    let txt = `${texHtml(`A_V = B_V = ${tx(res.R.A_z)}\\,\\text{kN},\\quad A_H = ${tx(AH)}\\,\\text{kN}`)}<br>`;
+    if (st.modus === 'mitte') txt += `Das Gelenk erzwingt ${texHtml('M = 0')} in Riegelmitte. Die Horizontalkräfte ${texHtml(`A_H = q\\,l^2/(8h) = ${tx(AH)}\\,\\text{kN}`)} werden mit wachsender Höhe kleiner – das Eckmoment ${texHtml(`M_2 = -A_H\\cdot h = ${tx(M2)}\\,\\text{kNm} = -q\\,l^2/8`)} bleibt gleich.`;
+    else if (st.modus === 'ecke') txt += `Mit dem Gelenk in der rechten Ecke wird der rechte Stiel zum **Pendelstab**: keine Horizontalkraft, kein Moment in den Stielen. Der Riegel trägt wie ein Balken auf zwei Stützen: ${texHtml(`\\max M = q\\,l^2/8 = ${tx(Mm)}\\,\\text{kNm}`)}.`;
+    else txt += `Auf Fest- und Loslager gibt es keine Horizontalkraft: Stiele momentenfrei, Riegel wie ein Einfeldträger mit ${texHtml(`\\max M = ${tx(Mm)}\\,\\text{kNm}`)}.`;
+    v.read.innerHTML = txt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+  const sh = slider('h\\;[\\text{m}]', 1, 5, 0.5, st.h, 'm', (x) => { st.h = x; draw(); });
+  const modi = [['mitte', 'Gelenk in Riegelmitte'], ['ecke', 'Gelenk in der Ecke'], ['balken', 'Fest- und Loslager']];
+  const seg = h('div', { class: 'seg' }, modi.map(([id, name]) => h('button', { type: 'button', class: id === st.modus ? 'on' : '', onclick: (e) => {
+    st.modus = id; seg.querySelectorAll('button').forEach((b) => b.classList.remove('on')); e.currentTarget.classList.add('on'); draw();
+  } }, name)));
+  v.ctrls.append(seg, sh.row);
+  sh.init();
+  return v.el;
+}
+
+const VIZ = { kraftzerlegung, kraefteplan, zerlegung, kippen, balance, auflager, zustandslinien, dreigelenk };
 
 export function createViz(id, opts) {
   const f = VIZ[id];

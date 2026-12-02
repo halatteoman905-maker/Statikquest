@@ -13,8 +13,9 @@ import { G6 } from './momente.js';
 import { G7 } from './schwerpunkt.js';
 import { G8 } from './auflager.js';
 import { G9, G10 } from './schnittgroessen.js';
+import { G11, G12 } from './rahmen.js';
 
-export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7, G8, G9, G10 };
+export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7, G8, G9, G10, G11, G12 };
 
 const PROBE_TOL = 1e-6;
 
