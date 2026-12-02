@@ -101,6 +101,8 @@ const EL = {
   },
 
   /** Seil (dünne Linie) */
+  /** Gefüllte Fläche (z. B. Zustandslinie an senkrechten Stäben): klasse 'verlauf-pos' | 'verlauf-neg' | 'koerper' */
+  flaeche(e) { return s('polygon', { points: e.punkte.map(pt).join(' '), class: e.klasse || 'koerper' }); },
   seil(e) { return s('line', { x1: e.von[0], y1: e.von[1], x2: e.nach[0], y2: e.nach[1], class: 'duenn', 'stroke-width': 1.8 }); },
 
   /** Gelenk */

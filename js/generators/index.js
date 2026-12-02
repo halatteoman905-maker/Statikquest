@@ -12,8 +12,9 @@ import { G4 } from './einheiten.js';
 import { G6 } from './momente.js';
 import { G7 } from './schwerpunkt.js';
 import { G8 } from './auflager.js';
+import { G9, G10 } from './schnittgroessen.js';
 
-export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7, G8 };
+export const GENERATORS = { G1, G2, G3, G4, G5, G6, G7, G8, G9, G10 };
 
 const PROBE_TOL = 1e-6;
 

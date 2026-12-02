@@ -31,7 +31,7 @@ export function systemParameter(sys, beschriftung = {}) {
 export function zustandslinienSkizze(sys, opts = {}) {
   const res = opts.res || analysiere(sys);
   const W = opts.W || 330;
-  const top = traeger({ ...systemParameter(sys, opts.beschriftung), titel: opts.titel || 'System und Zustandslinien', W });
+  const top = traeger({ ...systemParameter(sys, opts.beschriftung), titel: opts.titel || 'System und Zustandslinien', W, faser: true });
   const el = [...top.elemente];
   const x0 = 70, L = sys.L;
   const X = (x) => x0 + (x * W) / L;
@@ -96,5 +96,5 @@ export function zustandslinienSkizze(sys, opts = {}) {
     for (const s of res.stellen) el.push({ t: 'linie', von: [X(s), base - 52], nach: [X(s), base + 52], stil: 'hilf' });
     y += 146;
   }
-  return { breite: top.breite, hoehe: y + 10, titel: top.titel, elemente: el };
+  return { breite: 450, hoehe: y + 10, titel: top.titel, elemente: el };
 }

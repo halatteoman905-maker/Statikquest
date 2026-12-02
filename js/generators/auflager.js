@@ -17,8 +17,9 @@ const f1 = (x) => { const r = Math.round(x * 100) / 100; return (Number.isIntege
  *  kraefte: [{x, winkel (Bildschirmgrad, 90 = nach unten), label, len}]
  *  lasten:  [{a, b, q0, q1, label}] Streckenlasten (q in kN/m; q1 für Trapez/Dreieck)
  *  momente: [{x, drehsinn: 'uhr'|'gegen', label}]
+ *  faser:   Bezugsfaser (gestrichelt, unten) einzeichnen (Kap. 6)
  */
-export function traeger({ L, lager = [], kraefte = [], lasten = [], momente = [], punkte = [], mass = null, titel, hoehe = 290, W = 330 }) {
+export function traeger({ L, lager = [], kraefte = [], lasten = [], momente = [], punkte = [], mass = null, titel, hoehe = 290, W = 330, faser = false }) {
   const x0 = 70, y = 130;
   const k = W / L;
   const X = (x) => x0 + x * k;
@@ -30,6 +31,7 @@ export function traeger({ L, lager = [], kraefte = [], lasten = [], momente = []
     el.push({ t: 'streckenlast', von: [X(l.a), y], nach: [X(l.b), y], hoehe: [l.q0 === 0 ? 0 : h0, (l.q1 ?? l.q0) === 0 ? 0 : h1], label: l.label, lpos: [(X(l.a) + X(l.b)) / 2, y - 4 - Math.max(h0, h1) - 14] });
   }
   el.push({ t: 'stab', von: [X(0), y], nach: [X(L), y] });
+  if (faser) el.push({ t: 'faser', von: [X(0), y], nach: [X(L), y], abstand: 7 });
   kraefte.forEach((f, i) => {
     const w = f.winkel ?? 90;
     const len = f.len || 46 + (i % 2) * 30;
